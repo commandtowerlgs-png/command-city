@@ -1658,6 +1658,44 @@ body{background:#05040c}
 .wip .wo{animation:wlo 8s steps(1) infinite}@keyframes wlo{0%,100%{opacity:0}55%{opacity:1}}
 .wip .bk{animation:ctblink 1.6s steps(2) infinite}.wip .bk2{animation:ctblink .9s steps(2) infinite}
 .ws,.wsl,.wsl b{position:absolute;max-width:none;pointer-events:none}.ws{image-rendering:pixelated;user-select:none;-webkit-user-drag:none}.wip image{image-rendering:pixelated}
+/* every pop-up: the close button takes no room of its own, so it lines up with the title row and the right edge */
+.panel:not(.narrow) .pclose{top:0;right:0;margin:0 0 -40px;padding:0;border-radius:3px 12px 3px 12px;line-height:1}
+.panel .pclose+.ph{margin-top:-14px}
+.panel .ph{min-height:40px;align-items:center;padding-right:54px}
+/* the task pop-up */
+.panel.tkp{width:min(780px,100%);padding:0;gap:0}
+.panel.tkp .pclose{top:16px;right:16px;margin:16px 16px -56px 0}
+.tkv{display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:0}
+.tkv-art{position:relative;overflow:hidden;min-height:340px;border-bottom:1px solid var(--hair);border-right:1px solid var(--hair);background:radial-gradient(90% 60% at 50% 78%,color-mix(in srgb,var(--dc) 42%,transparent),transparent 72%),repeating-linear-gradient(26.565deg,#ffffff0a 0 1px,transparent 1px 16px),repeating-linear-gradient(-26.565deg,#ffffff0a 0 1px,transparent 1px 16px),#0a0718}
+.tkv-scene{position:absolute;left:50%;bottom:10px;width:438px;height:480px;transform:translateX(-50%) scale(.66667);transform-origin:50% 100%;pointer-events:none}
+.tkv-scene .wsite{position:absolute;left:0;top:0;width:100%;height:100%}.tkv-scene .wip{position:absolute;left:0;top:0;overflow:visible}
+.tkv-main{display:grid;align-content:space-between;gap:14px;padding:16px 24px 24px;border-bottom:1px solid var(--hair);min-width:0}
+.tkv-line{display:flex;align-items:center;gap:10px;min-height:40px;padding-right:48px}.tkv-line .pd-state{margin:0;padding:0 12px;height:28px;display:inline-flex;align-items:center;background:color-mix(in srgb,currentColor 12%,transparent)}
+.panel .tkv h2{font-size:30px;line-height:1.05;overflow-wrap:anywhere;text-shadow:0 0 18px color-mix(in srgb,var(--dc) 55%,transparent)}
+.tkv-desc{margin:0;font:500 14px/1.5 var(--body);color:#c3cbe6}
+.tkv-prog{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}.tkv-prog b{font:700 34px/1 var(--display);color:var(--dc);font-variant-numeric:tabular-nums}.tkv-prog small{font-size:18px;margin-left:1px}
+.tkv-bar{height:16px;background:#ffffff1c;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3.6px),#0000 0 calc(10% + .4px));mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3.6px),#0000 0 calc(10% + .4px))}.tkv-bar i{display:block;height:100%;background:var(--dc);transition:width .6s}
+.tkv-stats{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tkv-st{display:grid;align-content:center;gap:5px;min-height:62px;padding:8px 14px;text-align:left;border:1px solid var(--hair);border-radius:3px 12px 3px 12px;background:#ffffff0a;color:var(--ink);font-family:var(--body)}
+.tkv-st small{display:flex;align-items:center;gap:6px;font:700 12px/1 var(--body);color:var(--mute)}.tkv-st small i{font-style:normal}.tkv-st b{font:700 18px/1.1 var(--display);font-variant-numeric:tabular-nums}.tkv-st u{text-decoration:none;color:var(--mute)}
+button.tkv-st{cursor:pointer}button.tkv-st:hover,button.tkv-st:focus-visible{border-color:var(--dc);background:#ffffff14}.tkv-st.late b{color:#ff8a9c}.tkv-st.today b,.tkv-st.soon b{color:#ffc14a}
+.tkv-due{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:end;gap:8px}.tkv-due label{display:grid;gap:5px;flex:1 1 150px;font:700 12px/1 var(--body);color:var(--mute)}.tkv-due input{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:3px 12px 3px 12px;background:#0a0718;color:var(--ink);font:700 15px var(--body);color-scheme:dark}
+.tkv-btns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px}.tkv-btns .btn{height:46px;padding:0 12px;justify-content:center;font-size:15px;white-space:nowrap}.tkv-btns .btn:only-child{grid-column:1/-1}
+.tkv .pd-open{box-shadow:0 0 18px #00e5ff44}.tkv-edit{background:#ff2bd61f;border-color:#ff2bd6aa;color:#ffc4f3}.tkv-edit:hover{background:#ff2bd6;color:#fff}
+.tkv-sec{grid-column:1/-1;display:grid;gap:10px;padding:18px 24px 0}.tkv-sec:last-child{padding-bottom:24px}
+.tkv-sec h3{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;min-height:32px;font:700 17px/1 var(--display)}.tkv-sec h3 button{height:32px;padding:0 0 0 12px;border:0;background:none;color:#6ff0ff;font:700 13px/1 var(--body);cursor:pointer}.tkv-sec h3 button:hover{color:#fff}
+.tkv-none{margin:0;padding:0 14px;min-height:48px;display:flex;align-items:center;border:1px dashed var(--line);border-radius:3px 12px 3px 12px;font:600 13px/1.3 var(--body);color:var(--mute)}
+.tkv-crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.tkv-crew button{display:flex;align-items:center;gap:12px;min-width:0;padding:8px 12px 8px 8px;text-align:left;cursor:pointer;color:var(--ink);border:1px solid var(--hair);border-radius:3px 12px 3px 12px;background:linear-gradient(90deg,color-mix(in srgb,var(--mc) 30%,transparent),#ffffff0a 60%)}.tkv-crew button:hover{border-color:var(--mc)}
+.tkv-crew .face{width:40px;height:40px;flex:none;margin:0}.tkv-crew span:last-child{display:grid;gap:4px;min-width:0}.tkv-crew b,.tkv-crew em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tkv-crew b{font:700 15px/1.15 var(--body)}.tkv-crew em{font:500 12px/1.2 var(--body);color:var(--mute)}
+.tkv-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tkv-list li{display:flex;align-items:stretch;min-height:48px;border:1px solid var(--hair);border-radius:3px 12px 3px 12px;background:#ffffff0a}.tkv-list li:hover{border-color:var(--dc)}
+.tkv-ck{flex:none;width:48px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:#06120a;font:800 13px/1 var(--body);position:relative;z-index:0}.tkv-ck::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);box-sizing:border-box;border:2px solid #ffffff66;border-radius:5px}.tkv-ck:hover::before{border-color:var(--dc)}.tkv-list .done .tkv-ck::before{background:#39ff88;border-color:#39ff88}
+.tkv-sub{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font-family:var(--body)}.tkv-sub b{flex:1;min-width:0;font:600 15px/1.3 var(--body);overflow-wrap:anywhere}.tkv-list .done b{text-decoration:line-through;opacity:.6}
+.tkv-sub em,.tkv-sub>span:last-child{font:600 12px/1.2 var(--body);color:var(--mute);white-space:nowrap}.tkv-sub em{color:#ffc14a}.tkv-sub>span:last-child{display:flex;align-items:center;gap:6px}.tkv-sub .face{width:24px;height:24px;margin:0}
+@media (max-width:640px){.tkv{grid-template-columns:minmax(0,1fr)}.tkv-art{min-height:0;height:220px;border-right:0}.tkv-scene{transform:translateX(-50%) scale(.45)}.tkv-main{padding:12px 16px 18px}.tkv-line{padding-right:0}.panel .tkv h2{font-size:25px}.tkv-st{padding:8px 10px}.tkv-st b{font-size:16px}.tkv-btns .btn{font-size:14px;padding:0 6px}.tkv-sec{padding:16px 16px 0}.tkv-sec:last-child{padding-bottom:18px}.tkv-crew{grid-template-columns:minmax(0,1fr)}.tkv-sub{flex-wrap:wrap;gap:6px 12px}.tkv-sub b{flex:1 1 60%}}
+@media (prefers-reduced-motion:reduce){.tkv-bar i{transition:none}}
+/* a task with nobody on it: a plain square in the task's own colour */
+.ico .none{background:var(--dc);border:0}
 .wsl{overflow:hidden;background:color-mix(in srgb,var(--dc) 62%,#0a0820)}.wsl b{left:0;width:100%;height:54px;top:100%;background:linear-gradient(#fff0,#fff,var(--dc),#fff0);animation:wsl 3.2s steps(32) infinite}@keyframes wsl{to{top:-54px}}
 .wsd{filter:drop-shadow(0 0 1.5px #ff9a2a)}
 @keyframes warc{0%,8%,17%,24%,33%,41%,47%{opacity:1}4%,20%,37%{opacity:.25}12%,29%,44%{opacity:.6}52%,100%{opacity:0}}
@@ -2992,15 +3030,28 @@ function badgeShelf(id){
 function deployBoxHTML(id){const ps=projects().filter(p=>!p.done);
   return `<div class="deploy-box"><b>Deploy to tasks</b>${ps.length?ps.map(p=>{const on=(p.members||[]).includes(id);return `<button type="button" class="dp-opt${on?' on':''}" data-act="deploytoggle" data-pid="${p.id}" data-id="${id}"><i style="background:${projColor(p.id)}"></i><span>${esc(p.name)}</span><em>${on?'Deployed \u2713':'Deploy'}</em></button>`}).join(''):'<p class="hint" style="margin:0">No active tasks yet.</p>'}<span class="hint">A person can be on several tasks at once and will walk between their sites.</span></div>`;
 }
-function crewCard(id){
-  const m=st.members[id],s=statusOf(id,m),t=taskOf(id),d=st.depts[m.dept];
-  return `<button class="hcard ${s}" data-act="member" data-id="${id}" title="${esc(m.name)}" style="--dc:${deptColor(m.dept)}">
-    <span class="hc-port">${figure(m,id)}${m.photo?`<img class="hc-photo" src="${m.photo}" alt="">`:''}${bdgChip(id)}</span>
-    <span class="hc-name">${esc(m.name)}</span>
-    <span class="hc-role">${esc(m.title||d?.name||TIERS[m.stars||2])}</span>
-    <span class="hc-st"><span class="ell">${esc(stText(s,activeOf(id),id))}</span></span>
-  </button>`;
-}
+/* the task pop-up: the task's own building, live, beside what matters. Every row sits on the same left and right edge */
+function tkScene(id,p){   // the map's own site at 1 art px = 1 screen px; its gradient ids get a p so the map's copies are never used
+  return `<div class="tkv-scene">${wipHTML(p.done?100:progressOf(p),projColor(id),id,{ox:6,oy:369,w:438,h:480}).replace(/(id="|url\(#)(ws)/g,'$1p$2')}</div>`}
+function tkCard(id,p,v,dd){
+  const team=(p.members||[]).filter(i=>st.members[i]),[stt,scl]=projStatus(p),pct=progressOf(p),dl=p.deliverables||[],nd=dl.filter(x=>x.done).length,ed=canEd(p),lv=p.done?'':urgency(p).lv;
+  const row=x=>{const os=ownersOf(x).filter(i=>st.members[i]);return `<li class="${x.done?'done':''}"><button type="button" class="tkv-ck" data-act="tcomplete" data-pid="${id}" data-tid="${x.id}" aria-label="${x.done?'Reopen':'Complete'} ${esc(x.name)}" title="${x.done?'Reopen':'Mark done'}">${x.done?'\u2713':''}</button><button type="button" class="tkv-sub" data-act="opentask" data-pid="${id}" data-tid="${x.id}"><b>${esc(x.name)}</b>${x.due&&!x.done?`<em>${esc(dueText({due:x.due})||x.due).toLowerCase()}</em>`:''}<span>${os.length?os.map(i=>figure(st.members[i],i,true)).join('')+esc(os.map(firstName).join(', ')):'Unassigned'}</span></button></li>`};
+  return `<div class="tkv" style="--dc:${projColor(id)}">
+    <div class="tkv-art" aria-hidden="true">${tkScene(id,p)}</div>
+    <div class="tkv-main">
+      <div class="tkv-line"><span class="pd-state ${scl}">${stt}</span>${p.done?medal(p,30):''}</div>
+      <h2>${esc(p.name)}</h2>
+      ${p.desc?`<p class="tkv-desc">${esc(p.desc)}</p>`:''}
+      <div class="tkv-prog"><b>${pct}<small>%</small></b><span class="tkv-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:${pct}%"></i></span></div>
+      <div class="tkv-stats">${v.dueEdit?`<form class="tkv-due" data-form="duesave" data-pid="${id}"><label>Due date<input type="date" value="${esc(p.due||'')}"></label><button class="btn primary">Save</button>${p.due?'<button type="button" class="btn ghost" data-act="pdueclear">No date</button>':''}<button type="button" class="btn ghost" data-act="pdueclose">Cancel</button></form>`
+        :`<button type="button" class="tkv-st ${lv}" data-act="pdue" data-pid="${id}" title="Change the due date"><small>Due <i>\u270E</i></small><b>${dd}</b></button><div class="tkv-st"><small>Crew</small><b>${team.length}</b></div><div class="tkv-st"><small>Subtasks</small><b>${nd}<u>/${dl.length}</u></b></div>`}</div>
+      <div class="tkv-btns"><button class="btn pd-open" data-act="project" data-id="${id}">Open task space \u2192</button>${ed?`<button class="btn tkv-edit" data-act="editproject" data-id="${id}">Edit task</button>`:''}</div>
+    </div>
+    <section class="tkv-sec"><h3>Crew${ed?`<button type="button" data-act="tkcrew" data-pid="${id}">+ Add people</button>`:''}</h3>
+      ${team.length?`<div class="tkv-crew">${team.map(i=>{const m=st.members[i],t=taskOf(i);return `<button type="button" data-act="member" data-id="${i}" style="--mc:${deptColor(m.dept)}">${figure(m,i,true)}<span><b>${esc(m.name)}</b><em>${esc(t&&t.p.id===id?t.d.name:m.title||st.depts[m.dept]?.name||'')}</em></span></button>`}).join('')}</div>`:'<p class="tkv-none">No one on this task yet.</p>'}</section>
+    <section class="tkv-sec"><h3>Subtasks${ed?`<button type="button" data-act="tkadd" data-pid="${id}">+ Add subtask</button>`:''}</h3>
+      ${dl.length?`<ul class="tkv-list">${dl.map(row).join('')}</ul>`:'<p class="tkv-none">No subtasks yet.</p>'}</section>
+  </div>`}
 function statsOf(id){
   const ps=Object.values(st.projects),mine=ps.filter(p=>(p.members||[]).includes(id)),done=mine.filter(p=>p.done),tasks=ps.flatMap(p=>(p.deliverables||[]).filter(d=>ownersOf(d).includes(id)));
   return{done:done.length,ontime:done.length?Math.round(100*done.filter(onTime).length/done.length):null,active:mine.filter(p=>!p.done).length,tasks:tasks.length,tasksDone:tasks.filter(d=>d.done).length};
@@ -3905,7 +3956,7 @@ function renderOverview(ms,ps,counts){
     ${live.length?live.map(p=>[p,urgency(p)]).sort((a,b)=>a[1].d-b[1].d).slice(0,3).map(([p,u])=>{
       const team=(p.members||[]).filter(id=>st.members[id]),[stt,cls]=projStatus(p),pct=progressOf(p);
       const sub=u.total?(u.open?`Next: ${esc(u.next.name||'subtask')} · ${u.open}/${u.total} left`:'All subtasks done · ready to complete'):'No subtasks yet · add the first one';
-      return `<button class="qrow u-${u.lv}" data-act="project" data-id="${p.id}" data-drop="project" style="--pc:${projColor(p.id)}"><span class="qdot"></span><span class="qmain"><span class="qhead"><b>${esc(p.name)}</b><span class="qdue ${u.lv}">${u.chip}</span></span><em><span>${sub}</span><span class="qpct">${pct}%</span></em><span class="qbar"><span style="width:${Math.max(3,pct)}%"></span></span></span><span class="qteam">${team.slice(0,3).map(id=>figure(st.members[id],id,true)).join('')}${team.length>3?`<i>+${team.length-3}</i>`:''}</span></button>`}).join('')
+      return `<button class="qrow u-${u.lv}" data-act="project" data-id="${p.id}" data-drop="project" style="--pc:${projColor(p.id)}"><span class="qdot"></span><span class="qmain"><span class="qhead"><b>${esc(p.name)}</b><span class="qdue ${u.lv}">${u.chip}</span></span><em><span>${sub}</span><span class="qpct">${pct}%</span></em><span class="qbar"><span style="width:${(pct&&Math.max(3,pct))}%"></span></span></span><span class="qteam">${team.slice(0,3).map(id=>figure(st.members[id],id,true)).join('')}${team.length>3?`<i>+${team.length-3}</i>`:''}</span></button>`}).join('')
       :`<p class="empty">No active tasks.${ui.unlocked?' Start one and its site appears next to the tower.':''}</p>`}${tlogMini()}`;
   const top=ms.map(m=>({m,x:bdgN(m.id)})).filter(o=>o.x>0).sort((a,b)=>b.x-a.x).slice(0,3);
   wf.innerHTML=`<h3><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6Z"/></svg>Workforce overview</h3>
@@ -3917,10 +3968,10 @@ function renderOverview(ms,ps,counts){
 function questCard(p,prev){
   const team=(p.members||[]).filter(id=>st.members[id]),due=dueText(p),pct=progressOf(p),dl=p.deliverables||[];
   return `${p.done&&(!prev||!prev.done)?'<div class="sec-label full">Completed</div>':''}<button class="mis${p.done?' done':''}" data-act="project" data-id="${p.id}" data-drop="project">
-    <span class="ico">${team.length?team.slice(0,4).map(id=>figure(st.members[id],id,true)).join(''):'<span class="none">?</span>'}</span>
+    <span class="ico">${team.length?team.slice(0,4).map(id=>figure(st.members[id],id,true)).join(''):`<span class="none" style="--dc:${projColor(p.id)}"></span>`}</span>
     <span class="mis-main"><h3>${esc(p.name)}</h3>
       <span class="mis-sub">×${team.length} crew${dl.length?` · ${dl.filter(d=>d.done).length}/${dl.length} subtasks`:''}${due?` · <span class="${due.includes('LATE')?'late':''}">${due}</span>`:''}</span>
-      <span class="bar"><span class="fill" style="width:${Math.max(3,pct)}%"></span></span>
+      <span class="bar"><span class="fill" style="width:${(pct&&Math.max(3,pct))}%"></span></span>
       ${p.done?`<span class="xp">${medal(p,22)}</span>`:''}</span>
     <span class="mis-big">${pct}<small>%</small></span></button>`;
 }
@@ -4115,7 +4166,7 @@ function renderProjSpace(){
     <div class="ps-hero">${p.desc?`<p class="desc" style="margin:0">${esc(p.desc)}</p>`:''}
       <div class="ps-meta"><div class="ps-k"><b>${pct}%</b><span>Done</span></div><div class="ps-k"><b>${nDone}/${dl.length}</b><span>Subtasks</span></div>${canEd(p)&&ui.psdue?`<form class="ps-k ps-dueform" data-form="duesave" data-pid="${pid}"><input type="date" value="${esc(p.due||'')}" aria-label="Due date"><span><button class="btn primary pd-sv">Save</button><button type="button" class="btn ghost pd-sv" data-act="psdue">Cancel</button></span></form>`:canEd(p)?`<button type="button" class="ps-k ps-kdue${late?' late':''}" data-act="psdue" title="Change the due date"><b>${p.due?fmtD(p.due):'Set date'}<i>\u270E</i></b><span>${p.due?(p.done?'Finished':dueText(p).toLowerCase()):'No due date'}</span></button>`:`<div class="ps-k${late?' late':''}"><b>${p.due?fmtD(p.due):'\u2013'}</b><span>${p.due?(p.done?'Finished':dueText(p).toLowerCase()):'No due date'}</span></div>`}
         <button type="button" class="ps-team" data-act="ptab" data-v="team" title="See the team" aria-label="Team: ${team.length} people">${team.slice(0,8).map(id=>figure(st.members[id],id,true)).join('')}${team.length>8?`<i>+${team.length-8}</i>`:''}${team.length?'':'<em>No one yet</em>'}</button></div>
-      <span class="bar"><span class="fill" style="width:${Math.max(2,pct)}%"></span></span></div>
+      <span class="bar"><span class="fill" style="width:${(pct&&Math.max(2,pct))}%"></span></span></div>
     <nav class="ps-tabs" role="tablist" aria-label="Task views">${PTABS.map(([k,l])=>`<button type="button" role="tab" aria-selected="${tab===k}" data-act="ptab" data-v="${k}">${l}${k==='list'?`<small>${dl.length}</small>`:k==='team'?`<small>${team.length}</small>`:''}</button>`).join('')}</nav>
     <div class="ps-pane">${pane}</div>
   </div>`;
@@ -4389,22 +4440,15 @@ ${(()=>{const lk=f.look||(f.look=npcLook({},uid()));ensureLook(lk);const sw=(lab
     const p=v.id?st.projects[v.id]:null,f=v.draft;
     if(v.id&&!p){ui.view=null;overlay.innerHTML='';return}
     if((p?!canEd(p):!ui.unlocked)||v.detail){
-      const team=(p.members||[]).filter(id=>st.members[id]),[stt,scl]=projStatus(p),pct=progressOf(p),dl=p.deliverables||[];
       const dd=p.due?new Date(p.due+'T00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})+(p.done?'':' · '+dueText(p).toLowerCase()):'No date';
-      h=`<div class="ph"><h2>${esc(p.name)}</h2>${p.done?medal(p,34):''}<span class="pd-state ${scl}">${stt}</span><button class="x" data-act="close" aria-label="Close">×</button></div>
-        ${p.desc?`<p class="desc" style="font-size:15px;margin:0">${esc(p.desc)}</p>`:''}
-        <div class="pd-meta"><span class="pd-chip"><b>${pct}%</b> done</span>${v.dueEdit?`<form class="pd-chip pd-dueform" data-form="duesave" data-pid="${v.id}"><label>Due <input type="date" value="${esc(p.due||'')}" aria-label="Due date"></label><button class="btn primary pd-sv">Save</button><button type="button" class="btn ghost pd-sv" data-act="pdueclose">Cancel</button>${p.due?'<button type="button" class="btn ghost pd-sv" data-act="pdueclear">No date</button>':''}</form>`:`<button type="button" class="pd-chip pd-edit" data-act="pdue" data-pid="${v.id}" title="Change the due date">Due <b>${dd}</b><i>\u270E</i></button>`}<span class="pd-chip"><b>${team.length}</b> crew</span><span class="pd-btns"><button class="btn pd-open" data-act="project" data-id="${v.id}">Open task space \u2192</button>${canEd(p)?`<button class="btn primary" data-act="editproject" data-id="${v.id}">Edit task</button>`:''}</span></div>
-        <span class="bar"><span class="fill" style="width:${Math.max(2,pct)}%"></span></span>
-        <div class="pd-h">Crew</div>
-        ${team.length?`<div class="pd-crew">${team.map(crewCard).join('')}</div>`:'<p class="hint" style="margin:0">No one on this task yet.</p>'}
-        ${dl.length?`<div class="pd-h">Subtasks · ${dl.filter(x=>x.done).length}/${dl.length}</div><ul class="dlv">${dl.map(x=>`<li class="${x.done?'done':''}"><span class="ck">${x.done?'✓':''}</span><button type="button" class="link ell" data-act="opentask" data-pid="${v.id}" data-tid="${x.id}">${esc(x.name)}</button><em>${ownersHTML(x)}${x.due?' · '+esc(dueText({due:x.due,done:x.done})||x.due).toLowerCase():''}</em></li>`).join('')}</ul>`:''}`;
+      h=tkCard(v.id,p,v,dd);
     }else{
       h=`<div class="ph"><h2>${p?'Edit task':'Create new task'}</h2><button class="x" data-act="close" aria-label="Close">×</button></div>
       <form data-form="project" class="pick">
         <label class="f">Task name<input id="p-name" required value="${esc(f.name)}" placeholder="e.g. Freshmen Orientation Night"></label>
         <label class="f">Brief<textarea id="p-desc" placeholder="What's the goal?">${esc(f.desc)}</textarea></label>
         <div class="row"><label class="f">Starts (optional, for multi-day events)<input id="p-start" type="date" value="${esc(f.start||'')}"></label><label class="f">Due / event date<input id="p-due" type="date" value="${esc(f.due)}"></label>
-        ${f.deliverables.length?'<span class="hint" style="align-self:end">Progress follows the deliverables below.</span>':`<label class="f">Progress · <span id="p-pv">${f.progress}%</span><input id="p-prog" type="range" min="0" max="100" step="5" value="${f.progress}"></label>`}</div>
+        ${f.deliverables.length?'<span class="hint" style="align-self:end">Progress follows the deliverables below.</span>':`<label class="f"><span>Progress · <span id="p-pv">${f.progress}%</span></span><input id="p-prog" type="range" min="0" max="100" step="5" value="${f.progress}"></label>`}</div>
         ${p?`<p class="hint" style="margin:0">The team, leads and subtasks of this task are managed on its own page: open the task, then use the Board and Team tabs. Marking the task complete is there too.</p>`:`<div class="f" style="gap:8px">Team · tap to add or remove<span class="hint" style="font-weight:400">Faded with an orange tag = already on another task.</span><button type="button" class="chip-t${ui.hidedep?' on':''}" data-act="hidedep" aria-pressed="${!!ui.hidedep}">${ui.hidedep?'\u2713 ':''}Hide people already on a task</button>
         ${depts().map(d=>{const ms=sorted(st.members,(a,b)=>(b.stars||2)-(a.stars||2)).filter(m=>m.dept===d.id&&(!ui.hidedep||f.members.includes(m.id)||!activeOf(m.id).some(q=>q.id!==v.id)));return ms.length?`<div class="pick-dept"><span class="plate">${esc(d.name.toUpperCase())}</span>${ms.map(m=>{const s=statusOf(m.id,m);return pickBox(m,f.members.includes(m.id),v.id)}).join('')}</div>`:''}).join('')}</div>
         <p class="hint" style="margin:0">Leads and the team layout are arranged on the task's own page (open the task, then use the team board).</p>
@@ -4437,7 +4481,7 @@ ${(()=>{const lk=f.look||(f.look=npcLook({},uid()));ensureLook(lk);const sw=(lab
     <div class="pick"><p class="hint" style="margin:0">Add COMMAND CITY's six departments with their teams and room themes. Departments you already have are kept.</p><div class="acts"><button class="btn gold" data-act="installorg">Add COMMAND CITY departments</button><button class="btn gold" data-act="installroster">Add current roster</button></div></div>`;
   }
   const _pp=overlay.querySelector('.panel'),_vk=v.k+'|'+(v.id||'')+'|'+(v.edit?1:0)+(v.detail?1:0),_pst=_pp&&overlay.dataset.vk===_vk?_pp.scrollTop:0;
-  overlay.innerHTML=`<div class="scrim" data-act="scrim"><div class="panel${v.k==='project'&&(v.detail||(v.id?!canEd(st.projects[v.id]):!ui.unlocked))?' wide':''}${v.k==='member'&&v.id&&!v.edit?' narrow':''}" role="dialog" aria-modal="true"><button type="button" class="pclose" data-act="close" aria-label="Close" title="Close">\u00D7</button>${h}</div></div>`;
+  overlay.innerHTML=`<div class="scrim" data-act="scrim"><div class="panel${v.k==='project'&&(v.detail||(v.id?!canEd(st.projects[v.id]):!ui.unlocked))?' wide tkp':''}${v.k==='member'&&v.id&&!v.edit?' narrow':''}" role="dialog" aria-modal="true"><button type="button" class="pclose" data-act="close" aria-label="Close" title="Close">\u00D7</button>${h}</div></div>`;
   const el=keep&&document.getElementById(keep);
   (el||overlay.querySelector('input:not([type=checkbox]),button.primary,.x'))?.focus({preventScroll:true});
   overlay.dataset.vk=_vk;{const np=overlay.querySelector('.panel');if(np&&_pst)np.scrollTop=_pst}
@@ -4518,6 +4562,8 @@ document.addEventListener('click',async e=>{
   if(a==='tgproj'){ui.tgproj=b.dataset.id;return render()}
   if(a==='tgmode'){ui.tgonly=b.dataset.v==='open';return render()}
   if(a==='tgcopy'){const el=document.getElementById('tg-text');if(!el)return;let ok=false;try{await navigator.clipboard.writeText(el.value);ok=true}catch{}if(!ok){el.focus();el.select();try{ok=document.execCommand('copy')}catch{}}return toast(ok?'Copied. Paste it into Telegram.':'Select the text and copy it.')}
+  if(a==='tkadd'){ui.view=null;renderView();return openSheet(b.dataset.pid,null)}
+  if(a==='tkcrew'){ui.view=null;ui.pid=b.dataset.pid;ui.tab='project';(ui.ptab=ui.ptab||{})[ui.pid]='team';return render()}
   if(a==='ptab'){(ui.ptab=ui.ptab||{})[ui.pid]=b.dataset.v;ui.sheet=null;return render()}
   if(a==='pfassign'){const id=b.dataset.id,ps=activeOf(id).filter(canEd);if(!ps.length)return toast('Add them to a task first.');ui.view=null;renderView();openSheet(ps[0].id,null,false);ui.sheet.draft.owners=[id];return renderTaskSheet()}
   if(a==='ptask')return openSheet(b.dataset.pid||ui.pid,b.dataset.tid);
