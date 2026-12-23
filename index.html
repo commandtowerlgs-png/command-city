@@ -1077,14 +1077,14 @@ body[data-tab="map"][data-panels="on"] .drawerbtn{display:inline-flex}
 .map,body[data-tab="map"] .map{background-color:#7bcc55!important;background-image:linear-gradient(45deg,#0000000d 25%,transparent 25%,transparent 75%,#0000000d 75%),linear-gradient(45deg,#0000000d 25%,transparent 25%,transparent 75%,#0000000d 75%)!important;background-size:48px 48px!important;background-position:0 0,24px 24px!important}
 .rw .hlsvg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;display:none;filter:drop-shadow(0 0 10px #ffd640)}
 .rw.hl .hlsvg{display:block}
-.rw .hlsvg polygon{fill:#ffd64033;stroke:#ffd640;stroke-width:3;stroke-linejoin:round;animation:hlpulse 1.8s ease-in-out infinite}
+.rw .hlsvg polyline{fill:#ffd64033;stroke:#ffd640;stroke-width:3;stroke-linejoin:round;animation:hlpulse 1.8s ease-in-out infinite}
 @keyframes hlpulse{0%,100%{fill-opacity:.7;stroke-opacity:.8}50%{fill-opacity:1;stroke-opacity:1}}
 .rw .dsk2{position:absolute;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none;image-rendering:pixelated;filter:drop-shadow(0 2px 1px rgba(30,41,59,.35))}
 .zzz{position:absolute;left:50%;top:-18px;width:0;height:0;pointer-events:none}
 .zzz i{position:absolute;left:4px;top:0;font:900 11px/1 var(--display,var(--body));font-style:normal;color:#fff;text-shadow:-1px 0 #3b4a7a,1px 0 #3b4a7a,0 -1px #3b4a7a,0 1px #3b4a7a;opacity:0;animation:zzzup 2.4s ease-in infinite}
 .zzz i:nth-child(2){animation-delay:.8s;font-size:13px}.zzz i:nth-child(3){animation-delay:1.6s;font-size:15px}
 @keyframes zzzup{0%{opacity:0;transform:translate(0,4px) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-22px) scale(1.2)}}
-@media (prefers-reduced-motion:reduce){.zzz i{animation:none;opacity:1}.rw .hlsvg polygon{animation:none}}
+@media (prefers-reduced-motion:reduce){.zzz i{animation:none;opacity:1}.rw .hlsvg polyline{animation:none}}
 button.link{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
 button.link:hover{color:#ffd64c}
 .pf-tn.link{font:800 13px var(--body)}
@@ -1104,7 +1104,7 @@ button.link:hover{color:#ffd64c}
 .hlon .rw:not(.hl) .tile{filter:brightness(.6) saturate(.75)}
 .hlon .hqbg{filter:brightness(.82)}
 .rw .hlsvg{filter:drop-shadow(0 0 5px #fff6c8cc)}
-.rw .hlsvg polygon{fill:#fff6c814;stroke:#fff3c4;stroke-width:2.5;animation:none}
+.rw .hlsvg polyline{fill:#fff6c814;stroke:#fff3c4;stroke-width:2.5;animation:none}
 .plaza-add{position:absolute;width:0;height:0;padding:0;border:0;background:none;z-index:3;cursor:pointer;font-family:var(--body)}
 .pa-pad{position:absolute;left:0;top:0;width:170px;height:170px;transform-origin:0 0;transform:matrix(.7071,-.35355,.7071,.35355,0,0) translate(-85px,-85px);border-radius:10px;background:repeating-linear-gradient(45deg,#fffbe8 0 12px,#f3ead0 12px 24px);border:5px dashed #ff2bd6;box-shadow:0 0 0 6px #ff2bd633;transition:background .15s,box-shadow .15s}
 .plaza-add:hover .pa-pad,.plaza-add:focus-visible .pa-pad{background:#fff;box-shadow:0 0 0 10px #ff2bd655}
@@ -1639,7 +1639,7 @@ body{background:#05040c}
 .rw.cardwrap:not(.hl) .lbl.sign.quest h2{box-shadow:0 0 14px var(--dc,#fcee0a),0 3px 0 color-mix(in srgb,var(--dc,#fcee0a) 50%,#000)}
 .rw.cardwrap:not(.hl) .lbl.sign.gantry h2{max-width:none;overflow:visible}
 .rw .hlsvg{filter:drop-shadow(0 0 6px #00e5ff)}
-.rw .hlsvg polygon{fill:#00e5ff14;stroke:#00e5ff}
+.rw .hlsvg polyline{fill:none;stroke:#00e5ff}
 .rw .vz{border-color:#05040c;box-shadow:0 0 6px var(--zc,#00e5ff)}
 .pa-pad{background:repeating-linear-gradient(45deg,#fcee0a22 0 12px,#0b0818 12px 24px)}
 .pa-lbl{box-shadow:0 0 14px #00e5ff,0 3px 0 #008fa3}
@@ -3541,8 +3541,8 @@ function roomHTML(kind,id,left,top,tile,crew,signHTML,wall,dc,th,rd){
     ${big?vp.desks.map(d=>{const [x,y]=tz(d.u,d.v),zf=9+Math.round(tz(d.u+23,d.v+24)[1]);return `<img class="dsk2" src="${TILES.desk2}" alt="" draggable="false" style="left:${(x-5.25).toFixed(1)}px;top:${(y-39.49).toFixed(1)}px;width:60.0px;height:49.5px;z-index:${zf}">`}).join(''):''}
     ${(big?vp.beds.size:bedList.length)?bedsSVG(big?[...vp.beds.values()]:bedList,big?vt.w:TW,big?vt.h:TH):''}
     ${kind==='exec'&&rd?penthouseHTML(RW_,RH_):kind==='dept'&&B?bldFxHTML(th,B,RW_,RH_,dc):''}
-  </div><div class="${cls}" data-drop="${kind}" data-id="${id}" style="left:${left}px;top:${top}px${vv}">
-    <svg class="hlsvg" aria-hidden="true" style="z-index:${top+50002}"><polygon points="${[tz(0,0),tz(RW_,0),tz(RW_,RH_),tz(0,RH_)].map(q=>q[0].toFixed(0)+','+q[1].toFixed(0)).join(' ')}"/></svg>
+  <svg class="hlsvg" aria-hidden="true"><polyline points="${[tz(0,0),tz(0,RH_),tz(RW_,RH_)].map(q=>q[0].toFixed(0)+','+q[1].toFixed(0)).join(' ')}"/></svg></div><div class="${cls}" data-drop="${kind}" data-id="${id}" style="left:${left}px;top:${top}px${vv}">
+    
     ${hits}${zl}
     ${pins}${chip}
   </div>`;
