@@ -1310,7 +1310,7 @@ h1,h2,h3{text-wrap:balance}p,.ti-desc,.pb-desc{text-wrap:pretty}
 #projpage .pg-h h2::before{content:"COMMAND CITY \00B7  Portfolio"}
 #roster .pg-h h2::before{content:"COMMAND CITY \00B7  Team"}
 #calpage .pg-h h2::before{content:"COMMAND CITY \00B7  Schedule"}
-#projspace .pg-h h2::before{content:"Venture space"}
+#projspace .pg-h h2::before{content:"Task space"}
 .brand h1,.dp-h h3,.sh-title,.mm-root b,.lvl h1{font-family:var(--display);letter-spacing:-.02em}
 /* numbers read as data */
 .ps-k b,.stat b,.stat2 b{font-family:var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -1896,8 +1896,8 @@ body:not([data-tab="map"]) .mktcol{display:none}
   <nav class="rail glass" aria-label="Sections">
     <button data-act="tab" data-v="map" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3Z"/></svg>Overview</button>
     <button data-act="tab" data-v="roster" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6Z"/><circle cx="17" cy="9" r="2.6"/><path d="M16.500 14c3 0 5.500 1.500 5.500 5h-4.500c0-2-.5-3.500-1-5Z"/></svg>Agents</button>
-    <button data-act="tab" data-v="projects" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1Zm1 2v1h4V6Z"/></svg>Ventures</button>
-    <button data-act="tab" data-v="tasks" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3.500 9.500L7 14l3 3 7-7-1.500-1.500L10 14Z"/></svg>Tasks</button>
+    <button data-act="tab" data-v="projects" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1Zm1 2v1h4V6Z"/></svg>TASKS</button>
+    <button data-act="tab" data-v="tasks" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3.500 9.500L7 14l3 3 7-7-1.500-1.500L10 14Z"/></svg>Subtasks</button>
     <button data-act="tab" data-v="calendar" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3Zm-2 7v10h14V9Zm2 2h3v3H7Zm5 0h3v3h-3Zm5 0h0v3h-3v-3Z"/></svg>Calendar</button>
     <button data-act="settings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 8.500A3.500 3.500 0 1 0 12 15.500 3.500 3.500 0 0 0 12 8.500Zm8.500 4.500-.1-1 2-1.500-2-3.400-2.300.8a8 8 0 0 0-1.700-1L16 4h-4l-.4 2.900a8 8 0 0 0-1.700 1l-2.300-.8-2 3.400 2 1.500-.1 1 .1 1-2 1.500 2 3.400 2.300-.8a8 8 0 0 0 1.700 1L12 22h4l.4-2.900a8 8 0 0 0 1.700-1l2.300.8 2-3.400-2-1.500Z" transform="translate(-2 -1.500) scale(.95)"/></svg>Settings</button>
     <button data-act="panels" id="panelsbtn" aria-label="Hide or show the side panels"><svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v12h5V6Zm7 0v12h9V6Z"/></svg><span id="panelsl">Hide panels</span></button>
@@ -1907,19 +1907,19 @@ body:not([data-tab="map"]) .mktcol{display:none}
 
   <div class="rcol ov">
     <aside class="glass dp" id="glance" aria-label="Org at a glance"><h3><svg viewBox="0 0 24 24"><path d="M4 20V10h3v10Zm6 0V4h3v16Zm6 0v-7h3v7Z"/></svg>Org at a glance</h3><div class="res" id="res" role="group" aria-label="Show agents"></div></aside>
-    <aside class="glass dp" id="board" aria-label="Ventures"></aside>
+    <aside class="glass dp" id="board" aria-label="Tasks"></aside>
   </div>
 
   <div class="brow ov">
     <aside class="glass dp" id="wf" aria-label="Workforce overview"></aside>
     <aside class="glass dp" id="feed" aria-label="Team activity"></aside>
-    <button class="cta" data-act="tab" data-v="tasks"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>Assign Tasks</button>
+    <button class="cta" data-act="tab" data-v="tasks"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>Assign Subtasks</button>
   </div>
 
   <section class="page card roster" id="roster" aria-label="Agents"></section>
-  <section class="page card" id="projpage" aria-label="Ventures"></section>
-  <section class="page card" id="taskpage" aria-label="Tasks"></section>
-  <section class="page card" id="projspace" aria-label="Venture space"></section>
+  <section class="page card" id="projpage" aria-label="Tasks"></section>
+  <section class="page card" id="taskpage" aria-label="Subtasks"></section>
+  <section class="page card" id="projspace" aria-label="Task space"></section>
   <section class="page card" id="calpage" aria-label="Calendar"></section>
 </div>
 <div id="overlay"></div>
@@ -2239,7 +2239,7 @@ async function boot(){
 }
 async function save(fn,okMsg){
   try{await fn();ui.savedAt=Date.now();document.querySelectorAll('.saved-pill').forEach(e=>e.textContent='\u2713 All changes saved');if(okMsg)toast(okMsg);return true}
-  catch(e){toast(e?.code==='invalid_argument'?(ui.unlocked?'Only the founder\'s account can save changes.':'You need Contributor access to hand in work. Ask the Founder to share it with you as a Contributor.'):e?.code==='quota_exceeded'?'Storage is full. Remove old ventures to make room.':'That didn\'t save. Try again.');return false}
+  catch(e){toast(e?.code==='invalid_argument'?(ui.unlocked?'Only the founder\'s account can save changes.':'You need Contributor access to hand in work. Ask the Founder to share it with you as a Contributor.'):e?.code==='quota_exceeded'?'Storage is full. Remove old tasks to make room.':'That didn\'t save. Try again.');return false}
 }
 
 /* ---------- render ---------- */
@@ -2981,16 +2981,16 @@ const badgesOf=mid=>Object.entries(st.projects).filter(([,p])=>p.done&&(p.member
 const bdgN=mid=>badgesOf(mid).length;
 const doneProjectsOf=mid=>Object.entries(st.projects).filter(([,p])=>p.done&&(p.members||[]).includes(mid)).map(([id,p])=>({id,...p})).sort((a,b)=>(b.finished||'').localeCompare(a.finished||''));
 const MM='<svg class="mdl" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#f5a623"/><path d="M8 3.200l1.400 3 3.200.4-2.400 2.200.7 3.200L8 10.400 5.100 12l.7-3.200L3.400 6.600l3.200-.4Z" fill="#fff6d8"/></svg>';
-const bdgChip=mid=>{const n=bdgN(mid);return n?`<span class="hc-lv" title="${n} venture badge${n>1?'s':''}">${MM}${n}</span>`:''};
-const medal=(p,sz=30)=>{const h=hue((p.name||'')+'!');return `<span class="medal" style="--ms:${sz}px" title="${esc(p.name)}: venture completed"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M8 0h6l3 14-8 2Z" style="fill:hsl(${h} 60% 48%)"/><path d="M24 0h-6l-3 14 8 2Z" style="fill:hsl(${h} 65% 62%)"/><circle cx="16" cy="26" r="13" fill="#f5a623" stroke="#b9780f" stroke-width="1.500"/><circle cx="16" cy="26" r="9.500" fill="#ffc94d"/><path d="M16 18.500l2.200 4.800 5.200.6-3.900 3.500 1.100 5.100L16 29.900l-4.600 2.600 1.100-5.100-3.900-3.500 5.200-.6Z" fill="#fff6d8"/></svg></span>`};
+const bdgChip=mid=>{const n=bdgN(mid);return n?`<span class="hc-lv" title="${n} task badge${n>1?'s':''}">${MM}${n}</span>`:''};
+const medal=(p,sz=30)=>{const h=hue((p.name||'')+'!');return `<span class="medal" style="--ms:${sz}px" title="${esc(p.name)}: task completed"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M8 0h6l3 14-8 2Z" style="fill:hsl(${h} 60% 48%)"/><path d="M24 0h-6l-3 14 8 2Z" style="fill:hsl(${h} 65% 62%)"/><circle cx="16" cy="26" r="13" fill="#f5a623" stroke="#b9780f" stroke-width="1.500"/><circle cx="16" cy="26" r="9.500" fill="#ffc94d"/><path d="M16 18.500l2.200 4.800 5.200.6-3.900 3.500 1.100 5.100L16 29.900l-4.600 2.600 1.100-5.100-3.900-3.500 5.200-.6Z" fill="#fff6d8"/></svg></span>`};
 const progressOf=p=>p.done?100:(p.deliverables||[]).length?Math.round(100*p.deliverables.filter(d=>d.done).length/p.deliverables.length):p.progress||0;
 function badgeShelf(id){
   const b=badgesOf(id),pres=ui.level==='president',open=pres&&ui.bdgHist===id;
-  const hist=open?`<div class="bd-hist"><h5>Completed ventures</h5>${doneProjectsOf(id).map(p=>{const rv=(p.revoked||[]).includes(id),off=p.nobadge||rv;return `<div class="bdh-row${off?' off':''}"><span class="nm2">${esc(p.name)}<small>${p.finished?'Finished '+esc(p.finished):'Completed'}${p.nobadge?' \u00B7 badge hidden for everyone':''}</small></span><button type="button" class="${rv?'':'on'}" data-act="${rv?'bdgrestore':'bdgdel'}" data-pid="${p.id}" data-id="${id}"${p.nobadge&&!rv?' disabled':''}>${rv?'Give back':'Remove'}</button><button type="button" data-act="bdgall" data-pid="${p.id}" data-id="${id}">${p.nobadge?'Show for everyone':'Hide for everyone'}</button></div>`}).join('')||'<div class="bdh-row">No completed ventures yet.</div>'}</div>`:'';
-  return `<div class="shelf"><div class="pd-h">Badges \u00B7 ${b.length}</div><div class="bd-row">${b.map(p=>`<span class="bd">${medal(p,38)}<span class="ell">${esc(p.name)}</span>${pres?`<button type="button" class="bd-x" data-act="bdgdel" data-pid="${p.id}" data-id="${id}" title="Remove this badge" aria-label="Remove badge ${esc(p.name)}">\u00D7</button>`:''}</span>`).join('')}${pres?`<button type="button" class="bd-plus" data-act="bdghist" data-id="${id}" aria-expanded="${open}" title="History of completed ventures">${open?'\u2212':'+'}</button>`:''}</div>${b.length||pres?'':'<p class="hint" style="margin:6px 0 0">No badges yet. Finish a venture to earn one.</p>'}${hist}</div>`;
+  const hist=open?`<div class="bd-hist"><h5>Completed tasks</h5>${doneProjectsOf(id).map(p=>{const rv=(p.revoked||[]).includes(id),off=p.nobadge||rv;return `<div class="bdh-row${off?' off':''}"><span class="nm2">${esc(p.name)}<small>${p.finished?'Finished '+esc(p.finished):'Completed'}${p.nobadge?' \u00B7 badge hidden for everyone':''}</small></span><button type="button" class="${rv?'':'on'}" data-act="${rv?'bdgrestore':'bdgdel'}" data-pid="${p.id}" data-id="${id}"${p.nobadge&&!rv?' disabled':''}>${rv?'Give back':'Remove'}</button><button type="button" data-act="bdgall" data-pid="${p.id}" data-id="${id}">${p.nobadge?'Show for everyone':'Hide for everyone'}</button></div>`}).join('')||'<div class="bdh-row">No completed tasks yet.</div>'}</div>`:'';
+  return `<div class="shelf"><div class="pd-h">Badges \u00B7 ${b.length}</div><div class="bd-row">${b.map(p=>`<span class="bd">${medal(p,38)}<span class="ell">${esc(p.name)}</span>${pres?`<button type="button" class="bd-x" data-act="bdgdel" data-pid="${p.id}" data-id="${id}" title="Remove this badge" aria-label="Remove badge ${esc(p.name)}">\u00D7</button>`:''}</span>`).join('')}${pres?`<button type="button" class="bd-plus" data-act="bdghist" data-id="${id}" aria-expanded="${open}" title="History of completed tasks">${open?'\u2212':'+'}</button>`:''}</div>${b.length||pres?'':'<p class="hint" style="margin:6px 0 0">No badges yet. Finish a task to earn one.</p>'}${hist}</div>`;
 }
 function deployBoxHTML(id){const ps=projects().filter(p=>!p.done);
-  return `<div class="deploy-box"><b>Deploy to ventures</b>${ps.length?ps.map(p=>{const on=(p.members||[]).includes(id);return `<button type="button" class="dp-opt${on?' on':''}" data-act="deploytoggle" data-pid="${p.id}" data-id="${id}"><i style="background:${projColor(p.id)}"></i><span>${esc(p.name)}</span><em>${on?'Deployed \u2713':'Deploy'}</em></button>`}).join(''):'<p class="hint" style="margin:0">No active ventures yet.</p>'}<span class="hint">A person can be on several ventures at once and will walk between their sites.</span></div>`;
+  return `<div class="deploy-box"><b>Deploy to tasks</b>${ps.length?ps.map(p=>{const on=(p.members||[]).includes(id);return `<button type="button" class="dp-opt${on?' on':''}" data-act="deploytoggle" data-pid="${p.id}" data-id="${id}"><i style="background:${projColor(p.id)}"></i><span>${esc(p.name)}</span><em>${on?'Deployed \u2713':'Deploy'}</em></button>`}).join(''):'<p class="hint" style="margin:0">No active tasks yet.</p>'}<span class="hint">A person can be on several tasks at once and will walk between their sites.</span></div>`;
 }
 function crewCard(id){
   const m=st.members[id],s=statusOf(id,m),t=taskOf(id),d=st.depts[m.dept];
@@ -3005,7 +3005,7 @@ function statsOf(id){
   const ps=Object.values(st.projects),mine=ps.filter(p=>(p.members||[]).includes(id)),done=mine.filter(p=>p.done),tasks=ps.flatMap(p=>(p.deliverables||[]).filter(d=>ownersOf(d).includes(id)));
   return{done:done.length,ontime:done.length?Math.round(100*done.filter(onTime).length/done.length):null,active:mine.filter(p=>!p.done).length,tasks:tasks.length,tasksDone:tasks.filter(d=>d.done).length};
 }
-const statTiles=id=>{const t=statsOf(id);return `<div class="stats"><div class="stat"><b>${t.done}</b><span>Ventures done</span></div><div class="stat"><b>${t.ontime===null?'–':t.ontime+'%'}</b><span>On time</span></div><div class="stat"><b>${t.active}</b><span>Active</span></div><div class="stat"><b>${t.tasksDone}/${t.tasks}</b><span>Tasks done</span></div></div>`};
+const statTiles=id=>{const t=statsOf(id);return `<div class="stats"><div class="stat"><b>${t.done}</b><span>Tasks done</span></div><div class="stat"><b>${t.ontime===null?'–':t.ontime+'%'}</b><span>On time</span></div><div class="stat"><b>${t.active}</b><span>Active</span></div><div class="stat"><b>${t.tasksDone}/${t.tasks}</b><span>Subtasks done</span></div></div>`};
 const COLORKEY={'m-hairhex':'hairHex','m-skinhex':'skinHex','m-shirthex':'shirtHex','m-pants':'pants','m-shoes':'shoes'};
 const teamShort=t=>t.replace(/ Team$/,'');
 
@@ -3087,7 +3087,7 @@ function baseHTML(it,left,top){
   const B=BASE.tiers[it.tier],p=it.p,nm=esc(p.name),fin=p.finished?fmtD(p.finished):'',hull=B.hull.map(q=>q[0]+'px '+q[1]+'px').join(',');
   return `<div class="cbase${ui.unlocked?' mv':''}" data-id="${p.id}" data-tier="${it.tier}" data-bx="${it.bx}" data-by="${it.by}" style="left:${left}px;top:${top}px;width:${B.w}px;height:${B.h}px;z-index:${Math.round(top+B.oy)}">`
    +skyHTML(p,B)
-   +`<button type="button" class="cb-hit" style="clip-path:polygon(${hull})" aria-label="${nm}, completed venture. ${ui.unlocked?'Drag to move it, press to open it.':'Press to open it.'}" title="${nm}${fin?' · completed '+fin:''}${ui.unlocked?' · drag to move':''}"></button>`
+   +`<button type="button" class="cb-hit" style="clip-path:polygon(${hull})" aria-label="${nm}, completed task. ${ui.unlocked?'Drag to move it, press to open it.':'Press to open it.'}" title="${nm}${fin?' · completed '+fin:''}${ui.unlocked?' · drag to move':''}"></button>`
    +`<span class="cb-lbl" style="left:${B.pad[3][0]-70}px;top:${B.pad[3][1]+2}px"><b>${nm}</b>${fin?`<small>Completed ${fin}${onTime(p)?' · on time':''}</small>`:''}</span></div>`;
 }
 (()=>{
@@ -3329,9 +3329,9 @@ const ICONS={
   low:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.500 2h3v12h-3zM9.500 2h3v12h-3z"/></svg>',
   away:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.5 10A6 6 0 0 1 6 2.5 6 6 0 1 0 13.5 10Z"/></svg>'
 };
-const stText=(s,act,id)=>(s==='busy'||s==='dep')?(act.length>1?'Deployed to '+act.length+' ventures':'Deployed to '+(act.length?act[0].name:'a venture')+(s==='busy'&&taskOf(id)?' \u00B7 '+taskOf(id).d.name:'')):SL[s];
+const stText=(s,act,id)=>(s==='busy'||s==='dep')?(act.length>1?'Deployed to '+act.length+' tasks':'Deployed to '+(act.length?act[0].name:'a task')+(s==='busy'&&taskOf(id)?' \u00B7 '+taskOf(id).d.name:'')):SL[s];
 function depListHTML(id){const ps=activeOf(id);if(!ps.length)return '';
-  return `<div class="pf-deps" role="list">${ps.map(p=>{const mine=(p.deliverables||[]).filter(x=>ownersOf(x).includes(id)&&!x.done);return `<button type="button" class="pf-dep" role="listitem" data-act="project" data-id="${p.id}" style="--pc:${projColor(p.id)}"><b>${esc(p.name)}</b><em>${mine.length?mine.map(x=>esc(x.name)).join(' \u00B7 '):'No task yet'}</em></button>`}).join('')}</div>`}
+  return `<div class="pf-deps" role="list">${ps.map(p=>{const mine=(p.deliverables||[]).filter(x=>ownersOf(x).includes(id)&&!x.done);return `<button type="button" class="pf-dep" role="listitem" data-act="project" data-id="${p.id}" style="--pc:${projColor(p.id)}"><b>${esc(p.name)}</b><em>${mine.length?mine.map(x=>esc(x.name)).join(' \u00B7 '):'No subtask yet'}</em></button>`}).join('')}</div>`}
 function card(m){
   const s=statusOf(m.id,m),act=activeOf(m.id),d=st.depts[m.dept],t=m.stars||2;
   return `<button class="hcard s${t} ${s}" data-act="member" data-id="${m.id}" ${ui.unlocked?'draggable="true"':''} title="${esc(m.name+(m.title?' · '+m.title:'')+(m.task?' · '+m.task:''))}" style="--dc:${deptColor(m.dept)}">
@@ -3343,18 +3343,18 @@ function card(m){
     ${(s==='busy'||s==='dep')?`<span class="hc-pj">${act.map(p=>`<span><i style="background:${projColor(p.id)}"></i>${esc(p.name)}</span>`).join('')}</span>`:''}
   </button>`;
 }
-function execTgText(pf,onlyOpen){const ps=projects().filter(p=>pf==='all'?!p.done:p.id===pf);if(!ps.length)return 'No active ventures yet.';return ps.map(p=>tgListText(p,onlyOpen)).join('\n\n— — —\n\n')}
+function execTgText(pf,onlyOpen){const ps=projects().filter(p=>pf==='all'?!p.done:p.id===pf);if(!ps.length)return 'No active tasks yet.';return ps.map(p=>tgListText(p,onlyOpen)).join('\n\n— — —\n\n')}
 function execAccessHTML(){
   if(ui.sb){const r=ui.sbRole==='president'?'Founder':ui.sbRole==='chief'?'Chief':'Agent';return `<section class="ps-sec exec-access"><div class="ps-sech"><h3>Command Tower access</h3><span class="saved-pill">Signed in as ${r}</span></div><p class="hint" style="margin:0">${esc(ui.sbEmail)} \u00B7 ${ui.sbRole==='president'?'You can edit everything and choose who can sign in.':ui.sbRole==='chief'?'You can edit within the limits the Founder set.':'You can read everything and hand in your work.'}</p><div class="acts"><button type="button" class="btn ghost" data-act="lock">Sign out</button>${ui.sbRole==='president'?'<button type="button" class="btn primary" data-act="settings">Settings: people and chief limits</button>':''}</div></section>`}
   const lv=ui.level==='president'?'Founder':ui.level==='chief'?'Chief':'';
   return `<section class="ps-sec exec-access"><div class="ps-sech"><h3>Command Tower access</h3><span class="saved-pill">${lv?'Signed in as '+lv:'Signed out'}</span></div>
-    <p class="hint" style="margin:0">${lv?(ui.level==='president'?'You can edit everything. Settings holds the codes and what chiefs may do.':'You can edit within the limits the Founder set.'):'Sign in with the Founder or Chief code to add agents, start ventures and edit. Everyone else can read and hand in work.'}</p>
+    <p class="hint" style="margin:0">${lv?(ui.level==='president'?'You can edit everything. Settings holds the codes and what chiefs may do.':'You can edit within the limits the Founder set.'):'Sign in with the Founder or Chief code to add agents, start tasks and edit. Everyone else can read and hand in work.'}</p>
     <div class="acts">${lv?`<button type="button" class="btn ghost" data-act="lock">Sign out</button>${ui.level==='president'?'<button type="button" class="btn primary" data-act="settings">Settings: codes and chief limits</button>':''}`:'<button type="button" class="btn primary" data-act="lock">Sign in</button>'}</div></section>`;
 }
 function execDeskHTML(){
   const ps=projects(),pf=ui.tgproj&&st.projects[ui.tgproj]?ui.tgproj:'all',only=!!ui.tgonly,txt=execTgText(pf,only);
   return execAccessHTML()+`<section class="ps-sec tg-box exec-desk"><div class="ps-sech"><h3>Command Tower desk · Share on Telegram</h3><span class="seg"><button type="button" class="${only?'':'on'}" data-act="tgmode" data-v="all">All deliverables</button><button type="button" class="${only?'on':''}" data-act="tgmode" data-v="open">Open only</button></span></div>
-    <div class="tp-chips" style="padding:0"><button type="button" class="tp-chip${pf==='all'?' on':''}" data-act="tgproj" data-id="all">All active ventures</button>${ps.filter(p=>!p.done||p.id===pf).map(p=>`<button type="button" class="tp-chip${pf===p.id?' on':''}" data-act="tgproj" data-id="${p.id}">${esc(p.name)}</button>`).join('')}</div>
+    <div class="tp-chips" style="padding:0"><button type="button" class="tp-chip${pf==='all'?' on':''}" data-act="tgproj" data-id="all">All active tasks</button>${ps.filter(p=>!p.done||p.id===pf).map(p=>`<button type="button" class="tp-chip${pf===p.id?' on':''}" data-act="tgproj" data-id="${p.id}">${esc(p.name)}</button>`).join('')}</div>
     <textarea id="tg-text" readonly rows="${Math.min(18,txt.split('\n').length+1)}" aria-label="Deliverables list for Telegram">${esc(txt)}</textarea>
     <div class="acts"><button type="button" class="btn primary" data-act="tgcopy">Copy for Telegram</button><span class="hint">Each line: deliverable — c/o @handle — notes, grouped like the board. Handles come from agent profiles.</span></div></section>`;
 }
@@ -3387,7 +3387,7 @@ function renderRoster(ms){
   if(statsView)groups=[[null,null,list,'']];
   else if(sort==='free'){groups=[];const fr=list.filter(m=>statusOf(m.id,m)==='free');if(fr.length)groups.push(['free','Free',fr,'']);
     const bp={};list.filter(m=>['busy','dep'].includes(statusOf(m.id,m))).forEach(m=>{const kk=activeOf(m.id).map(p=>p.id).sort().join('|');(bp[kk]=bp[kk]||[]).push(m)});
-    Object.entries(bp).forEach(([key,g])=>{const ids=key.split('|').filter(Boolean);groups.push(['dep','Deployed to '+(ids.map(i=>st.projects[i]?.name).filter(Boolean).join(' + ')||'a venture'),g,ids.length===1?projColor(ids[0]):'#4a8dff'])});
+    Object.entries(bp).forEach(([key,g])=>{const ids=key.split('|').filter(Boolean);groups.push(['dep','Deployed to '+(ids.map(i=>st.projects[i]?.name).filter(Boolean).join(' + ')||'a task'),g,ids.length===1?projColor(ids[0]):'#4a8dff'])});
     ['low','away'].forEach(k=>{const g=list.filter(m=>statusOf(m.id,m)===k);if(g.length)groups.push([k,SL[k],g,''])})}
   else groups=depts().map(d=>['dept',d.name,list.filter(m=>m.dept===d.id),d.color]).concat([['dept','Leadership',list.filter(m=>!st.depts[m.dept]),'#8b93a6']]).filter(g=>g[2].length);
   roster.innerHTML=`${ui.rexec?execDeskHTML():''}<div class="r-h">
@@ -3564,7 +3564,7 @@ function render(){
   lockbtn.innerHTML=ui.unlocked?`${lockIcon(true)} ${ui.level==='chief'?'Chief':'Founder'} · Lock`:`${lockIcon(false)} Sign in`;
   note.innerHTML=ui.err?`<div class="note">The company data can't be reached right now (${esc(ui.err)}). Reload the page later.</div>`
     :ui.slow?`<div class="note">Still reaching the company data. It may be out of date.</div>`
-    :Object.values(st.members).some(m=>m.sample)&&ui.unlocked?`<div class="note">The people and ventures here are sample data. Remove them in Settings → Clear sample data, then add your real agents.</div>`:'';
+    :Object.values(st.members).some(m=>m.sample)&&ui.unlocked?`<div class="note">The people and tasks here are sample data. Remove them in Settings → Clear sample data, then add your real agents.</div>`:'';
 
   const ds=depts();
   mapmsg.innerHTML=!ui.loaded?`<div class="blank"><h2>Granting the Keys to the City…</h2><p>Loading departments and agents.</p></div>`
@@ -3604,7 +3604,7 @@ function render(){
       if(it.k==='vg')return villageHTML(it,left,top);
       if(it.k==='site'){
         const p=it.p,dl=p.deliverables||[],due=dueText(p);
-        return roomHTML('site',p.id,left,top,'venue',it.crew,`<h2>${esc(p.name)}</h2>${cntHTML(ms.filter(m=>(p.members||[]).includes(m.id)))}<div class="more"><span class="plate">${dl.length?dl.filter(d=>d.done).length+'/'+dl.length+' tasks · ':''}${progressOf(p)}%${due?' · '+due:''}</span></div>`,12,projColor(p.id),{zones:zones6,tier:it.tier,prog:progressOf(p)});
+        return roomHTML('site',p.id,left,top,'venue',it.crew,`<h2>${esc(p.name)}</h2>${cntHTML(ms.filter(m=>(p.members||[]).includes(m.id)))}<div class="more"><span class="plate">${dl.length?dl.filter(d=>d.done).length+'/'+dl.length+' subtasks · ':''}${progressOf(p)}%${due?' · '+due:''}</span></div>`,12,projColor(p.id),{zones:zones6,tier:it.tier,prog:progressOf(p)});
       }
       if(it.k==='rest'){const lv=it.crew.filter(m=>statusOf(m.id,m)==='away').length;return roomHTML('rest','rest',left,top,it.rd?'':'rest',it.crew,`<h2>${it.rd?'<i class="pc">\u263E\uFE0E</i>':''}Rest area</h2>${cntHTML(it.crew)}<div class="more"><span class="plate">${it.crew.length} resting</span></div>`,it.rd?0:12,'#8fa6cf','',it.rd)}
       if(it.k==='exec'){const dp=execAll.filter(siteOf).length,rs=execAll.filter(restOf).length;
@@ -3639,7 +3639,7 @@ const koiSpr=k=>{const s=KOI_SPR[k];return `<b class="koi-spr" style="width:${s.
 function siteHTML(ox,oy){
   const su=HQ.U/2-187.5,sv=HQ.V+70,bx=ox+(su+sv)*K2,by=oy+(sv-su)*K2*.5,t=(u,v,z=0)=>[(u+v)*K2,(v-u)*K2*.5-.866*z];
   const poly=[t(0,0),t(375,0),t(375,250),t(0,250)].map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
-  return `<button type="button" class="plaza-add" data-act="newproject" style="left:${bx.toFixed(1)}px;top:${by.toFixed(1)}px;z-index:${Math.round(by)+810}" aria-label="Start a new venture" title="Start a new venture"><img class="pa-site" src="${TILES.site}" alt="" draggable="false" style="left:${-SITE.ox}px;top:${-SITE.oy}px;width:${SITE.w}px;height:${SITE.h}px"><span class="pa-koi" aria-hidden="true" style="left:${225-SITE.ox}px;top:${141-SITE.oy}px"><img class="koi-proj" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAA1CAYAAAAztqkoAAAAAXNSR0IDN8dNUwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAADZlWElmTU0AKgAAABgAAABIAAAAAQAAAEgAAAABAAIBGgAFAAAAAQAAAAgBGwAFAAAAAQAAABAAAAAAkHjvvAAAAAlvRkZzAAAAAAAAAAAA2iq2zgAAAAlwSFlzAAALEgAACxIB0t1+/AAABH1JREFUaAXtmc9rE0EUxydaS5Ck9AfVNEK0alGsoKeqJ/8GT4LoXyB46sGDRw8ingT7DyiCJ/8GexF7UkRRai0U2sZqa20Xba005rvpW9+8mbeZdNOK4EA6s+/XfPa9ndlJY8z/li0Due24l4uVmua3UvsZq7pynZbJ3OrMtubqsKKkXHCo491DquXHiw9i3dFn16WNdVOhwE3visA4FEFIgrRrCfxheTI2bwaqArYLzAfNYQGaBukFBFzWjPnAuCwUcg93wljCSX27rvljgmRQxWR8B1Aa8EBSl/Wax9YgLcDdyp52Y4AsFErWarcANcfdlPf0VizI4H1wtyBLaxtm89eGibYmTDL4N8rLV7KWgARQMwgJovm2Kv+xvmTmVmbM7Npisv01BcQkOwEZGjMhBUhImfnWAJ9WmwaG7KHJDLYMKIFCgZuB+eAgswAhkFmczq1CbAZrxbhv1x/KGI8nswed8wx2FldM6eQ894vHAOUfxyBFQH4wAZgPrprfZx6fHTWH8n3WRu3sgwe+98dTAbL6bkCdljKrGngUGhhMH5UveTxEBke6h2ov7jceVlgD8sKJKP54vTMIkTF8mjWnxHB4cu2T4wfQrq7++OMoAwUEpYFdeXnP2gMR1ikxzQXIyw8P0mXcDw9MN65F5Z+/L9Tfn32Wre8iihZ9YrW8MLYyOLE8mTt3ozcJ4stkomSDEDhmbg21Z4+MLEAIF/Z/tjIXCkkBQ3uANYNDLLXEKC/BUQ8HWXbIWmka1NW5p+Zbh7toVEBMyiEJgsNCdvru+frfTVI7/dubE5ZsfMy6NABLa86b5Ei5uzYyXLZ8JJSlbOFifGw0sfaBbS5Mha/iJFJ9wMuaFdYHhrni0tfzUt9qavy45ZSY3iQckI85LOQa8Kk7I9wtHkdRejkdh7rAAuRvEgnic4YMdq9nD2vqzHJnm6GIWmagfzM/SGZt7X1vEhUQM2uQyRulTXja1oPwFqB8k8BAg4QuawNYGhziW4A4rOaLFWvVwqjdkDO3pxwwrO5yV8U5Dyb7ID9J04E1DYwvotBFgk2b74W4eTTaevCdGI2frFMBYZwGCX0rTcIRGGIQHMUjSGubISVO0pRFylQ7QTkYzan1cQZ5eWFIx3kcUrW2HeDKrWNauNYySFFwENUgKbOwDX0GjfEfWGV5aX701iomBf+KCUje2rlJAywNDvN6AaGQkAQmN2mSwye0aWC+7yreZ5BPRM+jvNPBM+uJWWiJC1+qiQ8NJBTmoRUMG+8qJmf0lMnpfOM/DInuVTIyBeNO/EdrjyQQaWUCSB4Dbv0MYP1nnwyoJ1BcI6tyIkwgZeTr6xHP90Ve2iYbNRTadkNOHJJk6Okx4DKMNfs0MF5exLAAIeCQ2sSwQ9MAoNN8tVLCR8JB5jyDIeWGI5oG0dCG/wUYGj/qk7cDCAVB7u0pkd2O9GlgNKFTYlKgl79Z4CeCrI22EcTxZUzG92aQjKKoKm/A+t9dM+CvS43SUTz0+IkhBIx8JADJg3qZYenkuUFp8u9f/wbTBvNIpblnvAAAAABJRU5ErkJggg==" alt="" draggable="false" style="left:-30px;top:-69px;width:60px;height:79.5px"><svg class="koi-beam" viewBox="0 0 240 230" width="240" height="230" shape-rendering="crispEdges"><polygon points="120,176 8,70 232,70" fill="#00e5ff" opacity=".1"/><ellipse cx="120" cy="70" rx="112" ry="26" fill="none" stroke="#00e5ff" stroke-width="1" stroke-dasharray="3 6" opacity=".6"/></svg><i class="koi k1">${koiSpr("o")}</i><i class="koi k2">${koiSpr("b")}</i></span><svg class="pa-svg" aria-hidden="true"><polygon points="${poly}"/></svg><span class="pa-lbl"><i>+</i>New venture</span></button>`;
+  return `<button type="button" class="plaza-add" data-act="newproject" style="left:${bx.toFixed(1)}px;top:${by.toFixed(1)}px;z-index:${Math.round(by)+810}" aria-label="Start a new task" title="Start a new task"><img class="pa-site" src="${TILES.site}" alt="" draggable="false" style="left:${-SITE.ox}px;top:${-SITE.oy}px;width:${SITE.w}px;height:${SITE.h}px"><span class="pa-koi" aria-hidden="true" style="left:${225-SITE.ox}px;top:${141-SITE.oy}px"><img class="koi-proj" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAA1CAYAAAAztqkoAAAAAXNSR0IDN8dNUwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAADZlWElmTU0AKgAAABgAAABIAAAAAQAAAEgAAAABAAIBGgAFAAAAAQAAAAgBGwAFAAAAAQAAABAAAAAAkHjvvAAAAAlvRkZzAAAAAAAAAAAA2iq2zgAAAAlwSFlzAAALEgAACxIB0t1+/AAABH1JREFUaAXtmc9rE0EUxydaS5Ck9AfVNEK0alGsoKeqJ/8GT4LoXyB46sGDRw8ingT7DyiCJ/8GexF7UkRRai0U2sZqa20Xba005rvpW9+8mbeZdNOK4EA6s+/XfPa9ndlJY8z/li0Due24l4uVmua3UvsZq7pynZbJ3OrMtubqsKKkXHCo491DquXHiw9i3dFn16WNdVOhwE3visA4FEFIgrRrCfxheTI2bwaqArYLzAfNYQGaBukFBFzWjPnAuCwUcg93wljCSX27rvljgmRQxWR8B1Aa8EBSl/Wax9YgLcDdyp52Y4AsFErWarcANcfdlPf0VizI4H1wtyBLaxtm89eGibYmTDL4N8rLV7KWgARQMwgJovm2Kv+xvmTmVmbM7Npisv01BcQkOwEZGjMhBUhImfnWAJ9WmwaG7KHJDLYMKIFCgZuB+eAgswAhkFmczq1CbAZrxbhv1x/KGI8nswed8wx2FldM6eQ894vHAOUfxyBFQH4wAZgPrprfZx6fHTWH8n3WRu3sgwe+98dTAbL6bkCdljKrGngUGhhMH5UveTxEBke6h2ov7jceVlgD8sKJKP54vTMIkTF8mjWnxHB4cu2T4wfQrq7++OMoAwUEpYFdeXnP2gMR1ikxzQXIyw8P0mXcDw9MN65F5Z+/L9Tfn32Wre8iihZ9YrW8MLYyOLE8mTt3ozcJ4stkomSDEDhmbg21Z4+MLEAIF/Z/tjIXCkkBQ3uANYNDLLXEKC/BUQ8HWXbIWmka1NW5p+Zbh7toVEBMyiEJgsNCdvru+frfTVI7/dubE5ZsfMy6NABLa86b5Ei5uzYyXLZ8JJSlbOFifGw0sfaBbS5Mha/iJFJ9wMuaFdYHhrni0tfzUt9qavy45ZSY3iQckI85LOQa8Kk7I9wtHkdRejkdh7rAAuRvEgnic4YMdq9nD2vqzHJnm6GIWmagfzM/SGZt7X1vEhUQM2uQyRulTXja1oPwFqB8k8BAg4QuawNYGhziW4A4rOaLFWvVwqjdkDO3pxwwrO5yV8U5Dyb7ID9J04E1DYwvotBFgk2b74W4eTTaevCdGI2frFMBYZwGCX0rTcIRGGIQHMUjSGubISVO0pRFylQ7QTkYzan1cQZ5eWFIx3kcUrW2HeDKrWNauNYySFFwENUgKbOwDX0GjfEfWGV5aX701iomBf+KCUje2rlJAywNDvN6AaGQkAQmN2mSwye0aWC+7yreZ5BPRM+jvNPBM+uJWWiJC1+qiQ8NJBTmoRUMG+8qJmf0lMnpfOM/DInuVTIyBeNO/EdrjyQQaWUCSB4Dbv0MYP1nnwyoJ1BcI6tyIkwgZeTr6xHP90Ve2iYbNRTadkNOHJJk6Okx4DKMNfs0MF5exLAAIeCQ2sSwQ9MAoNN8tVLCR8JB5jyDIeWGI5oG0dCG/wUYGj/qk7cDCAVB7u0pkd2O9GlgNKFTYlKgl79Z4CeCrI22EcTxZUzG92aQjKKoKm/A+t9dM+CvS43SUTz0+IkhBIx8JADJg3qZYenkuUFp8u9f/wbTBvNIpblnvAAAAABJRU5ErkJggg==" alt="" draggable="false" style="left:-30px;top:-69px;width:60px;height:79.5px"><svg class="koi-beam" viewBox="0 0 240 230" width="240" height="230" shape-rendering="crispEdges"><polygon points="120,176 8,70 232,70" fill="#00e5ff" opacity=".1"/><ellipse cx="120" cy="70" rx="112" ry="26" fill="none" stroke="#00e5ff" stroke-width="1" stroke-dasharray="3 6" opacity=".6"/></svg><i class="koi k1">${koiSpr("o")}</i><i class="koi k2">${koiSpr("b")}</i></span><svg class="pa-svg" aria-hidden="true"><polygon points="${poly}"/></svg><span class="pa-lbl"><i>+</i>New task</span></button>`;
 }
 /* COMMAND TOWER: a setback skyscraper standing directly behind the Command Tower room, so the room reads as its open ground floor.
    Drawn in the map's own projection: each wall is a flat rectangle pushed through the same iso matrix as the tiles. */
@@ -3880,7 +3880,7 @@ function projStatus(p){
 }
 /* two access levels: the Founder (everything, and sets what chiefs may do) and the Chief (the same tools, minus what the Founder switches off, and never the codes or limits) */
 const PERM_DEF={members:true,depts:true,newproject:true,complete:true,delete:false};
-const PERM_LABEL={members:['Add, edit and move agents','Chiefs can add, edit and move people.'],depts:['Add and edit departments','Chiefs can add departments and change their buildings.'],newproject:['Start new ventures','Chiefs can launch new ventures.'],complete:['Mark ventures complete','Chiefs can finish a venture and free its team.'],delete:['Delete things','Chiefs can delete agents, departments and ventures.']};
+const PERM_LABEL={members:['Add, edit and move agents','Chiefs can add, edit and move people.'],depts:['Add and edit departments','Chiefs can add departments and change their buildings.'],newproject:['Start new tasks','Chiefs can launch new tasks.'],complete:['Mark tasks complete','Chiefs can finish a task and free its team.'],delete:['Delete things','Chiefs can delete agents, departments and tasks.']};
 const perms=()=>({...PERM_DEF,...(st.perms||{})});
 const can=k=>ui.level==='president'||(ui.level==='chief'&&perms()[k]!==false&&!!perms()[k]);
 const permFor=a=>({newmember:'members',editmember:'members',newdept:'depts',editdept:'depts',newproject:'newproject',delmember:'delete',delproject:'delete',deldept:'delete',clearsample:'delete',settings:'president'})[a];
@@ -3901,25 +3901,25 @@ function renderOverview(ms,ps,counts){
   const legItems=[['free','Free',counts.free,SCOL.free]].concat(ps.filter(p=>!p.done&&byP[p.id]).map(p=>['p:'+p.id,'Deployed to '+p.name,byP[p.id],projColor(p.id)])).concat([['low','Low activity',ms.filter(m=>m.low).length,SCOL.low],['away','On leave',counts.away,SCOL.away]]);
   lgbar.innerHTML=legItems.map(([k,l,n,c])=>`<button class="lg" style="--sc:${c}" data-act="filter" data-v="${k}" aria-pressed="${ui.filter===k}" title="Show only ${esc(l.toLowerCase())} (tap again to clear)"><i class="lg-i">${ICONS[k.startsWith('p:')?'dep':k]}</i><span>${esc(l)}</span><b>${n}</b></button>`).join('')+(ui.filter!=='all'?`<button class="lg clr" data-act="filter" data-v="${ui.filter}">Clear</button>`:'');
   const live=ps.filter(p=>!p.done);
-  board.innerHTML=`<div class="dp-h"><h3><svg viewBox="0 0 24 24"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1Zm1 2v1h4V6Z"/></svg>Ventures</h3>${can('newproject')?'<button class="mini2" data-act="newproject">+ Start</button>':''}<button class="link" data-act="tab" data-v="projects">View all →</button></div>
+  board.innerHTML=`<div class="dp-h"><h3><svg viewBox="0 0 24 24"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1Zm1 2v1h4V6Z"/></svg>TASKS</h3>${can('newproject')?'<button class="mini2" data-act="newproject">+ Start</button>':''}<button class="link" data-act="tab" data-v="projects">View all →</button></div>
     ${live.length?live.map(p=>[p,urgency(p)]).sort((a,b)=>a[1].d-b[1].d).slice(0,3).map(([p,u])=>{
       const team=(p.members||[]).filter(id=>st.members[id]),[stt,cls]=projStatus(p),pct=progressOf(p);
-      const sub=u.total?(u.open?`Next: ${esc(u.next.name||'task')} · ${u.open}/${u.total} left`:'All tasks done · ready to complete'):'No tasks yet · add the first one';
+      const sub=u.total?(u.open?`Next: ${esc(u.next.name||'subtask')} · ${u.open}/${u.total} left`:'All subtasks done · ready to complete'):'No subtasks yet · add the first one';
       return `<button class="qrow u-${u.lv}" data-act="project" data-id="${p.id}" data-drop="project" style="--pc:${projColor(p.id)}"><span class="qdot"></span><span class="qmain"><span class="qhead"><b>${esc(p.name)}</b><span class="qdue ${u.lv}">${u.chip}</span></span><em><span>${sub}</span><span class="qpct">${pct}%</span></em><span class="qbar"><span style="width:${Math.max(3,pct)}%"></span></span></span><span class="qteam">${team.slice(0,3).map(id=>figure(st.members[id],id,true)).join('')}${team.length>3?`<i>+${team.length-3}</i>`:''}</span></button>`}).join('')
-      :`<p class="empty">No active ventures.${ui.unlocked?' Start one and its site appears next to the tower.':''}</p>`}${tlogMini()}`;
+      :`<p class="empty">No active tasks.${ui.unlocked?' Start one and its site appears next to the tower.':''}</p>`}${tlogMini()}`;
   const top=ms.map(m=>({m,x:bdgN(m.id)})).filter(o=>o.x>0).sort((a,b)=>b.x-a.x).slice(0,3);
   wf.innerHTML=`<h3><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6Z"/></svg>Workforce overview</h3>
     <div class="wfb">${donut(counts,total)}<ul class="legend">${legItems.map(([k,l,n,c])=>`<li><i style="background:${c}"></i>${esc(l)}<b>${n}</b><em>${pct(n)}%</em></li>`).join('')}</ul>
-    <div class="lb"><h4>Top badges</h4>${top.length?top.map(({m,x})=>`<button class="lbrow" data-act="member" data-id="${m.id}">${figure(m,m.id,true)}<span class="ell">${esc(m.name.split(' ')[0])}</span><b class="bdn">${MM}${x}</b></button>`).join(''):'<p class="empty">Finish a venture to earn a badge.</p>'}</div></div>`;
+    <div class="lb"><h4>Top badges</h4>${top.length?top.map(({m,x})=>`<button class="lbrow" data-act="member" data-id="${m.id}">${figure(m,m.id,true)}<span class="ell">${esc(m.name.split(' ')[0])}</span><b class="bdn">${MM}${x}</b></button>`).join(''):'<p class="empty">Finish a task to earn a badge.</p>'}</div></div>`;
   const ev=Object.values(st.activity).sort((a,b)=>b.t-a.t).slice(0,3);
-  feed.innerHTML=`<h3><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6Z"/></svg>Team activity</h3>${ev.length?`<ul class="evs">${ev.map(e=>`<li>${e.who&&st.members[e.who]?figure(st.members[e.who],e.who,true):'<span class="face evdot"></span>'}<span class="evt">${esc(e.text)}</span><em>${ago(e.t)}</em></li>`).join('')}</ul>`:'<p class="empty">Activity shows up here as ventures start, tasks are assigned and work is finished.</p>'}`;
+  feed.innerHTML=`<h3><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6Z"/></svg>Team activity</h3>${ev.length?`<ul class="evs">${ev.map(e=>`<li>${e.who&&st.members[e.who]?figure(st.members[e.who],e.who,true):'<span class="face evdot"></span>'}<span class="evt">${esc(e.text.replace(/^Venture started/,'Task started'))}</span><em>${ago(e.t)}</em></li>`).join('')}</ul>`:'<p class="empty">Activity shows up here as tasks start, subtasks are assigned and work is finished.</p>'}`;
 }
 function questCard(p,prev){
   const team=(p.members||[]).filter(id=>st.members[id]),due=dueText(p),pct=progressOf(p),dl=p.deliverables||[];
   return `${p.done&&(!prev||!prev.done)?'<div class="sec-label full">Completed</div>':''}<button class="mis${p.done?' done':''}" data-act="project" data-id="${p.id}" data-drop="project">
     <span class="ico">${team.length?team.slice(0,4).map(id=>figure(st.members[id],id,true)).join(''):'<span class="none">?</span>'}</span>
     <span class="mis-main"><h3>${esc(p.name)}</h3>
-      <span class="mis-sub">×${team.length} crew${dl.length?` · ${dl.filter(d=>d.done).length}/${dl.length} tasks`:''}${due?` · <span class="${due.includes('LATE')?'late':''}">${due}</span>`:''}</span>
+      <span class="mis-sub">×${team.length} crew${dl.length?` · ${dl.filter(d=>d.done).length}/${dl.length} subtasks`:''}${due?` · <span class="${due.includes('LATE')?'late':''}">${due}</span>`:''}</span>
       <span class="bar"><span class="fill" style="width:${Math.max(3,pct)}%"></span></span>
       ${p.done?`<span class="xp">${medal(p,22)}</span>`:''}</span>
     <span class="mis-big">${pct}<small>%</small></span></button>`;
@@ -3947,7 +3947,7 @@ function calGrid(y,m,evs,dayAct){
 const calBar=(scope,pid,cm,leg)=>`<div class="cal-bar"><button class="btn ghost" data-act="calnav" data-d="-1" data-scope="${scope}" data-pid="${pid}" aria-label="Previous month">‹</button><h4>${MONTHS[cm.m]} ${cm.y}</h4><button class="btn ghost" data-act="calnav" data-d="1" data-scope="${scope}" data-pid="${pid}" aria-label="Next month">›</button><button class="btn ghost" data-act="calnav" data-d="0" data-scope="${scope}" data-pid="${pid}">Today</button><span class="cal-leg">${leg}</span></div>`;
 function projCalHTML(p,pid){
   const cm=(ui.pcal=ui.pcal||{})[pid]||(ui.pcal[pid]=(()=>{const d=p.due?new Date(p.due+'T00:00'):new Date();return{y:d.getFullYear(),m:d.getMonth()}})()),t=today(),evs=[];
-  if(p.start&&p.due)evs.push({label:'Venture',start:p.start<=p.due?p.start:p.due,end:p.start<=p.due?p.due:p.start,color:'#b89a3a',cls:'dim',title:p.name+' (venture dates)'});
+  if(p.start&&p.due)evs.push({label:'Task',start:p.start<=p.due?p.start:p.due,end:p.start<=p.due?p.due:p.start,color:'#b89a3a',cls:'dim',title:p.name+' (task dates)'});
   if(p.due)evs.push({label:'★ '+p.name,start:p.due,end:p.due,color:'#f0b429',cls:'gold',title:'Due: '+p.name});
   (p.deliverables||[]).forEach(x=>{const s0=x.start||x.due,e0=x.due||x.start;if(!s0)return;const s=s0<=e0?s0:e0,e=s0<=e0?e0:s0,os=ownersOf(x).filter(i=>st.members[i]),late=!x.done&&e<t;
     evs.push({id:x.id,label:(x.done?'✓ ':'')+x.name+(os.length?' · '+os.map(firstName).join(', '):''),start:s,end:e,color:x.done?'#2fa866':late?'#f0732b':taskColor(os),cls:x.done?'dim':'',act:'caltask',title:x.name+(os.length?' · '+os.map(i=>st.members[i].name).join(', '):'')+' · '+fmtD(s)+(s!==e?' to '+fmtD(e):'')+(x.done?' (done)':late?' (overdue)':'')})});
@@ -3975,7 +3975,7 @@ function taskRow(p,pid,x){
   const os=ownersOf(x).filter(i=>st.members[i]),tint=taskTint(os);
     if(!ed)return `<li class="tk ro${x.done?' done':''}" style="${tint}" data-pid="${pid}" data-tid="${x.id}"><span class="ck">${x.done?'✓':''}</span><span class="tk-name ell">${esc(x.name)}</span><em>${ownersHTML(x)}${x.due?' · '+esc(fmtD(x.due)):''}</em></li>`;
     return `<li class="tk card${x.done?' done':''}" style="${tint}" data-pid="${pid}" data-tid="${x.id}">
-      <div class="tk-top"><input type="checkbox" class="tk-ck" aria-label="Done"${x.done?' checked':''}><input type="text" class="tk-name" value="${esc(x.name)}" aria-label="Task name"><button type="button" class="tk-x" data-act="tkdel" data-pid="${pid}" data-tid="${x.id}" aria-label="Delete task">✕</button></div>
+      <div class="tk-top"><input type="checkbox" class="tk-ck" aria-label="Done"${x.done?' checked':''}><input type="text" class="tk-name" value="${esc(x.name)}" aria-label="Subtask name"><button type="button" class="tk-x" data-act="tkdel" data-pid="${pid}" data-tid="${x.id}" aria-label="Delete subtask">✕</button></div>
       <div class="tk-who">${os.map(i=>tkBox(mem(i),false,'tkown',pid,x.id)).join('')}<button type="button" class="oslot tk-addp" data-act="tkpick" data-tid="${x.id}" aria-expanded="${ui.tkpick===x.id}" aria-label="Assign people" title="Assign people">${os.length?'+':'+ Assign'}</button>${os.length?'':'<span class="hint">Nobody yet</span>'}</div>
       ${ui.tkpick===x.id?`<div class="tk-pick"><span class="pd-h">Tap people to assign or remove them. Several are fine.</span><div class="otray">${tm.map(m=>tkBox(m,os.includes(m.id),'tkown',pid,x.id)).join('')}</div></div>`:''}
       ${dateBlock(x.start,x.due,x.id)}</li>`}
@@ -3984,10 +3984,10 @@ function tasksHTML(p,pid){
   const mem=id=>({...st.members[id],id}),tm=team.map(mem).sort((a,b)=>(st.depts[a.dept]?.order??99)-(st.depts[b.dept]?.order??99)||(b.stars||2)-(a.stars||2)||a.name.localeCompare(b.name));
   const rows=dl.map(x=>taskRow(p,pid,x)).join('');
   const sel=(ui.ntOwn&&ui.ntOwn[pid]||[]).filter(i=>st.members[i]),nts=ownersOf({owners:sel});
-  return `${dl.length?`<ul class="tkl">${rows}</ul>`:'<p class="hint" style="margin:0">No tasks yet.'+(ed?' Add the first one below.':'')+'</p>'}${ed?`<form class="tk-add card" style="${taskTint(sel)}" data-form="tkadd" data-pid="${pid}">
-    <div class="tk-top"><span class="tk-plus">+</span><input type="text" id="nt-name" placeholder="New task, e.g. Design the poster" required aria-label="New task name"><button class="btn primary tk-addbtn">Add task</button></div>
+  return `${dl.length?`<ul class="tkl">${rows}</ul>`:'<p class="hint" style="margin:0">No subtasks yet.'+(ed?' Add the first one below.':'')+'</p>'}${ed?`<form class="tk-add card" style="${taskTint(sel)}" data-form="tkadd" data-pid="${pid}">
+    <div class="tk-top"><span class="tk-plus">+</span><input type="text" id="nt-name" placeholder="New subtask, e.g. Design the poster" required aria-label="New subtask name"><button class="btn primary tk-addbtn">Add subtask</button></div>
     <div class="tk-pick"><span class="pd-h">Assign to${sel.length?` · ${sel.length} picked`:' · tap people, several are fine'}</span><div class="otray">${tm.map(m=>tkBox(m,sel.includes(m.id),'ntown',pid,'')).join('')}</div></div>
-    ${dateBlock(today(),'','')}</form><p class="hint" style="margin:0">Tip: tap an empty day on the calendar to fill in its date. Assigning a task puts those people to work.</p>`:''}`;
+    ${dateBlock(today(),'','')}</form><p class="hint" style="margin:0">Tip: tap an empty day on the calendar to fill in its date. Assigning a subtask puts those people to work.</p>`:''}`;
 }
 const leftInfo=x=>{if(x.done||!x.due)return null;const ms=new Date(x.due+'T23:59:59')-Date.now();
   if(ms<0)return{t:Math.max(1,Math.ceil(-ms/864e5))+'d overdue',c:'late'};
@@ -4004,8 +4004,8 @@ async function setDone(pid,tid,done,sub){
   x.done=done;if(done){x.doneAt=Date.now();if(sub)x.sub=sub}else delete x.doneAt;
   const ok=await save(()=>api.upd('projects',pid,{deliverables:dl}));
   if(ok&&done){const who=sub?.by||ownersOf(x)[0];logAct(`${who?firstName(who):'Someone'} ${sub?'submitted':'completed'} ${x.name}`,'task',who||'');donePop(x.name+' is done');celebrate(ownersOf(x).filter(i=>st.members[i]));
-    if(dl.length&&dl.every(d=>d.done))setTimeout(()=>toast('Every task on '+p.name+' is done.'),1100)}
-  else if(ok)toast('Task reopened');
+    if(dl.length&&dl.every(d=>d.done))setTimeout(()=>toast('Every subtask on '+p.name+' is done.'),1100)}
+  else if(ok)toast('Subtask reopened');
   return ok}
 /* the task sheet: one place to read, edit, assign, and hand in a task. It edits a draft; Save writes it. */
 function openSheet(pid,tid,pick){const p=st.projects[pid];if(!p)return;const x=tid?(p.deliverables||[]).find(d=>d.id===tid):null;if(tid&&!x)return;
@@ -4026,16 +4026,16 @@ function taskSheetHTML(p,sh,still){
   const pid=sh.pid,d=sh.draft,x=sh.isNew?null:(p.deliverables||[]).find(t=>t.id===sh.tid),ed=canEd(p);
   const team=(p.members||[]).filter(i=>st.members[i]).map(i=>({...st.members[i],id:i})).sort((a,b)=>(st.depts[a.dept]?.order??99)-(st.depts[b.dept]?.order??99)||(b.stars||2)-(a.stars||2)||a.name.localeCompare(b.name));
   const owners=d.owners.filter(i=>st.members[i]),shown=x?{...x,due:d.due}:{due:d.due,done:false};
-  const head=`<div class="pt-h"><h3>${sh.isNew?'New task':'Task'} · ${esc(p.name)}</h3><span class="pt-left">${x&&!x.done&&owners.length?'<span class="prog-chip"><i class="spin"></i>In progress</span>':''}${leftChip(shown)}</span><button type="button" class="pt-x" data-act="ptclose" aria-label="Close">×</button></div>`;
+  const head=`<div class="pt-h"><h3>${sh.isNew?'New subtask':'Subtask'} · ${esc(p.name)}</h3><span class="pt-left">${x&&!x.done&&owners.length?'<span class="prog-chip"><i class="spin"></i>In progress</span>':''}${leftChip(shown)}</span><button type="button" class="pt-x" data-act="ptclose" aria-label="Close">×</button></div>`;
   let body;
   if(ed){
     const projs=projects().filter(q=>(!q.done||q.id===pid)&&canEd(q));
-    body=`${sh.isNew&&projs.length>1?`<label class="f">Venture<select id="sh-proj">${projs.map(q=>`<option value="${q.id}"${q.id===pid?' selected':''}>${esc(q.name)}</option>`).join('')}</select></label>`:''}
+    body=`${sh.isNew&&projs.length>1?`<label class="f">Task<select id="sh-proj">${projs.map(q=>`<option value="${q.id}"${q.id===pid?' selected':''}>${esc(q.name)}</option>`).join('')}</select></label>`:''}
       <label class="f">Title<input id="sh-name" value="${esc(d.name)}" placeholder="e.g. Design the poster" autocomplete="off"></label>
       <label class="f">Description<textarea id="sh-desc" rows="4" placeholder="What needs to be done? Add details, references, links.">${esc(d.desc)}</textarea></label>
       <div class="f">Assigned to
         <div class="sh-who">${owners.map(i=>`<span class="sh-p">${figure(st.members[i],i,true)}${esc(firstName(i))}<button type="button" class="sh-rm" data-act="sown" data-id="${i}" data-pid="${pid}" aria-label="Remove ${esc(firstName(i))}">×</button></span>`).join('')}<button type="button" class="sh-assign" data-act="spick" aria-expanded="${!!sh.pick}">${owners.length?'+ Add':'+ Assign people'}</button></div>
-        ${sh.pick?(team.length?`<div class="tk-pick"><span class="pd-h">Tap people to assign or remove them. Several are fine.</span><div class="otray">${team.map(m=>miniBox(m,d.owners.includes(m.id),'sown',pid)).join('')}</div></div>`:'<p class="hint" style="margin:0">Nobody is on this venture yet. Use Edit venture to add people.</p>'):''}</div>
+        ${sh.pick?(team.length?`<div class="tk-pick"><span class="pd-h">Tap people to assign or remove them. Several are fine.</span><div class="otray">${team.map(m=>miniBox(m,d.owners.includes(m.id),'sown',pid)).join('')}</div></div>`:'<p class="hint" style="margin:0">Nobody is on this task yet. Use Edit task to add people.</p>'):''}</div>
       <div class="tk-dates"><label class="dt"><span>Assigned</span><input type="date" id="sh-start" value="${esc(d.start)}"></label><i class="dt-arrow" aria-hidden="true">→</i><label class="dt"><span>Due</span><input type="date" id="sh-due" value="${esc(d.due)}"></label>
         <span class="dt-chips"><button type="button" data-act="sdate" data-f="start" data-n="0">Assigned today</button><button type="button" data-act="sdate" data-f="due" data-n="1">Due tomorrow</button><button type="button" data-act="sdate" data-f="due" data-n="7">In a week</button><button type="button" data-act="sdate" data-f="due" data-n="14">In 2 weeks</button></span><em class="dt-len">${esc(lenText(d.start,d.due))}</em></div>`;
   }else{
@@ -4046,21 +4046,21 @@ function taskSheetHTML(p,sh,still){
   if(x){
     const s0=x.sub;
     if(x.done){
-      sub=`<section class="sh-sec sh-done"><h4>✓ Completed${x.doneAt?' · '+esc(fmtD(ymd(new Date(x.doneAt)))):''}</h4>${s0?`<p class="sh-subby">Submitted by <b>${esc(firstName(s0.by)||'someone')}</b></p>${s0.text?`<p class="sh-subtext">${esc(s0.text)}</p>`:''}${s0.link?`<a class="sh-sublink" href="${esc(s0.link)}" target="_blank" rel="noopener noreferrer">\u{1F517} ${esc(shortLink(s0.link))}</a>`:''}`:'<p class="hint" style="margin:0">Marked done without a submission.</p>'}${ed?'<div class="acts"><button type="button" class="btn ghost" data-act="sreopen">Reopen task</button></div>':''}</section>`;
+      sub=`<section class="sh-sec sh-done"><h4>✓ Completed${x.doneAt?' · '+esc(fmtD(ymd(new Date(x.doneAt)))):''}</h4>${s0?`<p class="sh-subby">Submitted by <b>${esc(firstName(s0.by)||'someone')}</b></p>${s0.text?`<p class="sh-subtext">${esc(s0.text)}</p>`:''}${s0.link?`<a class="sh-sublink" href="${esc(s0.link)}" target="_blank" rel="noopener noreferrer">\u{1F517} ${esc(shortLink(s0.link))}</a>`:''}`:'<p class="hint" style="margin:0">Marked done without a submission.</p>'}${ed?'<div class="acts"><button type="button" class="btn ghost" data-act="sreopen">Reopen subtask</button></div>':''}</section>`;
     }else{
       const sb=sh.sub||{text:'',link:''};
-      sub=`<form data-form="tsubmit" class="sh-sec sh-sub"><h4>Submission bin</h4><p class="hint" style="margin:0">Drop your finished work here: write your answer, paste a link to a Google Doc, Drive file or PDF, or both. Submitting marks the task done.</p>
+      sub=`<form data-form="tsubmit" class="sh-sec sh-sub"><h4>Submission bin</h4><p class="hint" style="margin:0">Drop your finished work here: write your answer, paste a link to a Google Doc, Drive file or PDF, or both. Submitting marks the subtask done.</p>
         <textarea id="sub-text" rows="4" placeholder="Your note or text">${esc(sb.text)}</textarea><input id="sub-link" type="url" value="${esc(sb.link)}" placeholder="https://docs.google.com/\u2026 (optional)" autocomplete="off">
         <div class="acts"><button class="btn primary">Submit &amp; mark done</button>${ed?'<button type="button" class="btn ghost" data-act="sdone">Mark done without submission</button>':''}</div></form>`;
     }
   }
-  const foot=ed?`<div class="pt-foot">${x?`<button type="button" class="btn danger" data-act="tkdel" data-pid="${pid}" data-tid="${x.id}">Delete</button>`:''}<span class="saved-pill">${savedPill()}</span><button type="button" class="btn ghost" data-act="ptclose">Cancel</button><button type="button" class="btn primary" data-act="ssave">${sh.isNew?'Create task':'Save task'}</button></div>`:'';
-  return `<div class="pt-wrap" data-act="ptclose"><aside class="pt-sheet${still?' still':''}" role="dialog" aria-label="Task details">${head}${body}${sub}${foot}</aside></div>`;
+  const foot=ed?`<div class="pt-foot">${x?`<button type="button" class="btn danger" data-act="tkdel" data-pid="${pid}" data-tid="${x.id}">Delete</button>`:''}<span class="saved-pill">${savedPill()}</span><button type="button" class="btn ghost" data-act="ptclose">Cancel</button><button type="button" class="btn primary" data-act="ssave">${sh.isNew?'Create subtask':'Save subtask'}</button></div>`:'';
+  return `<div class="pt-wrap" data-act="ptclose"><aside class="pt-sheet${still?' still':''}" role="dialog" aria-label="Subtask details">${head}${body}${sub}${foot}</aside></div>`;
 }
 /* one task row, used on the Tasks page and in a venture's List tab */
 function taskItemHTML(p,x,showProj){
   const os=ownersOf(x).filter(i=>st.members[i]);
-  return `<div class="ti${x.done?' done':''}" data-act="ptask" data-pid="${p.id}" data-tid="${x.id}" role="button" tabindex="0"><button type="button" class="ti-ck${x.done?' on':!hasOwner(x)?'':' prog'}" data-act="tcomplete" data-pid="${p.id}" data-tid="${x.id}" aria-label="${x.done?'Reopen task':'Complete task'}" title="${x.done?'Reopen':meOk(x,p)?(hasOwner(x)?'In progress. Tap to mark done':'Mark done'):'Open it to hand in your work'}">${x.done?'✓':''}</button>
+  return `<div class="ti${x.done?' done':''}" data-act="ptask" data-pid="${p.id}" data-tid="${x.id}" role="button" tabindex="0"><button type="button" class="ti-ck${x.done?' on':!hasOwner(x)?'':' prog'}" data-act="tcomplete" data-pid="${p.id}" data-tid="${x.id}" aria-label="${x.done?'Reopen subtask':'Complete subtask'}" title="${x.done?'Reopen':meOk(x,p)?(hasOwner(x)?'In progress. Tap to mark done':'Mark done'):'Open it to hand in your work'}">${x.done?'✓':''}</button>
     <span class="ti-main"><b>${esc(x.name)}</b>${x.desc?`<span class="ti-desc">${esc(x.desc)}</span>`:''}${showProj?`<span class="ti-proj">${esc(p.name)}</span>`:''}</span>
     <span class="ti-who">${os.length?os.map(i=>figure(st.members[i],i,true)).join('')+`<em>${esc(os.map(firstName).join(', '))}</em>`:'<em>Unassigned</em>'}</span>
     <span class="ti-when">${x.done?`<span class="pb-due">${x.doneAt?'Done '+esc(fmtD(ymd(new Date(x.doneAt)))):'Done'}</span>`:`<span class="pb-due">${x.due?esc(fmtD(x.due)):'No date'}</span>${leftChip(x)}`}${x.sub?'<span class="ti-sub">\u{1F4CE} Submitted</span>':''}</span></div>`;
@@ -4073,13 +4073,13 @@ function boardCardHTML(p,x){
   return `<button type="button" class="pb-card${x.done?' done':''}" style="${taskTint(os)}" data-act="ptask" data-pid="${p.id}" data-tid="${x.id}"${canEd(p)?' draggable="true"':''}><span class="pb-top"><span class="pb-t">${!x.done&&os.length?'<i class="spin" title="In progress"></i>':''}${esc(x.name)}</span>${leftChip(x)}</span>${x.desc?`<span class="pb-desc">${esc(x.desc)}</span>`:''}<span class="pb-row">${x.due?`<span class="pb-due${dc}">${esc(fmtD(x.due))}</span>`:'<span class="pb-due">No date</span>'}${x.sub?'<span class="ti-sub">\u{1F4CE}</span>':''}<span class="pb-who">${os.map(i=>figure(st.members[i],i,true)).join('')}</span></span></button>`;
 }
 function kanbanHTML(p,pid){
-  const dl=p.deliverables||[],cols=[['todo','To do',x=>!x.done&&!hasOwner(x),'Nothing waiting.'],['doing','In progress',x=>!x.done&&hasOwner(x),'Nobody is on a task right now.'],['done','Done',x=>x.done,'Finished tasks land here.']];
-  return `<div class="pb">${cols.map(([k,l,f,em])=>{const xs=dl.filter(f);return `<div class="pb-col" data-col="${k}" data-pid="${pid}"><h4>${l}<b>${xs.length}</b></h4>${xs.map(x=>boardCardHTML(p,x)).join('')||`<p class="pb-empty">${em}</p>`}${k==='todo'?(canEd(p)?`<button type="button" class="pb-addbtn" data-act="snew" data-pid="${pid}">+ Add a task</button>`:''):''}</div>`}).join('')}</div><p class="hint pb-tip">${canEd(p)?'Tap a card to edit it. A task moves to In progress once someone is assigned. Drag a card to Done when it is finished.':'Tap a card to open it. Use the Submission bin inside to hand in your work.'}</p>`;
+  const dl=p.deliverables||[],cols=[['todo','To do',x=>!x.done&&!hasOwner(x),'Nothing waiting.'],['doing','In progress',x=>!x.done&&hasOwner(x),'Nobody is on a subtask right now.'],['done','Done',x=>x.done,'Finished subtasks land here.']];
+  return `<div class="pb">${cols.map(([k,l,f,em])=>{const xs=dl.filter(f);return `<div class="pb-col" data-col="${k}" data-pid="${pid}"><h4>${l}<b>${xs.length}</b></h4>${xs.map(x=>boardCardHTML(p,x)).join('')||`<p class="pb-empty">${em}</p>`}${k==='todo'?(canEd(p)?`<button type="button" class="pb-addbtn" data-act="snew" data-pid="${pid}">+ Add a subtask</button>`:''):''}</div>`}).join('')}</div><p class="hint pb-tip">${canEd(p)?'Tap a card to edit it. A subtask moves to In progress once someone is assigned. Drag a card to Done when it is finished.':'Tap a card to open it. Use the Submission bin inside to hand in your work.'}</p>`;
 }
 function taskListHTML(p,pid){
   const dl=p.deliverables||[],open=dl.filter(x=>!x.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')),done=dl.filter(x=>x.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
-  return `<div class="ps-sech"><h3>Tasks · ${done.length}/${dl.length}</h3>${canEd(p)?`<button type="button" class="btn primary" data-act="snew" data-pid="${pid}">+ Add task</button>`:''}</div>
-    ${open.length?`<div class="tilist">${open.map(x=>taskItemHTML(p,x,false)).join('')}</div>`:'<p class="hint" style="margin:0">'+(dl.length?'Nothing open. Every task is done.':'No tasks yet.')+'</p>'}
+  return `<div class="ps-sech"><h3>Subtasks · ${done.length}/${dl.length}</h3>${canEd(p)?`<button type="button" class="btn primary" data-act="snew" data-pid="${pid}">+ Add subtask</button>`:''}</div>
+    ${open.length?`<div class="tilist">${open.map(x=>taskItemHTML(p,x,false)).join('')}</div>`:'<p class="hint" style="margin:0">'+(dl.length?'Nothing open. Every subtask is done.':'No subtasks yet.')+'</p>'}
     ${done.length?`<h4 class="ti-h">Completed</h4><div class="tilist">${done.map(x=>taskItemHTML(p,x,false)).join('')}</div>`:''}`;
 }
 const tgHandle=id=>{const m=st.members[id],h=((m&&m.telegram)||'').replace(/^@/,'').trim();return h?'@'+h:(m?m.name.split(' ')[0]:'')};
@@ -4109,14 +4109,14 @@ function renderProjSpace(){
     :tab==='list'?`<section class="ps-sec">${taskListHTML(p,pid)}</section>`
     :tab==='calendar'?`<section class="ps-sec">${projCalHTML(p,pid)}</section>`
     :tab==='team'?`<section class="ps-sec"><h3>Team map \u00B7 ${team.length}</h3>${mindmapHTML(p,pid)}</section>`
-    :`${tgBoxHTML(p,pid)}<section class="ps-sec"><h3>Activity</h3>${feed.length?`<ul class="evs">${feed.map(e=>`<li>${e.who&&st.members[e.who]?figure(st.members[e.who],e.who,true):'<span class="face evdot"></span>'}<span class="evt">${esc(e.text)}</span><em>${ago(e.t)}</em></li>`).join('')}</ul>`:'<p class="hint" style="margin:0">Updates about this venture show up here.</p>'}</section>`;
-  projspace.innerHTML=`<div class="pg-h"><button class="btn ghost" data-act="tab" data-v="projects">← Ventures</button><h2>${esc(p.name)}</h2>${p.done?medal(p,34):''}<span class="pd-state ${scl}" style="margin-left:0">${stt}</span><span class="r-tools">${canEd(p)?(canComplete(p)?(p.done?`<button class="btn ghost" data-act="preopen" data-id="${pid}">Reopen venture</button>`:`<button class="btn pc-btn${ui.pcarm===pid?' arm':''}" data-act="pcomplete" data-id="${pid}">${ui.pcarm===pid?'Click again to complete':'\u2713 Mark venture complete'}</button>`):'')+`<button class="btn primary" data-act="editproject" data-id="${pid}">Edit venture</button>`:''}</span></div>
+    :`${tgBoxHTML(p,pid)}<section class="ps-sec"><h3>Activity</h3>${feed.length?`<ul class="evs">${feed.map(e=>`<li>${e.who&&st.members[e.who]?figure(st.members[e.who],e.who,true):'<span class="face evdot"></span>'}<span class="evt">${esc(e.text.replace(/^Venture started/,'Task started'))}</span><em>${ago(e.t)}</em></li>`).join('')}</ul>`:'<p class="hint" style="margin:0">Updates about this task show up here.</p>'}</section>`;
+  projspace.innerHTML=`<div class="pg-h"><button class="btn ghost" data-act="tab" data-v="projects">← Tasks</button><h2>${esc(p.name)}</h2>${p.done?medal(p,34):''}<span class="pd-state ${scl}" style="margin-left:0">${stt}</span><span class="r-tools">${canEd(p)?(canComplete(p)?(p.done?`<button class="btn ghost" data-act="preopen" data-id="${pid}">Reopen task</button>`:`<button class="btn pc-btn${ui.pcarm===pid?' arm':''}" data-act="pcomplete" data-id="${pid}">${ui.pcarm===pid?'Click again to complete':'\u2713 Mark task complete'}</button>`):'')+`<button class="btn primary" data-act="editproject" data-id="${pid}">Edit task</button>`:''}</span></div>
   <div class="ps-body">
     <div class="ps-hero">${p.desc?`<p class="desc" style="margin:0">${esc(p.desc)}</p>`:''}
-      <div class="ps-meta"><div class="ps-k"><b>${pct}%</b><span>Done</span></div><div class="ps-k"><b>${nDone}/${dl.length}</b><span>Tasks</span></div>${canEd(p)&&ui.psdue?`<form class="ps-k ps-dueform" data-form="duesave" data-pid="${pid}"><input type="date" value="${esc(p.due||'')}" aria-label="Due date"><span><button class="btn primary pd-sv">Save</button><button type="button" class="btn ghost pd-sv" data-act="psdue">Cancel</button></span></form>`:canEd(p)?`<button type="button" class="ps-k ps-kdue${late?' late':''}" data-act="psdue" title="Change the due date"><b>${p.due?fmtD(p.due):'Set date'}<i>\u270E</i></b><span>${p.due?(p.done?'Finished':dueText(p).toLowerCase()):'No due date'}</span></button>`:`<div class="ps-k${late?' late':''}"><b>${p.due?fmtD(p.due):'\u2013'}</b><span>${p.due?(p.done?'Finished':dueText(p).toLowerCase()):'No due date'}</span></div>`}
+      <div class="ps-meta"><div class="ps-k"><b>${pct}%</b><span>Done</span></div><div class="ps-k"><b>${nDone}/${dl.length}</b><span>Subtasks</span></div>${canEd(p)&&ui.psdue?`<form class="ps-k ps-dueform" data-form="duesave" data-pid="${pid}"><input type="date" value="${esc(p.due||'')}" aria-label="Due date"><span><button class="btn primary pd-sv">Save</button><button type="button" class="btn ghost pd-sv" data-act="psdue">Cancel</button></span></form>`:canEd(p)?`<button type="button" class="ps-k ps-kdue${late?' late':''}" data-act="psdue" title="Change the due date"><b>${p.due?fmtD(p.due):'Set date'}<i>\u270E</i></b><span>${p.due?(p.done?'Finished':dueText(p).toLowerCase()):'No due date'}</span></button>`:`<div class="ps-k${late?' late':''}"><b>${p.due?fmtD(p.due):'\u2013'}</b><span>${p.due?(p.done?'Finished':dueText(p).toLowerCase()):'No due date'}</span></div>`}
         <button type="button" class="ps-team" data-act="ptab" data-v="team" title="See the team" aria-label="Team: ${team.length} people">${team.slice(0,8).map(id=>figure(st.members[id],id,true)).join('')}${team.length>8?`<i>+${team.length-8}</i>`:''}${team.length?'':'<em>No one yet</em>'}</button></div>
       <span class="bar"><span class="fill" style="width:${Math.max(2,pct)}%"></span></span></div>
-    <nav class="ps-tabs" role="tablist" aria-label="Venture views">${PTABS.map(([k,l])=>`<button type="button" role="tab" aria-selected="${tab===k}" data-act="ptab" data-v="${k}">${l}${k==='list'?`<small>${dl.length}</small>`:k==='team'?`<small>${team.length}</small>`:''}</button>`).join('')}</nav>
+    <nav class="ps-tabs" role="tablist" aria-label="Task views">${PTABS.map(([k,l])=>`<button type="button" role="tab" aria-selected="${tab===k}" data-act="ptab" data-v="${k}">${l}${k==='list'?`<small>${dl.length}</small>`:k==='team'?`<small>${team.length}</small>`:''}</button>`).join('')}</nav>
     <div class="ps-pane">${pane}</div>
   </div>`;
 
@@ -4130,7 +4130,7 @@ function renderCalendar(){
   const evs=[],nodate=[];
   ps.forEach(p=>{const e0=p.due||p.start;if(!e0){nodate.push(p);return}const s0=p.start||p.due,s=s0<=e0?s0:e0,e=s0<=e0?e0:s0;
     evs.push({id:p.id,label:(p.done?'✓ ':'')+p.name,start:e,end:e,span:[s,e],color:p.done?'#6f6a8a':`hsl(${hue(p.name)} 60% 50%)`,cls:p.done?'dim':'',act:'project',title:p.name+' · '+(s!==e?'started '+fmtD(s)+', due '+fmtD(e):fmtD(e))+(p.done?' (completed)':'')})});
-  calpage.innerHTML=`<div class="pg-h"><h2>Calendar</h2><span class="hint">COMMAND CITY events. Tap one to open its venture space.${ui.unlocked?' Tap an empty day to start a new event there.':''}</span></div>
+  calpage.innerHTML=`<div class="pg-h"><h2>Calendar</h2><span class="hint">COMMAND CITY events. Tap one to open its task space.${ui.unlocked?' Tap an empty day to start a new event there.':''}</span></div>
     <div class="ps-body">${calBar('g','',cm,'<span>Each event sits on its due date. Hover one to see when it started.</span><span style="--ec:#6f6a8a"><i></i>Completed</span>')}${calGrid(cm.y,cm.m,evs,ui.unlocked?'gcalday':'')}
     ${nodate.length?`<p class="hint" style="margin:0">No date yet: ${nodate.map(p=>`<button class="link" data-act="project" data-id="${p.id}">${esc(p.name)}</button>`).join(' · ')}</p>`:''}</div>`;
 }
@@ -4164,13 +4164,13 @@ function boardHTML(p,pid){
   const rowHTML=(r,i)=>{const v=r.virtual;
     return `<div class="orow${r.lead?' lead':''}${ed&&r.id===active?' active':''}${v?' loose':''}" data-drop="orow" data-id="${r.id}" data-pid="${pid}">
       <div class="or-h">${ed&&!v?`<input class="ob-rname" value="${esc(r.name)}" data-row="${r.id}" data-pid="${pid}" aria-label="Row name">`:`<b class="ob-rn">${esc(r.name)}</b>`}${r.lead?'<span class="or-tag">Leads</span>':''}<span class="or-n">${r.ids.length}</span>
-        ${ed&&!v?`<span class="or-tools"><button data-act="orsel" data-row="${r.id}" data-pid="${pid}" title="Tray taps add people to this row">◎</button><button data-act="orlead" data-row="${r.id}" data-pid="${pid}" title="Make this a Leads row (or not)">♛</button><button data-act="orup" data-row="${r.id}" data-pid="${pid}" title="Move row up">▲</button><button data-act="ordown" data-row="${r.id}" data-pid="${pid}" title="Move row down">▼</button><button data-act="ordel" data-row="${r.id}" data-pid="${pid}" title="Delete row (people stay on the venture)">✕</button></span>`:''}</div>
+        ${ed&&!v?`<span class="or-tools"><button data-act="orsel" data-row="${r.id}" data-pid="${pid}" title="Tray taps add people to this row">◎</button><button data-act="orlead" data-row="${r.id}" data-pid="${pid}" title="Make this a Leads row (or not)">♛</button><button data-act="orup" data-row="${r.id}" data-pid="${pid}" title="Move row up">▲</button><button data-act="ordown" data-row="${r.id}" data-pid="${pid}" title="Move row down">▼</button><button data-act="ordel" data-row="${r.id}" data-pid="${pid}" title="Delete row (people stay on the task)">✕</button></span>`:''}</div>
       <div class="or-slots">${r.ids.map(id=>box(id,r.lead)).join('')}${ed&&!v?`<button class="oslot" data-act="oslot" data-row="${r.id}" data-pid="${pid}" aria-label="Move the selected person here">+</button>`:''}${!r.ids.length&&!ed?'<span class="hint">Empty</span>':''}</div></div>`};
   const all=rows.concat(loose.length?[{id:'loose',name:'Unplaced',lead:false,virtual:true,ids:loose}]:[]);
   const sel=ui.osel&&team.includes(ui.osel)?st.members[ui.osel]:null;
   return `<div class="ob">
     ${ed?`<div class="ob-bar"><button class="btn ghost" data-act="oradd" data-pid="${pid}">+ Add row</button><button class="btn ghost" data-act="ordept" data-pid="${pid}">Group by department</button><span class="hint">Drag people between rows, or tap a person then tap + on a row.</span></div>`:''}
-    ${sel?`<div class="ob-sel"><b>${esc(sel.name)}</b> selected<button class="btn ghost" data-act="oprofile">Open profile</button><button class="btn danger" data-act="oremove" data-pid="${pid}">Remove from venture</button>${ed&&rep[ui.osel]?`<label class="ob-rep">Reports to <select id="ob-rep" data-pid="${pid}" data-id="${ui.osel}">${leadIds.map(l=>`<option value="${l}"${rep[ui.osel]===l?' selected':''}>${esc(st.members[l].name)}</option>`).join('')}</select></label>`:''}<button class="btn ghost" data-act="odesel">Done</button></div>`:''}
+    ${sel?`<div class="ob-sel"><b>${esc(sel.name)}</b> selected<button class="btn ghost" data-act="oprofile">Open profile</button><button class="btn danger" data-act="oremove" data-pid="${pid}">Remove from task</button>${ed&&rep[ui.osel]?`<label class="ob-rep">Reports to <select id="ob-rep" data-pid="${pid}" data-id="${ui.osel}">${leadIds.map(l=>`<option value="${l}"${rep[ui.osel]===l?' selected':''}>${esc(st.members[l].name)}</option>`).join('')}</select></label>`:''}<button class="btn ghost" data-act="odesel">Done</button></div>`:''}
     <div class="ob-wrap"><svg class="ob-lines" data-pid="${pid}" aria-hidden="true"></svg><div class="orows">${all.map(rowHTML).join('')}</div></div>
     ${ed?trayHTML(p,pid):''}
   </div>`;
@@ -4206,7 +4206,7 @@ function mindmapHTML(p,pid){
   const add=ui.mmadd&&ui.mmadd.pid===pid&&ed?ui.mmadd:null;
   const under=sel?`<button class="btn ghost" data-act="mmadd" data-pid="${pid}" data-parent="${sel}">+ Add person under</button><button class="btn ghost" data-act="mmaddteam" data-pid="${pid}" data-parent="${sel}">+ Add team under</button>`:'';
   const bar=!sel?'':selTeam?(ed?`<div class="ob-sel"><span class="mm-ico">▦</span><input id="tm-name" class="tm-name" value="${esc(selTeam.name)}" data-pid="${pid}" data-id="${sel}" aria-label="Team name" maxlength="40"><button class="btn primary" data-act="tmsave" data-pid="${pid}" data-id="${sel}">Save name</button>${under}<button class="btn danger" data-act="tmdel" data-pid="${pid}" data-id="${sel}">Delete team</button><button class="btn ghost" data-act="odesel">Done</button></div>`:'')
-    :`<div class="ob-sel"><b>${esc(selM.name)}</b> selected<button class="btn ghost" data-act="oprofile">Open profile</button>${ed?under+(par[sel]!=='root'?`<button class="btn ghost" data-act="mmlead" data-pid="${pid}">Make top level</button>`:'')+`<button class="btn danger" data-act="oremove" data-pid="${pid}">Remove from venture</button>`:''}<button class="btn ghost" data-act="odesel">Done</button></div>`;
+    :`<div class="ob-sel"><b>${esc(selM.name)}</b> selected<button class="btn ghost" data-act="oprofile">Open profile</button>${ed?under+(par[sel]!=='root'?`<button class="btn ghost" data-act="mmlead" data-pid="${pid}">Make top level</button>`:'')+`<button class="btn danger" data-act="oremove" data-pid="${pid}">Remove from task</button>`:''}<button class="btn ghost" data-act="odesel">Done</button></div>`;
   return `<div class="ob">
     ${ed?`<div class="ob-bar"><button class="btn primary" data-act="mmadd" data-pid="${pid}" data-parent="sel">+ Add people</button><button class="btn ghost" data-act="mmaddteam" data-pid="${pid}" data-parent="sel">+ Add team</button><span class="hint">Tap someone or a team to add under them, rename or remove. Drag onto another to change who they sit under.</span><span class="saved-pill">${savedPill()}</span></div>`:''}
     ${bar}
@@ -4272,8 +4272,8 @@ async function orgRows(pid,fn){const {rows,members}=getOrg(pid);fn(rows,members)
 function tlogMini(){
   const ps=projects(),pf=ui.tlproj&&st.projects[ui.tlproj]?ui.tlproj:'all';
   const rows=ps.flatMap(p=>(p.deliverables||[]).filter(x=>!x.done&&(pf==='all'||p.id===pf)).map(x=>({p,x}))).sort((a,b)=>(a.x.due||'9').localeCompare(b.x.due||'9')||a.x.name.localeCompare(b.x.name));
-  return `<div class="tlm"><div class="dp-h"><h3>Task log</h3><select id="tl-sel" class="tl-sel" aria-label="Filter the task log by venture"><option value="all">All ventures</option>${ps.filter(p=>(p.deliverables||[]).length).map(p=>`<option value="${p.id}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
-    ${rows.length?`<ul class="tlm-l">${rows.slice(0,7).map(({p,x})=>`<li><button type="button" data-act="ptask" data-pid="${p.id}" data-tid="${x.id}"><i class="tl-dot" style="background:${projColor(p.id)}"></i><span class="tlm-n"><b>${esc(x.name)}</b>${pf==='all'?`<em>${esc(p.name)}</em>`:''}</span><span class="tlm-d${x.due&&x.due<today()?' late':''}">${x.due?esc(fmtD(x.due)):'No date'}</span></button></li>`).join('')}</ul>${rows.length>7?`<button class="link tlm-more" data-act="tab" data-v="tasks">All ${rows.length} open tasks \u2192</button>`:''}`:'<p class="empty">No open tasks.</p>'}</div>`;
+  return `<div class="tlm"><div class="dp-h"><h3>Subtask log</h3><select id="tl-sel" class="tl-sel" aria-label="Filter the subtask log by task"><option value="all">All tasks</option>${ps.filter(p=>(p.deliverables||[]).length).map(p=>`<option value="${p.id}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+    ${rows.length?`<ul class="tlm-l">${rows.slice(0,7).map(({p,x})=>`<li><button type="button" data-act="ptask" data-pid="${p.id}" data-tid="${x.id}"><i class="tl-dot" style="background:${projColor(p.id)}"></i><span class="tlm-n"><b>${esc(x.name)}</b>${pf==='all'?`<em>${esc(p.name)}</em>`:''}</span><span class="tlm-d${x.due&&x.due<today()?' late':''}">${x.due?esc(fmtD(x.due)):'No date'}</span></button></li>`).join('')}</ul>${rows.length>7?`<button class="link tlm-more" data-act="tab" data-v="tasks">All ${rows.length} open subtasks \u2192</button>`:''}`:'<p class="empty">No open subtasks.</p>'}</div>`;
 }
 function taskLogHTML(){
   const ps=projects(),pf=ui.tlproj&&st.projects[ui.tlproj]?ui.tlproj:'all',showDone=!!ui.tldone,t0=today(),in7=addDays(t0,7);
@@ -4283,14 +4283,14 @@ function taskLogHTML(){
   const byDue=(a,b)=>(a.x.due||'9').localeCompare(b.x.due||'9')||a.x.name.localeCompare(b.x.name);
   const groups=['over','today','week','later','none','done'].map(k=>[k,all.filter(o=>bucket(o)===k).sort(k==='done'?(a,b)=>(b.x.doneAt||0)-(a.x.doneAt||0):byDue)]).filter(g=>g[1].length);
   const open=pid=>base.filter(o=>!o.x.done&&(pid==='all'||o.p.id===pid)).length;
-  return `<section class="tlog"><div class="ps-sech"><h3>Task log \u00B7 closest deadline first</h3><button type="button" class="chip-t${showDone?' on':''}" data-act="tldone" aria-pressed="${showDone}">${showDone?'\u2713 ':''}Show completed</button></div>
-    <div class="tp-chips" style="padding:0"><button type="button" class="tp-chip${pf==='all'?' on':''}" data-act="tlproj" data-id="all">All ventures<small>${open('all')}</small></button>${ps.filter(p=>(p.deliverables||[]).length).map(p=>`<button type="button" class="tp-chip${pf===p.id?' on':''}" data-act="tlproj" data-id="${p.id}"><i class="tl-dot" style="background:${projColor(p.id)}"></i>${esc(p.name)}<small>${open(p.id)}</small></button>`).join('')}</div>
-    ${groups.length?groups.map(([k,g])=>`<h4 class="tl-h ${k}">${names[k]}<small>${g.length}</small></h4><div class="tilist">${g.map(o=>taskItemHTML(o.p,o.x,pf==='all')).join('')}</div>`).join(''):'<p class="empty dark">Nothing to do. Every task is done.</p>'}</section>`;
+  return `<section class="tlog"><div class="ps-sech"><h3>Subtask log \u00B7 closest deadline first</h3><button type="button" class="chip-t${showDone?' on':''}" data-act="tldone" aria-pressed="${showDone}">${showDone?'\u2713 ':''}Show completed</button></div>
+    <div class="tp-chips" style="padding:0"><button type="button" class="tp-chip${pf==='all'?' on':''}" data-act="tlproj" data-id="all">All tasks<small>${open('all')}</small></button>${ps.filter(p=>(p.deliverables||[]).length).map(p=>`<button type="button" class="tp-chip${pf===p.id?' on':''}" data-act="tlproj" data-id="${p.id}"><i class="tl-dot" style="background:${projColor(p.id)}"></i>${esc(p.name)}<small>${open(p.id)}</small></button>`).join('')}</div>
+    ${groups.length?groups.map(([k,g])=>`<h4 class="tl-h ${k}">${names[k]}<small>${g.length}</small></h4><div class="tilist">${g.map(o=>taskItemHTML(o.p,o.x,pf==='all')).join('')}</div>`).join(''):'<p class="empty dark">Nothing to do. Every subtask is done.</p>'}</section>`;
 }
 function renderProjPage(ps){
-  projpage.innerHTML=`<div class="pg-h"><h2>Ventures</h2>${can('newproject')?'<button class="btn primary" data-act="newproject">+ Start new venture</button>':'<span class="hint">'+(ui.unlocked?'The Founder has turned this off for chiefs.':'Sign in to start new ventures.')+'</span>'}</div>
-    ${ui.unlocked&&ps.length?'<p class="hint pg-p">Drag an agent onto a venture to deploy them. They start working once a task is assigned.</p>':''}
-    <div class="qgrid">${ps.length?ps.map((p,i)=>questCard(p,ps[i-1])).join(''):'<p class="empty dark">No ventures yet.</p>'}</div>`;
+  projpage.innerHTML=`<div class="pg-h"><h2>TASKS</h2>${can('newproject')?'<button class="btn primary" data-act="newproject">+ Start new task</button>':'<span class="hint">'+(ui.unlocked?'The Founder has turned this off for chiefs.':'Sign in to start new tasks.')+'</span>'}</div>
+    ${ui.unlocked&&ps.length?'<p class="hint pg-p">Drag an agent onto a task to deploy them. They start working once a subtask is assigned.</p>':''}
+    <div class="qgrid">${ps.length?ps.map((p,i)=>questCard(p,ps[i-1])).join(''):'<p class="empty dark">No tasks yet.</p>'}</div>`;
 }
 function renderTasks(){
   const ps=projects(),all=ps.flatMap(p=>(p.deliverables||[]).map(x=>({p,x})));
@@ -4298,19 +4298,19 @@ function renderTasks(){
   const vis=all,openAll=vis.filter(o=>!o.x.done),histAll=vis.filter(o=>o.x.done);
   const inP=o=>pf==='all'||o.p.id===pf,byDue=(a,b)=>(a.x.due||'9').localeCompare(b.x.due||'9'),byDone=(a,b)=>(b.x.doneAt||0)-(a.x.doneAt||0)||(b.x.due||'').localeCompare(a.x.due||'');
   const open=openAll.filter(inP).sort(byDue),hist=histAll.filter(inP).sort(byDone),cnt=pid=>(view==='open'?openAll:histAll).filter(o=>pid==='all'||o.p.id===pid).length;
-  const chips=[['all','All ventures']].concat(ps.filter(p=>(p.deliverables||[]).length).map(p=>[p.id,p.name]));
+  const chips=[['all','All tasks']].concat(ps.filter(p=>(p.deliverables||[]).length).map(p=>[p.id,p.name]));
   let list;
   if(view==='open'){
     if(!open.length)list=`<p class="empty dark">Nothing open. Everything is done.</p>`;
-    else if(pf==='all'){const gs=ps.filter(p=>open.some(o=>o.p.id===p.id));list=gs.map(p=>{const pct=progressOf(p);return `<section class="tp-grp"><h3><span>${esc(p.name)}</span><small>${(p.deliverables||[]).filter(x=>x.done).length}/${(p.deliverables||[]).length} done · ${pct}%</small><button type="button" class="link" data-act="project" data-id="${p.id}">Open venture →</button></h3><div class="tilist">${open.filter(o=>o.p.id===p.id).map(o=>taskItemHTML(o.p,o.x,false)).join('')}</div></section>`}).join('')}
+    else if(pf==='all'){const gs=ps.filter(p=>open.some(o=>o.p.id===p.id));list=gs.map(p=>{const pct=progressOf(p);return `<section class="tp-grp"><h3><span>${esc(p.name)}</span><small>${(p.deliverables||[]).filter(x=>x.done).length}/${(p.deliverables||[]).length} done · ${pct}%</small><button type="button" class="link" data-act="project" data-id="${p.id}">Open task →</button></h3><div class="tilist">${open.filter(o=>o.p.id===p.id).map(o=>taskItemHTML(o.p,o.x,false)).join('')}</div></section>`}).join('')}
     else list=`<div class="tilist">${open.map(o=>taskItemHTML(o.p,o.x,false)).join('')}</div>`;
   }else{
-    list=hist.length?`<div class="tilist">${hist.map(o=>taskItemHTML(o.p,o.x,pf==='all')).join('')}</div>`:'<p class="empty dark">Finished tasks will be listed here, newest first.</p>';
+    list=hist.length?`<div class="tilist">${hist.map(o=>taskItemHTML(o.p,o.x,pf==='all')).join('')}</div>`:'<p class="empty dark">Finished subtasks will be listed here, newest first.</p>';
   }
-  taskpage.innerHTML=`<div class="pg-h"><h2>Tasks</h2>${ui.unlocked?'<button class="btn primary" data-act="snew" data-pid="">+ New task</button>':''}</div>
+  taskpage.innerHTML=`<div class="pg-h"><h2>Subtasks</h2>${ui.unlocked?'<button class="btn primary" data-act="snew" data-pid="">+ New subtask</button>':''}</div>
     <div class="tp-bar"><div class="tp-tabs" role="tablist"><button type="button" role="tab" aria-selected="${view==='open'}" data-act="tview" data-v="open">Open<small>${openAll.length}</small></button><button type="button" role="tab" aria-selected="${view==='history'}" data-act="tview" data-v="history">History<small>${histAll.length}</small></button></div></div>
     <div class="tp-chips">${chips.map(([id,l])=>`<button type="button" class="tp-chip${pf===id?' on':''}" data-act="tproj" data-id="${id}">${esc(l)}<small>${cnt(id)}</small></button>`).join('')}</div>
-    <p class="hint pg-p" style="margin:0 0 6px">${ui.unlocked?'Tap a task to edit it. Tap the circle to mark it done.':'Tap a task to open it. Use the Submission bin inside to hand in your work.'}</p>
+    <p class="hint pg-p" style="margin:0 0 6px">${ui.unlocked?'Tap a subtask to edit it. Tap the circle to mark it done.':'Tap a subtask to open it. Use the Submission bin inside to hand in your work.'}</p>
     <div class="tp-list">${list}</div>`;
 }
 async function taskEdit(row,el){
@@ -4332,8 +4332,8 @@ function profTasksHTML(id,m){
   const ps=activeOf(id),mine=[];
   ps.forEach(p=>(p.deliverables||[]).forEach(x=>{if(ownersOf(x).includes(id)&&!x.done)mine.push({p,x})}));
   if(!ps.length&&!mine.length)return `<div class="pf-tk"><h4>Working on</h4><p class="hint" style="margin:0">${m.task?esc(m.task):'Nothing right now.'}</p></div>`;
-  return `<div class="pf-tk"><h4>Working on</h4>${mine.length?`<ul class="pf-tasks">${mine.map(({p,x})=>`<li><button type="button" class="pf-tn link" data-act="opentask" data-pid="${p.id}" data-tid="${x.id}">${esc(x.name)}</button><em>${esc(p.name)}${x.due?' · '+esc(fmtD(x.due)):''}</em>${ui.unlocked?`<button type="button" class="pf-done" data-act="pfdone" data-pid="${p.id}" data-tid="${x.id}" title="Mark done" aria-label="Mark done">✓</button>`:''}</li>`).join('')}</ul>`:`<p class="hint" style="margin:0">No open tasks \u00B7 on ${ps.map(p=>esc(p.name)).join(', ')}.</p>`}
-    ${ps.some(canEd)?`<button type="button" class="btn primary pf-assign" data-act="pfassign" data-id="${id}">Assign a task \u2192</button>`:ps.length?'<p class="hint" style="margin:0">Only the Founder or people on the venture can assign tasks.</p>':''}</div>`;
+  return `<div class="pf-tk"><h4>Working on</h4>${mine.length?`<ul class="pf-tasks">${mine.map(({p,x})=>`<li><button type="button" class="pf-tn link" data-act="opentask" data-pid="${p.id}" data-tid="${x.id}">${esc(x.name)}</button><em>${esc(p.name)}${x.due?' · '+esc(fmtD(x.due)):''}</em>${ui.unlocked?`<button type="button" class="pf-done" data-act="pfdone" data-pid="${p.id}" data-tid="${x.id}" title="Mark done" aria-label="Mark done">✓</button>`:''}</li>`).join('')}</ul>`:`<p class="hint" style="margin:0">No open subtasks \u00B7 on ${ps.map(p=>esc(p.name)).join(', ')}.</p>`}
+    ${ps.some(canEd)?`<button type="button" class="btn primary pf-assign" data-act="pfassign" data-id="${id}">Assign a subtask \u2192</button>`:ps.length?'<p class="hint" style="margin:0">Only the Founder or people on the task can assign subtasks.</p>':''}</div>`;
 }
 function renderView(){
   const v=ui.view;
@@ -4343,7 +4343,7 @@ function renderView(){
   if(v.k==='lock'){
     const setting=st.lock===null;
     h=`<div class="ph"><h2>${setting?'Create the Founder code':'Sign in'}</h2><button class="x" data-act="close" aria-label="Close">×</button></div>
-      <p class="hint" style="margin:0">${setting?'No code is set yet. Choose the Founder code to unlock editing.':'Enter the Founder code or the Chief code to edit agents, departments and ventures.'}</p>
+      <p class="hint" style="margin:0">${setting?'No code is set yet. Choose the Founder code to unlock editing.':'Enter the Founder code or the Chief code to edit agents, departments and tasks.'}</p>
       <form data-form="lock" class="pick"><label class="f">Access code<input id="code" class="code" type="password" autocomplete="off" required></label>
       ${v.err?`<p class="err">${esc(v.err)}</p>`:''}<div class="acts"><button class="btn primary">${setting?'Save code & unlock':'Unlock'}</button></div></form>`;
   }
@@ -4380,7 +4380,7 @@ ${(()=>{const lk=f.look||(f.look=npcLook({},uid()));ensureLook(lk);const sw=(lab
         <label class="f">Other info<textarea id="m-notes" placeholder="Skills, equity, time zone, anything worth knowing">${esc(f.notes)}</textarea></label>
         <label class="f">Current task<input id="m-task" value="${esc(f.task)}" placeholder="What are they building right now?"></label>
         <label class="f">Availability<select id="m-avail"><option value="active"${!f.away&&!f.low?' selected':''}>Active</option><option value="leave"${f.away?' selected':''}>On leave (rests in the Rest area unless deployed)</option><option value="low"${f.low&&!f.away?' selected':''}>Low activity (stays in their office)</option></select></label>
-        ${m?`<p class="hint" style="margin:0">Ventures: ${activeOf(v.id).map(p=>esc(p.name)).join(', ')||'none'}</p>`:''}
+        ${m?`<p class="hint" style="margin:0">Tasks: ${activeOf(v.id).map(p=>esc(p.name)).join(', ')||'none'}</p>`:''}
         <div class="acts">${m&&can('delete')?`<button type="button" class="btn danger${v.arm?' arm':''}" data-act="delmember">${v.arm?'Click again to remove':'Remove agent'}</button>`:''}<button class="btn primary">${m?'Save':'Add to the team'}</button></div>
       </form>`;
     }
@@ -4393,23 +4393,23 @@ ${(()=>{const lk=f.look||(f.look=npcLook({},uid()));ensureLook(lk);const sw=(lab
       const dd=p.due?new Date(p.due+'T00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})+(p.done?'':' · '+dueText(p).toLowerCase()):'No date';
       h=`<div class="ph"><h2>${esc(p.name)}</h2>${p.done?medal(p,34):''}<span class="pd-state ${scl}">${stt}</span><button class="x" data-act="close" aria-label="Close">×</button></div>
         ${p.desc?`<p class="desc" style="font-size:15px;margin:0">${esc(p.desc)}</p>`:''}
-        <div class="pd-meta"><span class="pd-chip"><b>${pct}%</b> done</span>${v.dueEdit?`<form class="pd-chip pd-dueform" data-form="duesave" data-pid="${v.id}"><label>Due <input type="date" value="${esc(p.due||'')}" aria-label="Due date"></label><button class="btn primary pd-sv">Save</button><button type="button" class="btn ghost pd-sv" data-act="pdueclose">Cancel</button>${p.due?'<button type="button" class="btn ghost pd-sv" data-act="pdueclear">No date</button>':''}</form>`:`<button type="button" class="pd-chip pd-edit" data-act="pdue" data-pid="${v.id}" title="Change the due date">Due <b>${dd}</b><i>\u270E</i></button>`}<span class="pd-chip"><b>${team.length}</b> crew</span><span class="pd-btns"><button class="btn pd-open" data-act="project" data-id="${v.id}">Open venture space \u2192</button>${canEd(p)?`<button class="btn primary" data-act="editproject" data-id="${v.id}">Edit venture</button>`:''}</span></div>
+        <div class="pd-meta"><span class="pd-chip"><b>${pct}%</b> done</span>${v.dueEdit?`<form class="pd-chip pd-dueform" data-form="duesave" data-pid="${v.id}"><label>Due <input type="date" value="${esc(p.due||'')}" aria-label="Due date"></label><button class="btn primary pd-sv">Save</button><button type="button" class="btn ghost pd-sv" data-act="pdueclose">Cancel</button>${p.due?'<button type="button" class="btn ghost pd-sv" data-act="pdueclear">No date</button>':''}</form>`:`<button type="button" class="pd-chip pd-edit" data-act="pdue" data-pid="${v.id}" title="Change the due date">Due <b>${dd}</b><i>\u270E</i></button>`}<span class="pd-chip"><b>${team.length}</b> crew</span><span class="pd-btns"><button class="btn pd-open" data-act="project" data-id="${v.id}">Open task space \u2192</button>${canEd(p)?`<button class="btn primary" data-act="editproject" data-id="${v.id}">Edit task</button>`:''}</span></div>
         <span class="bar"><span class="fill" style="width:${Math.max(2,pct)}%"></span></span>
         <div class="pd-h">Crew</div>
-        ${team.length?`<div class="pd-crew">${team.map(crewCard).join('')}</div>`:'<p class="hint" style="margin:0">No one on this venture yet.</p>'}
-        ${dl.length?`<div class="pd-h">Tasks · ${dl.filter(x=>x.done).length}/${dl.length}</div><ul class="dlv">${dl.map(x=>`<li class="${x.done?'done':''}"><span class="ck">${x.done?'✓':''}</span><button type="button" class="link ell" data-act="opentask" data-pid="${v.id}" data-tid="${x.id}">${esc(x.name)}</button><em>${ownersHTML(x)}${x.due?' · '+esc(dueText({due:x.due,done:x.done})||x.due).toLowerCase():''}</em></li>`).join('')}</ul>`:''}`;
+        ${team.length?`<div class="pd-crew">${team.map(crewCard).join('')}</div>`:'<p class="hint" style="margin:0">No one on this task yet.</p>'}
+        ${dl.length?`<div class="pd-h">Subtasks · ${dl.filter(x=>x.done).length}/${dl.length}</div><ul class="dlv">${dl.map(x=>`<li class="${x.done?'done':''}"><span class="ck">${x.done?'✓':''}</span><button type="button" class="link ell" data-act="opentask" data-pid="${v.id}" data-tid="${x.id}">${esc(x.name)}</button><em>${ownersHTML(x)}${x.due?' · '+esc(dueText({due:x.due,done:x.done})||x.due).toLowerCase():''}</em></li>`).join('')}</ul>`:''}`;
     }else{
-      h=`<div class="ph"><h2>${p?'Edit venture':'Create new venture'}</h2><button class="x" data-act="close" aria-label="Close">×</button></div>
+      h=`<div class="ph"><h2>${p?'Edit task':'Create new task'}</h2><button class="x" data-act="close" aria-label="Close">×</button></div>
       <form data-form="project" class="pick">
-        <label class="f">Venture name<input id="p-name" required value="${esc(f.name)}" placeholder="e.g. Freshmen Orientation Night"></label>
+        <label class="f">Task name<input id="p-name" required value="${esc(f.name)}" placeholder="e.g. Freshmen Orientation Night"></label>
         <label class="f">Brief<textarea id="p-desc" placeholder="What's the goal?">${esc(f.desc)}</textarea></label>
         <div class="row"><label class="f">Starts (optional, for multi-day events)<input id="p-start" type="date" value="${esc(f.start||'')}"></label><label class="f">Due / event date<input id="p-due" type="date" value="${esc(f.due)}"></label>
         ${f.deliverables.length?'<span class="hint" style="align-self:end">Progress follows the deliverables below.</span>':`<label class="f">Progress · <span id="p-pv">${f.progress}%</span><input id="p-prog" type="range" min="0" max="100" step="5" value="${f.progress}"></label>`}</div>
-        ${p?`<p class="hint" style="margin:0">The team, leads and tasks of this venture are managed on its own page: open the venture, then use the Board and Team tabs. Marking the venture complete is there too.</p>`:`<div class="f" style="gap:8px">Team · tap to add or remove<span class="hint" style="font-weight:400">Faded with an orange tag = already on another venture.</span><button type="button" class="chip-t${ui.hidedep?' on':''}" data-act="hidedep" aria-pressed="${!!ui.hidedep}">${ui.hidedep?'\u2713 ':''}Hide people already on a venture</button>
+        ${p?`<p class="hint" style="margin:0">The team, leads and subtasks of this task are managed on its own page: open the task, then use the Board and Team tabs. Marking the task complete is there too.</p>`:`<div class="f" style="gap:8px">Team · tap to add or remove<span class="hint" style="font-weight:400">Faded with an orange tag = already on another task.</span><button type="button" class="chip-t${ui.hidedep?' on':''}" data-act="hidedep" aria-pressed="${!!ui.hidedep}">${ui.hidedep?'\u2713 ':''}Hide people already on a task</button>
         ${depts().map(d=>{const ms=sorted(st.members,(a,b)=>(b.stars||2)-(a.stars||2)).filter(m=>m.dept===d.id&&(!ui.hidedep||f.members.includes(m.id)||!activeOf(m.id).some(q=>q.id!==v.id)));return ms.length?`<div class="pick-dept"><span class="plate">${esc(d.name.toUpperCase())}</span>${ms.map(m=>{const s=statusOf(m.id,m);return pickBox(m,f.members.includes(m.id),v.id)}).join('')}</div>`:''}).join('')}</div>
-        <p class="hint" style="margin:0">Leads and the team layout are arranged on the venture's own page (open the venture, then use the team board).</p>
+        <p class="hint" style="margin:0">Leads and the team layout are arranged on the task's own page (open the task, then use the team board).</p>
         `}
-        <div class="acts">${p&&can('delete')?`<button type="button" class="btn danger${v.arm?' arm':''}" data-act="delproject">${v.arm?'Click again to delete':'Delete venture'}</button>`:''}<button class="btn primary">${p?'Save':'Launch venture'}</button></div>
+        <div class="acts">${p&&can('delete')?`<button type="button" class="btn danger${v.arm?' arm':''}" data-act="delproject">${v.arm?'Click again to delete':'Delete task'}</button>`:''}<button class="btn primary">${p?'Save':'Launch task'}</button></div>
       </form>`;
     }
   }
@@ -4432,8 +4432,8 @@ ${(()=>{const lk=f.look||(f.look=npcLook({},uid()));ensureLook(lk);const sw=(lab
     <form data-form="chiefcode" class="pick"><label class="f">${st.chief?'New Chief code':'Chief code'}<input id="chiefcode" class="code" type="password" minlength="4" required autocomplete="off"></label>
     <div class="acts"><button class="btn primary">${st.chief?'Change Chief code':'Set Chief code'}</button></div></form></div>`}
     <div class="set-sec"><h4>What chiefs can do</h4><div class="perm-list">${Object.keys(PERM_DEF).map(k=>`<button type="button" class="perm${perms()[k]?' on':''}" role="switch" aria-checked="${!!perms()[k]}" data-act="permtoggle" data-k="${k}"><span class="perm-t"><b>${PERM_LABEL[k][0]}</b><em>${PERM_LABEL[k][1]}</em></span><i class="perm-sw"></i></button>`).join('')}</div></div>
-    ${n?`<div class="pick"><p class="hint" style="margin:0">${n} sample items (departments, agents, ventures) are in the city.</p><div class="acts"><button class="btn danger${v.arm?' arm':''}" data-act="clearsample">${v.arm?'Click again to clear':'Clear sample data'}</button></div></div>`:''}
-    <div class="set-sec"><h4>Backup</h4><p class="hint" style="margin:0">Download everything (agents, departments, ventures, activity) as one file you can keep. Restore puts a downloaded file back, replacing items with the same name.</p><div class="acts"><button type="button" class="btn gold" data-act="backup">Download backup</button><label class="btn ghost" style="cursor:pointer">Restore from file<input id="restorefile" type="file" accept="application/json,.json" hidden></label></div></div>
+    ${n?`<div class="pick"><p class="hint" style="margin:0">${n} sample items (departments, agents, tasks) are in the city.</p><div class="acts"><button class="btn danger${v.arm?' arm':''}" data-act="clearsample">${v.arm?'Click again to clear':'Clear sample data'}</button></div></div>`:''}
+    <div class="set-sec"><h4>Backup</h4><p class="hint" style="margin:0">Download everything (agents, departments, tasks, activity) as one file you can keep. Restore puts a downloaded file back, replacing items with the same name.</p><div class="acts"><button type="button" class="btn gold" data-act="backup">Download backup</button><label class="btn ghost" style="cursor:pointer">Restore from file<input id="restorefile" type="file" accept="application/json,.json" hidden></label></div></div>
     <div class="pick"><p class="hint" style="margin:0">Add COMMAND CITY's six departments with their teams and room themes. Departments you already have are kept.</p><div class="acts"><button class="btn gold" data-act="installorg">Add COMMAND CITY departments</button><button class="btn gold" data-act="installroster">Add current roster</button></div></div>`;
   }
   const _pp=overlay.querySelector('.panel'),_vk=v.k+'|'+(v.id||'')+'|'+(v.edit?1:0)+(v.detail?1:0),_pst=_pp&&overlay.dataset.vk===_vk?_pp.scrollTop:0;
@@ -4463,7 +4463,7 @@ function toast(t){const el=document.createElement('div');el.className='toast';el
 const close=()=>{ui.view=null;renderView()};
 const GATED=['newmember','newproject','newdept','editdept','settings'];
 function go(a,d){
-  if(a==='snew'){const pid=d.pid||(ui.tproj&&st.projects[ui.tproj]&&!st.projects[ui.tproj].done?ui.tproj:projects().find(p=>!p.done)?.id);if(!pid)return toast('Start a venture first.');return openSheet(pid,null)}
+  if(a==='snew'){const pid=d.pid||(ui.tproj&&st.projects[ui.tproj]&&!st.projects[ui.tproj].done?ui.tproj:projects().find(p=>!p.done)?.id);if(!pid)return toast('Start a task first.');return openSheet(pid,null)}
   if(a==='pdue'){open('project',d.pid,'detail');ui.view.dueEdit=true;return renderView()}
   if(a==='editmember')return open('member',d.id,'edit');
   if(a==='newmember'){if(!depts().length)return toast('Add a department first.');return open('member',null,d.dept)}
@@ -4496,8 +4496,8 @@ document.addEventListener('click',async e=>{
   if(a==='psdue'){ui.psdue=!ui.psdue;return render()}
   if(a==='permtoggle'){if(ui.level!=='president')return;const k=b.dataset.k;await save(()=>api.set('access','perms',{...perms(),[k]:!perms()[k]}),'');return renderView()}
   if(a==='pcomplete'){const pid=b.dataset.id,p=st.projects[pid];if(!p||!canComplete(p))return;if(ui.pcarm!==pid){ui.pcarm=pid;return render()}ui.pcarm=null;
-    if(await save(()=>api.upd('projects',pid,{done:true,finished:today()}),'Venture complete! The crew earned a badge.')){celebrate(p.members||[]);logAct(`${p.name} was completed`,'done')}return}
-  if(a==='preopen'){const pid=b.dataset.id,p=st.projects[pid];if(!p||!canComplete(p))return;await save(()=>api.upd('projects',pid,{done:false,finished:''}),'Venture reopened');return}
+    if(await save(()=>api.upd('projects',pid,{done:true,finished:today()}),'Task complete! The crew earned a badge.')){celebrate(p.members||[]);logAct(`${p.name} was completed`,'done')}return}
+  if(a==='preopen'){const pid=b.dataset.id,p=st.projects[pid];if(!p||!canComplete(p))return;await save(()=>api.upd('projects',pid,{done:false,finished:''}),'Task reopened');return}
   if(a==='deploypick'){if(!ui.unlocked||!can('members'))return toast(NO_CHIEF);v.deploy=!v.deploy;return renderView()}
   if(a==='deploytoggle'){if(!ui.unlocked||!can('members'))return toast(NO_CHIEF);const pid=b.dataset.pid,id=b.dataset.id,pj=st.projects[pid];if(!pj)return;
     if((pj.members||[]).includes(id))await orgRemove(pid,id);else await mmReparent(pid,id,'root');return renderView()}
@@ -4519,7 +4519,7 @@ document.addEventListener('click',async e=>{
   if(a==='tgmode'){ui.tgonly=b.dataset.v==='open';return render()}
   if(a==='tgcopy'){const el=document.getElementById('tg-text');if(!el)return;let ok=false;try{await navigator.clipboard.writeText(el.value);ok=true}catch{}if(!ok){el.focus();el.select();try{ok=document.execCommand('copy')}catch{}}return toast(ok?'Copied. Paste it into Telegram.':'Select the text and copy it.')}
   if(a==='ptab'){(ui.ptab=ui.ptab||{})[ui.pid]=b.dataset.v;ui.sheet=null;return render()}
-  if(a==='pfassign'){const id=b.dataset.id,ps=activeOf(id).filter(canEd);if(!ps.length)return toast('Add them to a venture first.');ui.view=null;renderView();openSheet(ps[0].id,null,false);ui.sheet.draft.owners=[id];return renderTaskSheet()}
+  if(a==='pfassign'){const id=b.dataset.id,ps=activeOf(id).filter(canEd);if(!ps.length)return toast('Add them to a task first.');ui.view=null;renderView();openSheet(ps[0].id,null,false);ui.sheet.draft.owners=[id];return renderTaskSheet()}
   if(a==='ptask')return openSheet(b.dataset.pid||ui.pid,b.dataset.tid);
   if(a==='snew'){if(!canEd(st.projects[b.dataset.pid])&&!ui.unlocked){ui.after=['snew',{pid:b.dataset.pid||''}];return open('lock')}return go('snew',{pid:b.dataset.pid||''})}
   if(a==='ptclose'){if(e.target!==b&&!b.classList.contains('pt-x')&&!b.classList.contains('btn'))return;return closeSheet()}
@@ -4527,18 +4527,18 @@ document.addEventListener('click',async e=>{
   if(a==='sown'){sheetPull();const l=ui.sheet.draft.owners,i=l.indexOf(b.dataset.id);i<0?l.push(b.dataset.id):l.splice(i,1);return renderTaskSheet()}
   if(a==='sdate'){sheetPull();const d=ui.sheet.draft,n=+b.dataset.n;if(b.dataset.f==='start')d.start=addDays(today(),n);else d.due=addDays(d.start&&d.start>=today()?d.start:today(),n);return renderTaskSheet()}
   if(a==='ssave'){
-    sheetPull();const sh=ui.sheet;if(!sh||!canEd(st.projects[sh.pid]))return;const d=sh.draft,name=d.name.trim();if(!name)return toast('Give the task a name first.');
+    sheetPull();const sh=ui.sheet;if(!sh||!canEd(st.projects[sh.pid]))return;const d=sh.draft,name=d.name.trim();if(!name)return toast('Give the subtask a name first.');
     const p=st.projects[sh.pid];if(!p)return;let start=d.start,due=d.due;if(start&&due&&start>due)start=due;
     const dl=(p.deliverables||[]).map(x=>({...x})),owners=d.owners.filter(i=>st.members[i]);let before=[];
     if(sh.tid){const x=dl.find(t=>t.id===sh.tid);if(!x)return;before=ownersOf(x);Object.assign(x,withOwners(x,owners),{name,desc:d.desc.trim(),start,due})}
     else dl.push({id:uid(),name,desc:d.desc.trim(),start:start||today(),due,owner:owners[0]||'',owners,done:false});
-    if(await save(()=>api.upd('projects',sh.pid,{deliverables:dl}),sh.tid?'Task saved':'Task added')){owners.filter(o=>!before.includes(o)).forEach(o=>logAct(`${firstName(o)} was assigned ${name}`,'assign',o));closeSheet()}
+    if(await save(()=>api.upd('projects',sh.pid,{deliverables:dl}),sh.tid?'Subtask saved':'Subtask added')){owners.filter(o=>!before.includes(o)).forEach(o=>logAct(`${firstName(o)} was assigned ${name}`,'assign',o));closeSheet()}
     return}
   if(a==='sdone'){const sh=ui.sheet;if(!sh||!canEd(st.projects[sh.pid]))return;if(await setDone(sh.pid,sh.tid,true))closeSheet();return}
   if(a==='sreopen'){const sh=ui.sheet;if(!sh||!canEd(st.projects[sh.pid]))return;if(await setDone(sh.pid,sh.tid,false))closeSheet();return}
   if(a==='tcomplete'){
     const pid=b.dataset.pid,tid=b.dataset.tid,p=st.projects[pid],x=p&&(p.deliverables||[]).find(d=>d.id===tid);if(!x)return;
-    if(x.done){if(!canEd(p))return toast('Only the Founder or people on the venture can reopen a task.');return setDone(pid,tid,false)}
+    if(x.done){if(!canEd(p))return toast('Only the Founder or people on the task can reopen a subtask.');return setDone(pid,tid,false)}
     if(canEd(p))return setDone(pid,tid,true);
     return openSheet(pid,tid)}
   if(a==='tview'){ui.tview=b.dataset.v;return render()}
@@ -4569,7 +4569,7 @@ document.addEventListener('click',async e=>{
     if(!tid){const l=root.querySelector('.dt-len');if(l)l.textContent=lenText(si.value,di.value);return}
     (f==='start'?si:di).dispatchEvent(new Event('change',{bubbles:true}));return
   }
-  if(a==='pfdone'){const pid=b.dataset.pid,p=st.projects[pid];if(!p)return;await save(()=>api.upd('projects',pid,{deliverables:(p.deliverables||[]).map(x=>x.id===b.dataset.tid?{...x,done:true}:x)}),'Task done');return renderView()}
+  if(a==='pfdone'){const pid=b.dataset.pid,p=st.projects[pid];if(!p)return;await save(()=>api.upd('projects',pid,{deliverables:(p.deliverables||[]).map(x=>x.id===b.dataset.tid?{...x,done:true}:x)}),'Subtask done');return renderView()}
   if(a==='boardtoggle'){(ui.bopen=ui.bopen||{})[b.dataset.pid]=!ui.bopen[b.dataset.pid];return render()}
   if(a==='oprofile'){const id=ui.osel;ui.osel=null;render();return open('member',id)}
   if(a==='oremove'){const id=ui.osel;ui.osel=null;return orgRemove(b.dataset.pid,id)}
@@ -4595,7 +4595,7 @@ document.addEventListener('click',async e=>{
   if(a==='calday'){if(!ui.unlocked)return;const di=document.getElementById('nt-due');if(di){di.value=b.dataset.date;document.getElementById('nt-start').value='';const ni=document.getElementById('nt-name');ni.scrollIntoView({block:'center',behavior:'smooth'});ni.focus()}return}
   if(a==='gcalday'){if(!ui.unlocked)return;open('project');ui.view.draft.due=b.dataset.date;return renderView()}
   if(a==='caltask')return openSheet(ui.pid,b.dataset.id);
-  if(a==='tkdel'){const p=st.projects[b.dataset.pid];if(!p||!canEd(p))return;ui.sheet=null;return save(()=>api.upd('projects',b.dataset.pid,{deliverables:(p.deliverables||[]).filter(x=>x.id!==b.dataset.tid)}),'Task removed')}
+  if(a==='tkdel'){const p=st.projects[b.dataset.pid];if(!p||!canEd(p))return;ui.sheet=null;return save(()=>api.upd('projects',b.dataset.pid,{deliverables:(p.deliverables||[]).filter(x=>x.id!==b.dataset.tid)}),'Subtask removed')}
   if(a==='project'){ui.view=null;ui.pid=b.dataset.id;ui.tab='project';ui.sheet=null;render();projspace.scrollTop=0;return}
   if(a==='editproject')return open('project',b.dataset.id);
   if(GATED.includes(a)){if(!ui.unlocked){ui.after=[a,{...b.dataset}];return open('lock')}if(!allowed(a))return toast(a==='settings'?'Only the Founder can open Settings.':NO_CHIEF);return go(a,b.dataset)}
@@ -4607,7 +4607,7 @@ document.addEventListener('click',async e=>{
   if(['delmember','delproject','deldept','clearsample'].includes(a)&&!v.arm){v.arm=true;return renderView()}
   if(a==='delmember'){const id=v.id;close();
     await save(async()=>{for(const p of projects())if((p.members||[]).includes(id))await api.upd('projects',p.id,{members:p.members.filter(x=>x!==id)});await api.del('members',id)},'Agent removed')}
-  if(a==='delproject'){const id=v.id;close();await save(()=>api.del('projects',id),'Venture deleted')}
+  if(a==='delproject'){const id=v.id;close();await save(()=>api.del('projects',id),'Task deleted')}
   if(a==='deldept'){if(Object.values(st.members).some(m=>m.dept===v.id)){v.arm=false;v.err='Move or remove the agents in this room first.';return renderView()}
     const id=v.id;close();await save(()=>api.del('depts',id),'Department removed')}
   if(a==='clearsample'){close();await save(async()=>{for(const c of ['projects','members','depts'])for(const[id,d]of Object.entries(st[c]))if(d.sample)await api.del(c,id)},'Sample data cleared')}
@@ -4644,7 +4644,7 @@ document.addEventListener('submit',async e=>{
     const id=e.target.dataset.id,pid=document.getElementById('pt-proj').value,p=st.projects[pid];if(!p||!ui.unlocked)return;
     const name=g('pt-name'),due=document.getElementById('pt-due').value;if(!name)return;
     const x={id:uid(),name,start:today(),due,owner:id,owners:[id],done:false};
-    if(await save(()=>api.upd('projects',pid,{deliverables:[...(p.deliverables||[]),x]}),'Task assigned'))logAct(`${firstName(id)} was assigned ${name}`,'assign',id);
+    if(await save(()=>api.upd('projects',pid,{deliverables:[...(p.deliverables||[]),x]}),'Subtask assigned'))logAct(`${firstName(id)} was assigned ${name}`,'assign',id);
     return renderView()
   }
   if(f==='tsubmit'){
@@ -4662,14 +4662,14 @@ document.addEventListener('submit',async e=>{
   if(f==='ptquick'){
     const pid=e.target.dataset.pid,p=st.projects[pid],name=g('pq-name');if(!p||!ui.unlocked||!name)return;
     const x={id:uid(),name,start:today(),due:'',owner:'',owners:[],done:false};
-    if(await save(()=>api.upd('projects',pid,{deliverables:[...(p.deliverables||[]),x]}),'Task added')){ui.ptask=x.id;ui.tkpick=x.id;const el=document.getElementById('pq-name');if(el)el.value='';render()}return
+    if(await save(()=>api.upd('projects',pid,{deliverables:[...(p.deliverables||[]),x]}),'Subtask added')){ui.ptask=x.id;ui.tkpick=x.id;const el=document.getElementById('pq-name');if(el)el.value='';render()}return
   }
   if(f==='tkadd'){
     const pid=e.target.dataset.pid,p=st.projects[pid];if(!p||!ui.unlocked)return;
     const name=g('nt-name');let start=document.getElementById('nt-start').value,due=document.getElementById('nt-due').value;
     if(!name)return;if(start&&due&&start>due)start=due;
     const owners=(ui.ntOwn&&ui.ntOwn[pid]||[]).filter(i=>st.members[i]),x={id:uid(),name,start:start||today(),due,owner:owners[0]||'',owners,done:false};
-    if(await save(()=>api.upd('projects',pid,{deliverables:[...(p.deliverables||[]),x]}),'Task added'))owners.forEach(o=>logAct(`${firstName(o)} was assigned ${name}`,'assign',o));
+    if(await save(()=>api.upd('projects',pid,{deliverables:[...(p.deliverables||[]),x]}),'Subtask added'))owners.forEach(o=>logAct(`${firstName(o)} was assigned ${name}`,'assign',o));
     if(ui.ntOwn)ui.ntOwn[pid]=[];['nt-name','nt-due'].forEach(i=>{const el=document.getElementById(i);if(el)el.value=''});const sd=document.getElementById('nt-start');if(sd)sd.value=today();render();return
   }
   if(f==='lock'){
@@ -4688,7 +4688,7 @@ document.addEventListener('submit',async e=>{
   if(f==='task'){
     const pid=document.getElementById('t-proj').value,p=st.projects[pid],name=g('t-name');if(!p||!name)return;
     const own1=document.getElementById('t-own').value,x={id:uid(),name,due:document.getElementById('t-due').value,owner:own1,owners:own1?[own1]:[],done:false};
-    if(await save(()=>api.upd('projects',pid,{deliverables:[...(p.deliverables||[]),x]}),'Task added')&&x.owner)logAct(`${firstName(x.owner)} was assigned ${x.name}`,'assign',x.owner);
+    if(await save(()=>api.upd('projects',pid,{deliverables:[...(p.deliverables||[]),x]}),'Subtask added')&&x.owner)logAct(`${firstName(x.owner)} was assigned ${x.name}`,'assign',x.owner);
     return
   }
   if(f==='member'){
@@ -4700,10 +4700,10 @@ document.addEventListener('submit',async e=>{
     const d=v.draft,old=st.projects[v.id]||{},dls=d.deliverables.filter(x=>x.name.trim()).map(x=>({...((old.deliverables||[]).find(y=>y.id===x.id)||{}),id:x.id,name:x.name.trim(),start:x.start||'',due:x.due,...fixOwners(x),done:!!x.done}));
     const data={...old,name:d.name.trim(),desc:d.desc.trim(),due:d.due,start:d.start||'',progress:dls.length?Math.round(100*dls.filter(x=>x.done).length/dls.length):d.progress,deliverables:dls,done:d.done,finished:d.done?(old.finished||today()):'',members:d.members,lead:d.members.includes(d.lead)?d.lead:'',org:old.org||[],created:old.created||new Date().toISOString()};
     if(!data.name)return;const id=v.id||uid(),was=!!old.done;if(v.id&&st.projects[id].sample)data.sample=true;
-    close();const ok=await save(()=>api.set('projects',id,data),v.id?'Saved':'Venture started');
+    close();const ok=await save(()=>api.set('projects',id,data),v.id?'Saved':'Task started');
     if(ok){
-      if(!v.id)logAct(`Venture started: ${data.name}`,'start');
-      if(data.done&&!was){celebrate(data.members||[]);toast('Venture complete! The crew earned a badge.');logAct(`${data.name} was completed`,'done')}
+      if(!v.id)logAct(`Task started: ${data.name}`,'start');
+      if(data.done&&!was){celebrate(data.members||[]);toast('Task complete! The crew earned a badge.');logAct(`${data.name} was completed`,'done')}
       (data.members||[]).filter(m=>!(old.members||[]).includes(m)).forEach(m=>logAct(`${firstName(m)} deployed to ${data.name}`,'deploy',m));
       dls.forEach(x=>{const o=(old.deliverables||[]).find(y=>y.id===x.id)||{};
         if(x.done&&!o.done)logAct(`${firstName(x.owner)||'Someone'} completed ${x.name}`,'task',x.owner);
@@ -4727,8 +4727,8 @@ document.addEventListener('drop',async e=>{
   const tid=e.dataTransfer.getData('application/x-ptask'),pid=c.dataset.pid,p=st.projects[pid];if(!p||!canEd(p))return;
   const dl=(p.deliverables||[]).map(x=>({...x})),x=dl.find(d=>d.id===tid);if(!x)return;
   const col=c.dataset.col;
-  if(col==='done'&&!x.done){x.done=true;if(await save(()=>api.upd('projects',pid,{deliverables:dl}),'Task done'))logAct(`${firstName(x.owner)||'Someone'} completed ${x.name}`,'task',x.owner);return}
-  if(col!=='done'&&x.done){x.done=false;await save(()=>api.upd('projects',pid,{deliverables:dl}),'Task reopened');return}
+  if(col==='done'&&!x.done){x.done=true;if(await save(()=>api.upd('projects',pid,{deliverables:dl}),'Subtask done'))logAct(`${firstName(x.owner)||'Someone'} completed ${x.name}`,'task',x.owner);return}
+  if(col!=='done'&&x.done){x.done=false;await save(()=>api.upd('projects',pid,{deliverables:dl}),'Subtask reopened');return}
   if(col==='doing'&&!hasOwner(x)){openSheet(pid,tid,true);return toast('Pick who is on it')}
   if(col==='todo'&&hasOwner(x))toast('Remove its people to move it back to To do');
 });
