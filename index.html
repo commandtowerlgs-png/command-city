@@ -1991,6 +1991,8 @@ input[type=file]{font:500 13px var(--body)!important;color:var(--mute);padding:6
 @media (max-width:430px){.pt-sheet .dt input{padding:8px 6px;font-size:14px}.ps-k b{font-size:18px}.ps-kdue b{white-space:nowrap}.ps-kdue i{display:none}.r-tools .btn{padding:6px 8px;font-size:13px}.r-h .seg button:not(.btn){padding:4px 10px}.rail button{font-size:10px;letter-spacing:-.01em}}
 /* Hide panels takes the market trackers with it, and their own button, which would do nothing meanwhile (phones have no Hide panels) */
 @media (min-width:1001px){body[data-panels="off"] :is(.mktcol,.mapctl [data-act="markets"]){display:none!important}}
+body[data-status="off"] .lgbar{display:none!important}
+.wordmark{font:inherit;letter-spacing:inherit;text-transform:inherit;text-shadow:inherit;color:inherit;background:none;border:0;margin:0;padding:10px 0;cursor:pointer;text-align:left}.wordmark:hover{color:#9ff5ff}.wordmark:active{opacity:.75}.wordmark:focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
 
 /* ===== agents ===== */
 .spr{animation-delay:var(--bd,0s)}
@@ -2016,7 +2018,7 @@ input[type=file]{font:500 13px var(--body)!important;color:var(--mute);padding:6
 
   <header class="brand glass">
     <button class="badge" data-act="cheer" aria-label="Cheer the team" style="border:0"><i class="adx" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAA0CAIAAAB0NnaeAAAIoElEQVR42u2dQW8TRxSAnzdre2NsxwmhhfYQEAfUROJQH1zRCxISouf21ksvIBoh1AroAalCqBKHEqkcUGq1qpQfkEg9ckHKKRKHXJAo4kQ4VKHFgGNv7bUd2z3Mejw73pndtTe7a+c9WYrtGc83783Mm/dm13Hs89zXgIKCMp6iigrmjsTo83f/dUVFg6XyzzoKcpGLXPfc2OAOzLXri7hRG7nIRa5XrrmAu5rGvvvjvMG+/KnkodSxQszolyIXucgdhatynZg7Elue7V7aPGNp6fyL1femO1me7V6699hSevsCLZVUsHVaMu7WKtuyvFejcsUayXsl6ZgPXEc7U+7W6vB2DnJ83ds5yPF1b+eAx9eFvkoZGsFn3mVoOHDJjAyeK5dhezUqNyx9kRt5roLneGMvB+PsUGBcTqHL0JjRZsjrt20AMAbrLc/KsnZ5KQC8bSehF8DvGXvUf9hzmRkZKFfesute+cx13atAuWHpi1wr1yYHHvwYnwRypVykbidHpxqOOYMNl2353LKwV+ItaHjuAM6mV+I6PugrKhVDh+cewvF1tHNY4+vRzpYQmjtD80UeWVNz21TBwvUpIPTM9SlMfWQ9ehmVywk3pZhe+axvWHaOPvdAx9e7vip9nYMkeb76PvZF8aK4qYuewPn4+kfwmmz97IG7mCto/yl46pI37tM/nXAXXXYpH6+MxJWLuFfe7RzG+Er0DXh8h7H2wY+vdzubC3hGm+n2guyta5ff3Sj4BZ4DSD78nXqmGdBozhBZrmY92jM6kdBX3qtxtDNyR+eqNCHOQbKraY0Ts/5u/e9uFOYA8hvryd331U6507TkBhHkjrJ6D05fx16FYmdNgdqtQmqsxnfCuP15UUkYEIZEiqsph0tf5I47F68Dy8Tr9ntAMmJQEEyvUCDEbyPR61fJ3fcHgSHNZpQcaMDlDNHh+rhOfNTX0zoZCzsj10duPwdWEt2MkiOxe8tvH984MSvKGaLD5ZbKKJ3xUV+uV9X9SNg5o47f+E4k1zI79tLtg9vrJY1HgcvNSPk6CUzfIXoVgJ0z6viN76RyVTef+fCXJ+4B/3zv29F5YFxuRqbuT7i+yJ0YrjUH1gF0+9j9XO8alFy2rl0Wxe5JmAJRzoDc8eHaBgVo57C4lhy4k81omXkAMNo2wbdLz2G07WN3o1pSKlXbnCF0LitvGpOv7yhc225MsL4R5yq6WvU0YNtffmUCqiXuHfeiq1XkTgD3TQPtHDJXJX/S+xmXyFfXCwsA+Y11+iZ5B5g3Han0SdS47IwMV196h9NE2hm5fnHNEFpJdAFAqVSblaqI+up6P6tu/v1SAaCVSdGCGEbqmyDmbB25ttxjyTHQl3V2OL5hcdWO0VS0RKcZE+WEbNNUEh+fMqolrjJXZ7C+Gbur0DGaABA1LjsjQ9SXrt5I2flYEmq3CqLgeSzGdyK5ChcGuKEOc9TRo3Kg6HAlqzdIfdnVO5F2Rq6/3P41AfY8bd/LHST7Hm83Ie4qUlxPrU2Avl65J6Yt7+zWJ1zfMeKq5FlWPQoAUNKNku7KE7zcAQCXlUnLHYgBQHo/U4G3tAcR4cpnZGD6cuskInYe7NXYje8Ec1V2688q6U4246Yd7dRJevwtl9MPnyytFZVEt9Lp9XKfDzmQO0ZcztmhncPlWm6rqWjttMegfGmteNqpAmkZajbxBnJF2y+3TkLUN4XjG2GuSnd/RUsAgN4sk7b++rbgnm26E+thGnUterMMtbqttsgl3JMDA95oo52R68w1F3BWPQr7ABWz5tLKyiLclLBJ7M6/KQjl06ACZCitsv+WFiHXlrujo52R64prLmDygjgPSE2nE7n8xvqi2H+Q2F1vls2mEznbamYFgbtCLuWyl1h3dLQzct1yFZsD8Vpdb5aNaim/sb74q/MXoFiqlpknj8EiUyvJQfwh5rr5AiPaGbmDXOH3gfVmGaog8h8kLqftPvvmqiisTydyes95uJFDy00B1G4VdnS0M3I9cJkcmD0T7wXxRkkQxzNh+rObwih/EWBpZcUhZ0Buj5tCO0u59KgvhfPKNgfmt+nUNHEPxH9sXykMXr8iu3xd8C9Etq8U8nBzaa1IDtBa7cZUK9aOd6daMeQi1xP3k5n+89qtQgrtHO9OtWLSf3lYq5MYwKiWltaK+d8scTwbo0tk+0qBDQza8a5z2IHc8Lh0naCdx4Kr6rA3Hc9SF0LcRvH4/A//GgAABlS0tt4spxO5pbVivuc/vH752Izgqw2Kr7cqyI0gl5yHR01fdvsFgOd7OL4mVx082ioen7907zHcvnD1dQkAyJ0feq0OAAsP7uThLhsDuE3ly7sAEJ9KAkCr3bA9UjuM3M0zcP5FpPRNwV16Tev5XiTszK1enFcsVwGAeqvSajfIA5hfKy0enz+bPJZV0lklbYbyqenBGMCV58idIJkAQdRbFeTSX8GNmr6e/iln8HZm3QrOK0X+i8PLs92T8WkulB+Ozfkq5EaZm7r/xP32e6D6ioJnHF/LjRzEhUjYpvOwslttcPOQCHLJj3SjnUXcgbmL8wps7sTKasfiU0kSW9uy+19iqtWhVtfLuwsP7nz2xxMPsXutThCskshFroR7ds7ykafv0M4811zAFeMNF7tz7OLxedN5EOnF8W7ZvcCdQxx27tZqJPTdPBNBO3OrNyLja/YqMvNKcdz9KfvnD7T+h5kYwCWbTffdRB3IDZS7eSZq+nJnaYPbL46vze8DS/Jy4j9otVa17JUt0Q25oXHPLbP7cKT0pWtYtHoDtjMXFERhfGOz6U9J7M7WoABOzCtadvLqu7uiooUHd7gwg80ZkItc5A7NNRcwK9PxLHlCc3HqTjiX06+Zyck2/WrZMbRALnKROwTXZgEPtivvK63GdpcNIRxVRS5ykTscV7aAvQrXgyFURS5ykeuJ6+cCRkFBCVj+BwWG9hUvdBSZAAAAAElFTkSuQmCC)"></i></button>
-    <div><h1>COMMAND CITY<span id="modechip"></span></h1></div>
+    <div><h1><button class="wordmark" data-act="status" title="Show or hide the status bar" aria-controls="lgbar">COMMAND CITY</button><span id="modechip"></span></h1></div>
   </header>
 
   <div class="mktcol" id="mktcol"><aside class="cards" id="cards" aria-label="Riftbound card prices"></aside><aside class="pse" id="pse" aria-label="Philippine stock market, live prices"></aside></div>
@@ -3708,7 +3710,7 @@ function render(){
   const _sc=[...document.querySelectorAll('.page')].map(e=>[e,e.scrollTop]); // keep scroll position across re-renders (saves, drags)
   if(ui.tab==='project'&&!st.projects[ui.pid])ui.tab='projects';
   document.body.dataset.tab=ui.tab||'map';
-  document.body.dataset.panels=ui.panels?'on':'off';document.body.dataset.drawer=ui.drawer?'on':'off';
+  document.body.dataset.panels=ui.panels?'on':'off';document.body.dataset.status=ui.nolg?'off':'on';document.querySelector('.wordmark')?.setAttribute('aria-expanded',String(!ui.nolg));document.body.dataset.drawer=ui.drawer?'on':'off';
   {let d=document.getElementById('drawerbtn');if(!d){d=document.createElement('button');d.id='drawerbtn';d.className='drawerbtn';d.dataset.act='drawer';document.body.appendChild(d)}d.innerHTML=ui.drawer?'Hide overview <b>\u25BE</b>':'Workforce overview &amp; activity <b>\u25B4</b>'}
   const pl=document.getElementById('panelsl');if(pl)pl.textContent=ui.panels?'Hide panels':'Show panels';
   document.querySelectorAll('.rail [data-act=tab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===(ui.tab==='project'?'projects':(ui.tab||'map'))));
@@ -4641,6 +4643,7 @@ document.addEventListener('click',async e=>{
   if(a==='markets'){const off=document.body.dataset.mkt!=='off';document.body.dataset.mkt=off?'off':'on';b.setAttribute('aria-pressed',String(!off));b.setAttribute('aria-label',off?'Market panels hidden':'Market panels shown');try{localStorage.setItem('cc-mkt',off?'off':'on')}catch{}return}
   if(a==='rain'){const off=document.body.dataset.rain!=='off';document.body.dataset.rain=off?'off':'on';b.setAttribute('aria-pressed',String(!off));b.setAttribute('aria-label',off?'Rain off':'Rain on');try{localStorage.setItem('cc-rain',off?'off':'on')}catch{}return}
   if(a==='drawer'){ui.drawer=!ui.drawer;try{sessionStorage.setItem('ah-drawer',ui.drawer?'1':'0')}catch{}return render()}
+  if(a==='status'){const away=ui.tab&&ui.tab!=='map';ui.tab='map';ui.sheet=null;ui.nolg=away?false:!ui.nolg;if(ui.nolg)ui.filter='all';try{localStorage.setItem('cc-status',ui.nolg?'off':'on')}catch{}return render()}   // from another page it opens the overview with the bar showing
   if(a==='panels'){ui.panels=!ui.panels;try{sessionStorage.setItem('ah-panels',ui.panels?'1':'0')}catch{}return render()}
   if(a==='tab'){ui.tab=b.dataset.v;ui.sheet=null;if(b.dataset.v==='roster')ui.rexec=false;return render()}
   if(a==='pdue'){const pp=st.projects[b.dataset.pid];if(!canEd(pp)){ui.after=['pdue',{pid:b.dataset.pid}];return open('lock')}v.dueEdit=true;return renderView()}
@@ -4946,6 +4949,7 @@ document.addEventListener('change',e=>{
 });
 try{ui.level=sessionStorage.getItem('ah-level')||(sessionStorage.getItem('ah-unlock')==='1'?'president':'');ui.unlocked=!!ui.level}catch{}
 try{if(sessionStorage.getItem('ah-panels')==='0')ui.panels=false}catch{}
+try{ui.nolg=localStorage.getItem('cc-status')==='off'}catch{}
 try{ui.drawer=sessionStorage.getItem('ah-drawer')==='1'}catch{}
 if(location.hash==='#roster'){ui.tab='roster';document.querySelectorAll('[data-act=tab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='roster'))}
 const tick=()=>{clock.textContent=new Date().toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
