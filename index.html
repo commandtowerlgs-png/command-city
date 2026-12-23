@@ -1989,6 +1989,8 @@ input[type=file]{font:500 13px var(--body)!important;color:var(--mute);padding:6
   .scrim{padding:8px}.panel{max-height:calc(100vh - 16px)}.dir-top .btn{margin-left:0}
 }
 @media (max-width:430px){.pt-sheet .dt input{padding:8px 6px;font-size:14px}.ps-k b{font-size:18px}.ps-kdue b{white-space:nowrap}.ps-kdue i{display:none}.r-tools .btn{padding:6px 8px;font-size:13px}.r-h .seg button:not(.btn){padding:4px 10px}.rail button{font-size:10px;letter-spacing:-.01em}}
+/* Hide panels takes the market trackers with it, and their own button, which would do nothing meanwhile (phones have no Hide panels) */
+@media (min-width:1001px){body[data-panels="off"] :is(.mktcol,.mapctl [data-act="markets"]){display:none!important}}
 
 /* ===== agents ===== */
 .spr{animation-delay:var(--bd,0s)}
