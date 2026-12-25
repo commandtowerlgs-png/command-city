@@ -2066,6 +2066,9 @@ body[data-folk="off"] #folk{display:none}
 .mapctl [data-act="folk"]{display:inline-flex;align-items:center;justify-content:center}
 .mapctl [data-act="folk"] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mapctl [data-act="folk"][aria-pressed="false"]{opacity:.55}
+.rep-chip{display:inline-flex;align-items:center;gap:5px;flex:none;height:22px;padding:0 8px;border-radius:99px;font:700 11px/1 var(--body);white-space:nowrap;color:#8ff3ff;background:#00e5ff1c;border:1px solid #00e5ff59}
+.rep-chip svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mc-top{justify-content:flex-start;gap:6px}.mc-top .medal{margin-left:auto}.tkv-line .rep-chip,.pg-h .rep-chip{height:28px;font-size:12px;padding:0 11px}.bd .rep-chip{height:18px;padding:0 6px}
 </style>
 
 <div class="app">
@@ -2143,7 +2146,7 @@ const taskOf=mid=>{for(const p of projects())if(!p.done&&(p.members||[]).include
 const statusOf=(mid,m)=>{const dep=activeOf(mid).length>0;return m.away&&!dep?'away':taskOf(mid)?'busy':dep?'dep':m.low?'low':'free'};   // on leave only rests if not deployed; low activity is a flag and keeps them in their office
 const commuter=m=>{const s=statusOf(m.id,m);return(s==='busy'||s==='dep')&&activeOf(m.id).length>=2};   // on several ventures: walks between their sites
 const PJPAL=['#ff5c39','#19f5c8','#fcee0a','#9d6bff','#ff2bd6','#00e5ff','#39ff88','#ff9f1c'];
-const projColor=id=>{const k=Object.keys(st.projects||{}).sort().indexOf(id);return PJPAL[(k<0?hashStr(id||''):k)%PJPAL.length]};
+const projColor=id=>{id=st.projects?.[id]?.series||id;const k=Object.keys(st.projects||{}).sort().indexOf(id);return PJPAL[(k<0?hashStr(id||''):k)%PJPAL.length]};
 const deptColor=id=>st.depts[id]?.color||'#6d739e';
 
 /* ---------- store ---------- */
@@ -3177,7 +3180,7 @@ const progressOf=p=>p.done?100:(p.deliverables||[]).length?Math.round(100*p.deli
 function badgeShelf(id){
   const b=badgesOf(id),pres=ui.level==='president',open=pres&&ui.bdgHist===id;
   const hist=open?`<div class="bd-hist"><h5>Completed tasks</h5>${doneProjectsOf(id).map(p=>{const rv=(p.revoked||[]).includes(id),off=p.nobadge||rv;return `<div class="bdh-row${off?' off':''}"><span class="nm2">${esc(p.name)}<small>${p.finished?'Finished '+esc(p.finished):'Completed'}${p.nobadge?' \u00B7 badge hidden for everyone':''}</small></span><button type="button" class="${rv?'':'on'}" data-act="${rv?'bdgrestore':'bdgdel'}" data-pid="${p.id}" data-id="${id}"${p.nobadge&&!rv?' disabled':''}>${rv?'Give back':'Remove'}</button><button type="button" data-act="bdgall" data-pid="${p.id}" data-id="${id}">${p.nobadge?'Show for everyone':'Hide for everyone'}</button></div>`}).join('')||'<div class="bdh-row">No completed tasks yet.</div>'}</div>`:'';
-  return `<div class="shelf"><div class="pd-h">Badges \u00B7 ${b.length}</div><div class="bd-row">${b.map(p=>`<span class="bd">${medal(p,38)}<span class="ell">${esc(p.name)}</span>${pres?`<button type="button" class="bd-x" data-act="bdgdel" data-pid="${p.id}" data-id="${id}" title="Remove this badge" aria-label="Remove badge ${esc(p.name)}">\u00D7</button>`:''}</span>`).join('')}${pres?`<button type="button" class="bd-plus" data-act="bdghist" data-id="${id}" aria-expanded="${open}" title="History of completed tasks">${open?'\u2212':'+'}</button>`:''}</div>${b.length||pres?'':'<p class="hint" style="margin:6px 0 0">No badges yet. Finish a task to earn one.</p>'}${hist}</div>`;
+  return `<div class="shelf"><div class="pd-h">Badges \u00B7 ${b.length}</div><div class="bd-row">${newestRounds(b).map(p=>`<span class="bd">${medal(p,38)}<span class="ell">${esc(p.name)}</span>${repChip(p)}${pres?`<button type="button" class="bd-x" data-act="bdgdel" data-pid="${p.id}" data-id="${id}" title="Remove this badge" aria-label="Remove badge ${esc(p.name)}">\u00D7</button>`:''}</span>`).join('')}${pres?`<button type="button" class="bd-plus" data-act="bdghist" data-id="${id}" aria-expanded="${open}" title="History of completed tasks">${open?'\u2212':'+'}</button>`:''}</div>${b.length||pres?'':'<p class="hint" style="margin:6px 0 0">No badges yet. Finish a task to earn one.</p>'}${hist}</div>`;
 }
 function deployBoxHTML(id){const ps=projects().filter(p=>!p.done);
   return `<div class="deploy-box"><b>Deploy to tasks</b>${ps.length?ps.map(p=>{const on=(p.members||[]).includes(id);return `<button type="button" class="dp-opt${on?' on':''}" data-act="deploytoggle" data-pid="${p.id}" data-id="${id}"><i style="background:${projColor(p.id)}"></i><span>${esc(p.name)}</span><em>${on?'Deployed \u2713':'Deploy'}</em></button>`}).join(''):'<p class="hint" style="margin:0">No active tasks yet.</p>'}<span class="hint">A person can be on several tasks at once and will walk between their sites.</span></div>`;
@@ -3191,7 +3194,7 @@ function tkCard(id,p,v,dd){
   return `<div class="tkv" style="--dc:${projColor(id)}">
     <div class="tkv-art" aria-hidden="true">${tkScene(id,p)}</div>
     <div class="tkv-main">
-      <div class="tkv-line"><span class="pd-state ${scl}">${stt}</span>${p.done?medal(p,30):''}</div>
+      <div class="tkv-line"><span class="pd-state ${scl}">${stt}</span>${repChip(p)}${p.done?medal(p,30):''}</div>
       <h2>${esc(p.name)}</h2>
       ${p.desc?`<p class="tkv-desc">${esc(p.desc)}</p>`:''}
       <div class="tkv-prog"><b>${pct}<small>%</small></b><span class="tkv-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:${pct}%"></i></span></div>
@@ -3799,7 +3802,7 @@ function render(){
     const zones6=ds.slice(0,6).map(d=>({id:d.id,color:d.color,name:d.name})),stt=m=>statusOf(m.id,m);
     const vts=sites.map((p,i)=>venueTier(screws[i],zones6,stt)),cw=Math.max(VT[0].W,...vts.map(i=>VT[i].W)),ch=Math.max(VT[0].H,...vts.map(i=>VT[i].H));
     const dtiers=ds.map(d=>deptTier(ms.filter(m=>m.dept===d.id&&!(hq&&isExec(m))).length)),etier=execTier(execAll.length);
-    const vil=villageLayout(ps.filter(p=>p.done),GAP+Math.min(2,sites.length)*(cw+GAP)+(sites.length?40:0),campTop+GAP);
+    const vil=villageLayout(newestRounds(ps).filter(p=>p.done),GAP+Math.min(2,sites.length)*(cw+GAP)+(sites.length?40:0),campTop+GAP);
     const slot=d=>{const c=core.indexOf(d);if(c>=0)return[c%3,c/3|0];const k=extra.indexOf(d);return[3+(k>>1),k&1]};   // extras fill new columns two lots deep, continuing the block's grid
     const look=d=>core.includes(d)?d.theme:genLook(d);   // the original six keep their Blender buildings; every other department gets its own generated one
     const items=ds.map((d,i)=>({k:'dept',id:d.id,d,crew:crews[i],tier:dtiers[i],look:hq?look(d):d.theme,x:hq?(slot(d)[0]<3?MG+slot(d)[0]*(HQ.lotw+HQ.gw):HQ.U+58+(slot(d)[0]-3)*(HQ.lotw+HQ.gw)):MG+(i%cols)*(RW+GW),y:hq?MG+HQ.execlot+HQ.gw+slot(d)[1]*(HQ.loth+HQ.gw):MG+Math.floor(i/cols)*(RHD+GW)}))
@@ -4135,7 +4138,7 @@ function questCard(p,prev){
   const sub=p.done?'All subtasks finished':u.total?(u.open?`Next: ${esc(u.next.name||'subtask')}`:'All subtasks done, ready to complete'):'No subtasks yet';
   return `${p.done&&(!prev||!prev.done)?'<div class="sec-label full">Completed</div>':''}<button class="mis mc${p.done?' done':''}" data-act="project" data-id="${p.id}" data-drop="project" style="--dc:${projColor(p.id)}">
     <span class="mc-art" aria-hidden="true">${tkScene(p.id,p)}</span>
-    <span class="mc-main"><span class="mc-top"><span class="qdue ${p.done?'fin':u.lv}">${p.done?'Completed':u.chip}</span>${p.done?medal(p,26):''}</span>
+    <span class="mc-main"><span class="mc-top"><span class="qdue ${p.done?'fin':u.lv}">${p.done?'Completed':u.chip}</span>${repChip(p)}${p.done?medal(p,26):''}</span>
       <span class="mc-name">${esc(p.name)}</span><span class="mc-sub">${sub}</span>
       <span class="mc-prog"><span class="tkv-bar"><i style="width:${pct}%"></i></span><b>${pct}%</b></span>
       <span class="mc-foot"><span class="mc-crew">${team.length?team.slice(0,5).map(id=>figure(st.members[id],id,true)).join('')+(team.length>5?`<i>+${team.length-5}</i>`:''):'<em>No crew yet</em>'}</span><span class="mc-n">${nd}/${dl.length} subtasks</span></span></span></button>`;
@@ -4329,7 +4332,7 @@ function renderProjSpace(){
     :tab==='calendar'?`<section class="ps-sec">${projCalHTML(p,pid)}</section>`
     :tab==='team'?`<section class="ps-sec"><h3>Team map \u00B7 ${team.length}</h3>${mindmapHTML(p,pid)}</section>`
     :`<section class="ps-sec"><h3>Activity</h3>${feed.length?`<ul class="evs">${feed.map(e=>`<li>${e.who&&st.members[e.who]?figure(st.members[e.who],e.who,true):'<span class="face evdot"></span>'}<span class="evt">${esc(e.text.replace(/^Venture started/,'Task started'))}</span><em>${ago(e.t)}</em></li>`).join('')}</ul>`:'<p class="hint" style="margin:0">Updates about this task show up here.</p>'}</section>${tgBoxHTML(p,pid)}`;
-  projspace.innerHTML=`<div class="pg-h"><button class="btn ghost" data-act="tab" data-v="projects">← Tasks</button><h2>${esc(p.name)}</h2>${p.done?medal(p,34):''}<span class="pd-state ${scl}" style="margin-left:0">${stt}</span><span class="r-tools">${canEd(p)?(canComplete(p)?(p.done?`<button class="btn ghost" data-act="preopen" data-id="${pid}">Reopen task</button>`:`<button class="btn pc-btn${ui.pcarm===pid?' arm':''}" data-act="pcomplete" data-id="${pid}">${ui.pcarm===pid?'Click again to complete':'\u2713 Mark task complete'}</button>`):'')+`<button class="btn primary" data-act="editproject" data-id="${pid}">Edit task</button>`:''}</span></div>
+  projspace.innerHTML=`<div class="pg-h"><button class="btn ghost" data-act="tab" data-v="projects">← Tasks</button><h2>${esc(p.name)}</h2>${p.done?medal(p,34):''}<span class="pd-state ${scl}" style="margin-left:0">${stt}</span>${repChip(p)}<span class="r-tools">${canEd(p)?(canComplete(p)?(p.done?`<button class="btn ghost" data-act="preopen" data-id="${pid}">Reopen task</button>`:`<button class="btn pc-btn${ui.pcarm===pid?' arm':''}" data-act="pcomplete" data-id="${pid}">${ui.pcarm===pid?'Click again to complete':'\u2713 Mark task complete'}</button>`):'')+`<button class="btn primary" data-act="editproject" data-id="${pid}">Edit task</button>`:''}</span></div>
   <div class="ps-body">
     <div class="ps-hero">${p.desc?`<p class="desc" style="margin:0">${esc(p.desc)}</p>`:''}
       <div class="ps-meta"><div class="ps-k"><b>${pct}%</b><span>Done</span></div><div class="ps-k"><b>${nDone}/${dl.length}</b><span>Subtasks</span></div>${canEd(p)&&ui.psdue?`<form class="ps-k ps-dueform" data-form="duesave" data-pid="${pid}"><input type="date" value="${esc(p.due||'')}" aria-label="Due date"><span><button class="btn primary pd-sv">Save</button><button type="button" class="btn ghost pd-sv" data-act="psdue">Cancel</button></span></form>`:canEd(p)?`<button type="button" class="ps-k ps-kdue${late?' late':''}" data-act="psdue" title="Change the due date"><b>${p.due?fmtD(p.due):'Set date'}<i>\u270E</i></b><span>${p.due?(p.done?'Finished':dueText(p).toLowerCase()):'No due date'}</span></button>`:`<div class="ps-k${late?' late':''}"><b>${p.due?fmtD(p.due):'\u2013'}</b><span>${p.due?(p.done?'Finished':dueText(p).toLowerCase()):'No due date'}</span></div>`}
@@ -4503,10 +4506,10 @@ function taskLogHTML(){
   const groups=['over','today','week','later','none','done'].map(k=>[k,all.filter(o=>bucket(o)===k).sort(k==='done'?(a,b)=>(b.x.doneAt||0)-(a.x.doneAt||0):byDue)]).filter(g=>g[1].length);
   const open=pid=>base.filter(o=>!o.x.done&&(pid==='all'||o.p.id===pid)).length;
   return `<section class="tlog"><div class="ps-sech"><h3>Subtask log \u00B7 closest deadline first</h3><button type="button" class="chip-t${showDone?' on':''}" data-act="tldone" aria-pressed="${showDone}">${showDone?'\u2713 ':''}Show completed</button></div>
-    <div class="tp-chips" style="padding:0"><button type="button" class="tp-chip${pf==='all'?' on':''}" data-act="tlproj" data-id="all">All tasks<small>${open('all')}</small></button>${ps.filter(p=>(p.deliverables||[]).length).map(p=>`<button type="button" class="tp-chip${pf===p.id?' on':''}" data-act="tlproj" data-id="${p.id}"><i class="tl-dot" style="background:${projColor(p.id)}"></i>${esc(p.name)}<small>${open(p.id)}</small></button>`).join('')}</div>
+    <div class="tp-chips" style="padding:0"><button type="button" class="tp-chip${pf==='all'?' on':''}" data-act="tlproj" data-id="all">All tasks<small>${open('all')}</small></button>${newestRounds(ps).filter(p=>(p.deliverables||[]).length).map(p=>`<button type="button" class="tp-chip${pf===p.id?' on':''}" data-act="tlproj" data-id="${p.id}"><i class="tl-dot" style="background:${projColor(p.id)}"></i>${esc(p.name)}<small>${open(p.id)}</small></button>`).join('')}</div>
     ${groups.length?groups.map(([k,g])=>`<h4 class="tl-h ${k}">${names[k]}<small>${g.length}</small></h4><div class="tilist">${g.map(o=>taskItemHTML(o.p,o.x,pf==='all')).join('')}</div>`).join(''):'<p class="empty dark">Nothing to do. Every subtask is done.</p>'}</section>`;
 }
-function renderProjPage(ps){
+function renderProjPage(ps){ps=newestRounds(ps);
   projpage.innerHTML=`<div class="pg-h"><h2>TASKS</h2>${can('newproject')?'<button class="btn primary" data-act="newproject">+ Start new task</button>':'<span class="hint">'+(ui.unlocked?'The Founder has turned this off for chiefs.':'Sign in to start new tasks.')+'</span>'}</div>
     ${ui.unlocked&&ps.length?'<p class="hint pg-p">Drag an agent onto a task to deploy them. They start working once a subtask is assigned.</p>':''}
     <div class="qgrid">${ps.length?ps.map((p,i)=>questCard(p,ps[i-1])).join(''):emptyHTML('task','No tasks yet','Start one and its building site appears in the city.',can('newproject')?'<button class="btn primary" data-act="newproject">+ Start new task</button>':'')}</div>`;
@@ -4616,6 +4619,7 @@ ${(()=>{const lk=f.look||(f.look=npcLook({},uid()));ensureLook(lk);const pk=(lab
         <label class="f">Task name<input id="p-name" required value="${esc(f.name)}" placeholder="e.g. Launch the online store"></label>
         <label class="f">Brief<textarea id="p-desc" placeholder="What does success look like? e.g. First 10 paying customers">${esc(f.desc)}</textarea></label>
         <div class="row"><label class="f">Start date (optional)<input id="p-start" type="date" value="${esc(f.start||'')}"></label><label class="f">Due date<input id="p-due" type="date" value="${esc(f.due)}"></label>
+        ${p?.done?'':`<label class="f">Repeat<select id="p-rep">${REPS.map(([k,l])=>`<option value="${k}"${k===(f.rep||'')?' selected':''}>${l}</option>`).join('')}</select></label>`}
         ${f.deliverables.length?'':`<label class="f"><span>Progress · <span id="p-pv">${f.progress}%</span></span><input id="p-prog" type="range" min="0" max="100" step="5" value="${f.progress}"></label>`}</div>
         ${p?'':`<div class="f" style="gap:8px">Team · tap to add or remove${ui.hidedep||Object.keys(st.members).some(id=>activeOf(id).some(q=>q.id!==v.id))?`<button type="button" class="chip-t${ui.hidedep?' on':''}" data-act="hidedep" aria-pressed="${!!ui.hidedep}">${ui.hidedep?'\u2713 ':''}Hide busy people</button>`:''}
         ${[{id:'',name:'Command Tower'},...depts()].map(d=>{const ms=sorted(st.members,(a,b)=>(b.stars||2)-(a.stars||2)).filter(m=>(d.id?m.dept===d.id:!st.depts[m.dept])&&(!ui.hidedep||f.members.includes(m.id)||!activeOf(m.id).some(q=>q.id!==v.id)));return ms.length?`<div class="pick-dept"><span class="plate">${esc(d.name.toUpperCase())}</span>${ms.map(m=>{const s=statusOf(m.id,m);return pickBox(m,f.members.includes(m.id),v.id)}).join('')}</div>`:''}).join('')}</div>
@@ -4656,7 +4660,7 @@ ${(()=>{const lk=f.look||(f.look=npcLook({},uid()));ensureLook(lk);const pk=(lab
 function open(k,id,extra){
   if(k==='lock'&&ui.sb){toast('Only the Founder and Chiefs can do that.');return}
   const base={member:()=>{const m=st.members[id]||{};return{look:npcLook(m,id||uid()),name:m.name||'',dept:id?(m.dept||''):(extra||depts()[0]?.id),photo:m.photo||'',animal:Number.isInteger(m.animal)?m.animal:(id?animalOf(m,id):Math.floor(Math.random()*ANIMALS.length)),stars:m.stars||2,title:m.title||'',telegram:m.telegram||'',email:m.email||'',pemail:m.pemail||'',phone:m.phone||'',course:m.course||'',notes:m.notes||'',task:m.task||'',away:!!m.away,low:!!m.low}},
-    project:()=>{const p=st.projects[id]||{};return{name:p.name||'',desc:p.desc||'',due:p.due||'',start:p.start||'',progress:p.progress||0,done:!!p.done,members:[...(p.members||[])],lead:p.lead||'',deliverables:(p.deliverables||[]).map(x=>({...x}))}},
+    project:()=>{const p=st.projects[id]||{};return{name:p.name||'',desc:p.desc||'',due:p.due||'',rep:p.rep||'',start:p.start||'',progress:p.progress||0,done:!!p.done,members:[...(p.members||[])],lead:p.lead||'',deliverables:(p.deliverables||[]).map(x=>({...x}))}},
     dept:()=>{const d=st.depts[id]||{};return{name:d.name||'',color:d.color||DCOLORS[depts().length%DCOLORS.length],order:d.order??depts().length+1,theme:d.theme||''}}}[k];
   ui.view={k,id,draft:base?base():null,detail:k==='project'&&extra==='detail',edit:k==='member'&&(!id||extra==='edit')};renderView();
 }
@@ -4664,7 +4668,7 @@ function pull(){ // copy form fields into the draft so re-renders keep typing
   const v=ui.view,g=id=>document.getElementById(id);if(!v?.draft)return;
   if(v.k==='member'&&g('m-name')){Object.assign(v.draft,{name:g('m-name').value,dept:g('m-dept').value,stars:+g('m-stars').value,title:g('m-title').value,telegram:g('m-telegram').value,email:g('m-email').value,pemail:g('m-pemail').value,phone:g('m-phone').value,course:g('m-course').value,notes:g('m-notes').value,task:g('m-task').value,away:g('m-avail').value==='leave',low:g('m-avail').value==='low'})}
   if(v.k==='project'&&g('p-name')){
-    Object.assign(v.draft,{name:g('p-name').value,desc:g('p-desc').value,due:g('p-due').value,start:g('p-start')?g('p-start').value:v.draft.start,done:g('p-done')?g('p-done').checked:v.draft.done,lead:g('p-lead')?g('p-lead').value:v.draft.lead});if(g('p-prog'))v.draft.progress=+g('p-prog').value;
+    Object.assign(v.draft,{name:g('p-name').value,desc:g('p-desc').value,due:g('p-due').value,rep:g('p-rep')?g('p-rep').value:v.draft.rep,start:g('p-start')?g('p-start').value:v.draft.start,done:g('p-done')?g('p-done').checked:v.draft.done,lead:g('p-lead')?g('p-lead').value:v.draft.lead});if(g('p-prog'))v.draft.progress=+g('p-prog').value;
     document.querySelectorAll('.dl').forEach((r,i)=>{const d=v.draft.deliverables[i];if(d)Object.assign(d,{name:r.querySelector('.dl-name').value,start:r.querySelector('.dl-start').value,due:r.querySelector('.dl-due').value,owner:r.querySelector('.dl-own').value,done:r.querySelector('.dl-chk').checked})})}
   if(v.k==='dept'&&g('d-name'))Object.assign(v.draft,{name:g('d-name').value,order:+g('d-order').value,theme:g('d-theme').value});
 }
@@ -4709,8 +4713,8 @@ document.addEventListener('click',async e=>{
   if(a==='psdue'){ui.psdue=!ui.psdue;return render()}
   if(a==='permtoggle'){if(ui.level!=='president')return;const k=b.dataset.k;await save(()=>api.set('access','perms',{...perms(),[k]:!perms()[k]}),'');return renderView()}
   if(a==='pcomplete'){const pid=b.dataset.id,p=st.projects[pid];if(!p||!canComplete(p))return;if(ui.pcarm!==pid){ui.pcarm=pid;return render()}ui.pcarm=null;
-    if(await save(()=>api.upd('projects',pid,{done:true,finished:today()}),'Task complete! The crew earned a badge.')){celebrate(p.members||[]);logAct(`${p.name} was completed`,'done')}return}
-  if(a==='preopen'){const pid=b.dataset.id,p=st.projects[pid];if(!p||!canComplete(p))return;await save(()=>api.upd('projects',pid,{done:false,finished:''}),'Task reopened');return}
+    return finishTask(pid)}
+  if(a==='preopen'){const pid=b.dataset.id,p=st.projects[pid];if(!p||!canComplete(p))return;return reopenTask(pid)}
   if(a==='deploypick'){if(!ui.unlocked||!can('members'))return toast(NO_CHIEF);v.deploy=!v.deploy;return renderView()}
   if(a==='deploytoggle'){if(!ui.unlocked||!can('members'))return toast(NO_CHIEF);const pid=b.dataset.pid,id=b.dataset.id,pj=st.projects[pid];if(!pj)return;
     if((pj.members||[]).includes(id))await orgRemove(pid,id);else await mmReparent(pid,id,'root');return renderView()}
@@ -4913,7 +4917,7 @@ document.addEventListener('submit',async e=>{
   }
   if(f==='project'){
     const d=v.draft,old=st.projects[v.id]||{},dls=d.deliverables.filter(x=>x.name.trim()).map(x=>({...((old.deliverables||[]).find(y=>y.id===x.id)||{}),id:x.id,name:x.name.trim(),start:x.start||'',due:x.due,...fixOwners(x),done:!!x.done}));
-    const data={...old,name:d.name.trim(),desc:d.desc.trim(),due:d.due,start:d.start||'',progress:dls.length?Math.round(100*dls.filter(x=>x.done).length/dls.length):d.progress,deliverables:dls,done:d.done,finished:d.done?(old.finished||today()):'',members:d.members,lead:d.members.includes(d.lead)?d.lead:'',org:old.org||[],created:old.created||new Date().toISOString()};
+    const data={...old,name:d.name.trim(),desc:d.desc.trim(),due:d.due,rep:d.rep||'',start:d.start||'',progress:dls.length?Math.round(100*dls.filter(x=>x.done).length/dls.length):d.progress,deliverables:dls,done:d.done,finished:d.done?(old.finished||today()):'',members:d.members,lead:d.members.includes(d.lead)?d.lead:'',org:old.org||[],created:old.created||new Date().toISOString()};
     if(!data.name)return;const id=v.id||uid(),was=!!old.done;if(v.id&&st.projects[id].sample)data.sample=true;
     close();const ok=await save(()=>api.set('projects',id,data),v.id?'Saved':'Task started');
     if(ok){
@@ -5526,6 +5530,45 @@ setInterval(()=>{const now=Date.now(),dt=Math.max(0,Math.min(.25,(now-FOLK.t)/10
 function folkShow(on){document.body.dataset.folk=on?'on':'off';const b=document.querySelector('.mapctl [data-act="folk"]');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'People shown':'People hidden');
   if(!on)floors.querySelectorAll('.tcar').forEach(e=>{e._z=1;e.style.zIndex=''});else if(FOLK.live&&FOLK.el?.isConnected)folkPaint()}
 {let v;try{v=localStorage.getItem('cc-folk')}catch{}folkShow(v!=='off')}
+/* ---------- repeating tasks: finishing one starts the next round as a task of its own, so every round keeps its history and badges ----------
+   A task holds rep (how often), and on later rounds series (the first round's id), round (2, 3...) and rday (the day of the month it aims for). */
+const REPS=[['','Does not repeat'],['day','Every day'],['week','Every week'],['2week','Every 2 weeks'],['month','Every month'],['quarter','Every 3 months'],['year','Every year']];
+const repName=k=>k?(REPS.find(r=>r[0]===k)||['',''])[1]:'';
+const repChip=p=>p.rep&&!p.done?`<span class="rep-chip" title="${repName(p.rep)}: the next one starts when this one is finished"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>${repName(p.rep)}</span>`:p.times>1?`<span class="rep-chip" title="Finished ${p.times} times">\u00D7${p.times}</span>`:'';
+const seriesOf=p=>p.series||p.id;
+const monthLen=s=>new Date(+s.slice(0,4),+s.slice(5,7),0).getDate();
+function repStep(s,rep,day){
+  const days={day:1,week:7,'2week':14}[rep];if(days)return addD(s,days);
+  const d=new Date(+s.slice(0,4),+s.slice(5,7)-1+{month:1,quarter:3,year:12}[rep],1),m=ymd(d);
+  return m.slice(0,8)+pad2(Math.min(day,monthLen(m)));   // the 31st becomes the 28th in February and the 31st again in March
+}
+/* the round after p, finished on the date fin: same brief, crew and subtasks, nothing ticked, every date moved on by the same number of days */
+function nextRound(p,fin){
+  const from=p.due||fin,dd=+from.slice(8),day=p.rday&&dd===Math.min(p.rday,monthLen(from))?p.rday:dd;
+  let to=repStep(from,p.rep,day);while(to<=fin)to=repStep(to,p.rep,day);   // finished late: skip the dates already gone
+  const k=Math.round((new Date(to+'T12:00')-new Date(from+'T12:00'))/864e5),mv=s=>s?addD(s,k):'';
+  const {id,base,nobadge,revoked,times,...keep}=p;
+  return{...keep,start:mv(p.start),due:to,rday:day,progress:0,done:false,finished:'',round:(p.round||1)+1,created:new Date().toISOString(),
+    deliverables:(p.deliverables||[]).map(({doneAt,sub,...x})=>({...x,id:uid(),start:mv(x.start),due:mv(x.due),done:false}))};
+}
+const roundAfter=pid=>{const p={...st.projects[pid],id:pid};return projects().find(q=>q.id!==pid&&seriesOf(q)===seriesOf(p)&&(q.round||1)===(p.round||1)+1)};
+const sameRound=(a,b)=>{const flat=o=>JSON.stringify(o,(k,v)=>k==='id'||k==='created'?undefined:v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([x],[y])=>x<y?-1:1)):v);return flat(a)===flat(b)};
+async function finishTask(pid){
+  const p=st.projects[pid],fin=today(),next=p.rep&&!roundAfter(pid)?{...nextRound(p,fin),series:p.series||pid}:null;
+  /* the next round is saved first: if the second save fails, trying again does not lose or double it */
+  const ok=await save(async()=>{if(next)await api.set('projects',uid(),next);await api.upd('projects',pid,{done:true,finished:fin})},next?`Task complete! The next one is due ${fmtD(next.due)}.`:'Task complete! The crew earned a badge.');
+  if(ok){celebrate(p.members||[]);logAct(`${p.name} was completed`,'done')}
+}
+async function reopenTask(pid){
+  const p=st.projects[pid],q=p.rep&&p.finished&&roundAfter(pid),spare=q&&sameRound({...nextRound(p,p.finished),series:p.series||pid},st.projects[q.id]);   // the next round goes away only if nobody has touched it
+  await save(async()=>{await api.upd('projects',pid,{done:false,finished:''});if(spare)await api.del('projects',q.id)},'Task reopened');
+}
+/* one trophy, card and badge for all finished rounds of a task: the newest, standing where the last one was put */
+function newestRounds(ps){
+  const by={};ps.filter(p=>p.done).forEach(p=>(by[seriesOf(p)]=by[seriesOf(p)]||[]).push(p));
+  Object.values(by).forEach(l=>l.sort((a,b)=>(b.round||1)-(a.round||1)));
+  return ps.filter(p=>!p.done||by[seriesOf(p)][0]===p).map(p=>{const l=p.done?by[seriesOf(p)]:[];return l.length>1?{...p,times:l.length,base:l.find(q=>q.base)?.base}:p});
+}
 /* ---------- agents: every character is drawn here, pixel by pixel, from its look (body, skin, hair, clothes, hair style, gear, neon).
    drawPose gives the small figure on the map, drawFace the portrait. No image files. ---------- */
 const LK_SKINS=[['#ffe3cf','#f8c7a0','#dc9e76'],['#fccb9f','#f4ab77','#d18357'],['#ecbb8a','#d2956a','#ac6b43'],['#d29a62','#b27544','#8a5226'],['#a8693f','#855027','#613818'],['#7a4a28','#5d3418','#412210']];
