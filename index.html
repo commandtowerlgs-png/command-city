@@ -4022,7 +4022,7 @@ function render(){
     const PADX=hq?(innerWidth<=1000?150:560):0,PADY=hq?(innerWidth<=1000?110:380):0,minL=Math.min(...items.map(it=>it.l),hq?hqL:1e9)-PADX,minT=Math.min(Math.min(...items.map(it=>it.t),hq?hqT:1e9)-PADY,hq?(BB_AT[1]-BB_AT[0])*K2*.5-BBOARD.oy-24:1e9);
     iso={W:Math.max(Math.max(...items.map(it=>it.l+it.tw)),hq?hqL+HQ.w:0)-minL+PADX,H:Math.max(Math.max(...items.map(it=>it.t+it.th)),hq?hqT+HQ.h:0)-minT+PADY,hq,hx:hqL-minL,hy:hqT-minT};
     {const ex=items.filter(it=>it.k==='dept'&&it.x>HQ.U),L=[hqL-minL],T=[hqT-minT-280],R=[hqL-minL+HQ.w],Bt=[hqT-minT+HQ.h];   // the default view fits the block plus its expansion
-      ex.forEach(it=>{L.push(it.l-minL);T.push(it.t-minT-70);R.push(it.l-minL+it.tw);Bt.push(it.t-minT+it.th)});iso.fb={l:Math.min(...L),t:Math.min(...T),w:Math.max(...R)-Math.min(...L),h:Math.max(...Bt)-Math.min(...T)}}
+      ex.forEach(it=>{L.push(it.l-minL);T.push(it.t-minT-70);R.push(it.l-minL+it.tw);Bt.push(it.t-minT+it.th)});iso.fb={l:Math.min(...L),t:Math.min(...T),w:Math.max(...R)-Math.min(...L),h:Math.max(...Bt)-Math.min(...T),r:Math.max(hqL+HQ.w,...items.filter(it=>it.k==='site'||it.k==='dept').map(it=>(it.x+it.y+(it.k==='site'?cw+ch:HQ.lotw+HQ.loth))*K2))-minL}}
     CARDS=[];
     COVER=hq?items.map(it=>{const B=it.k==='rest'?BLD.rest:it.k==='dept'&&BLD[it.look]?BLD[it.look][it.tier]:null;if(!B)return null;const l=Math.round(it.l-minL),tp=Math.round(it.t-minT);return{top:tp,poly:B.hit.split(' ').map(q=>{const[x,y]=q.split(',');return[l+TOX+ +x,tp+TOY+ +y]})}}).filter(Boolean):[];
     floors.innerHTML=(hq?decorHTML(hqL-minL+HQ.ox,hqT-minT+HQ.oy,items,vts):'')+(hq?`<img class="hqbg" src="${TILES.hq}" alt="" draggable="false" style="left:${(hqL-minL).toFixed(0)}px;top:${(hqT-minT).toFixed(0)}px;width:${HQ.w}px;height:${HQ.h}px">${towerHTML(hqL-minL+HQ.ox,hqT-minT+HQ.oy)}${extHTML(hqL-minL+HQ.ox,hqT-minT+HQ.oy,extra.length)}${bbHTML(hqL-minL+HQ.ox,hqT-minT+HQ.oy)}`:'')+items.map(it=>{
@@ -4282,7 +4282,7 @@ function fit(){
   const s=Math.max(.3,Math.min(1.6,(mob?Math.max(.78,Math.min(1,avail/iso.W)):Math.max(.45,Math.min(1,avail/fw,availH/fh)))*ui.zoom));
   stage.style.width=iso.W*s+padL+padR+'px';stage.style.height=iso.H*s+padT+padB+'px';
   document.body.dataset.zoom=s<.72?'low':s<1.1?'mid':'high';
-  floors.style.setProperty('--s',s);floors.style.left=(hqf?padL+Math.max(0,(avail-fw*s)/2)-fb.l*s:padL+Math.max(0,(avail-iso.W*s)/2))+'px';floors.style.top=(hqf?padT-fb.t*s:padT)+'px';
+  floors.style.setProperty('--s',s);const room=map.offsetWidth-padL-padR-((fb.r||fb.l+fw)-fb.l)*s;floors.style.left=(hqf?padL+Math.max(0,Math.min(room,room/2+33))-fb.l*s:padL+Math.max(0,(avail-iso.W*s)/2))+'px';floors.style.top=(hqf?padT-fb.t*s:padT)+'px';
   if(iso.hq&&typeof NPC_ORG!=='undefined'&&NPC_ORG){ // grass diamonds on the same 70-unit grid as the ground tile, so the lawn continues past the island at the same angle
     const w=2*70*K2*s,h=w/2,ox=stage.offsetLeft+parseFloat(floors.style.left)+NPC_ORG.x*s,oy=stage.offsetTop+parseFloat(floors.style.top)+NPC_ORG.y*s,mod=(a,n)=>((a%n)+n)%n;
     map.style.setProperty('background-image',LAWN.u,'important');map.style.setProperty('background-size',`${(w*LAWN.k).toFixed(2)}px ${(h*LAWN.k).toFixed(2)}px`,'important');
