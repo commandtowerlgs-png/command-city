@@ -5698,11 +5698,20 @@ function folkMove(c,dt){if(c.wt>0){c.wt-=dt;c.mv=0;return}let step=c.sp*dt;c.mv=
   if(!c.path.length)folkArrive(c)}
 
 /* ---- on the map ---- */
-/* the building further down the street that covers somebody standing at (u, v), in lot l or on the pavement, if any */
-function folkHid(l,u,v){const M=l?l.hid||(l.hid={}):FOLK.hid,k=(u>>3)+','+(v>>3);if(k in M)return M[k];let hi=1e9;const P=(a,b,h)=>[(a+b)*K2,(b-a)*K2*.5-.866*h],[x,y]=P(u,v,0);
-  for(const o of PSY_LOTS){if(o===l||l&&o.z<=l.z||!(u>=o.u1&&v<o.v1||v<=o.v0&&u>o.u0))continue;const B=[...(OBST[o.look+':'+o.tier]||OBST[o.look]||[]),...(o.look==='depot'?[[199,42,310,200,125]]:[])];   // the depot's crane stands over its containers
-    if(!B.length||B.some(([a,b,c,d,h])=>_rectHull(x-15,y-70,x+15,y,_hull([[a,b],[c,b],[c,d],[a,d]].flatMap(([e,f])=>[P(o.u0+e,o.v0+f,0),P(o.u0+e,o.v0+f,h)])))))hi=Math.min(hi,o.z-1)}
-  return M[k]=hi}
+/* a picture's solid pixels, or nothing while it is still loading */
+const FOLK_PIX={};
+function folkPix(src,w,h){const M=FOLK_PIX[src];if(M!==undefined)return M;FOLK_PIX[src]=null;const i=new Image;i.onload=()=>{const c=lkCanvas(w,h),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;x.drawImage(i,0,0,w,h);const d=x.getImageData(0,0,w,h).data,a=new Uint8Array(w*h);for(let k=0;k<a.length;k++)a[k]=d[k*4+3]>128?1:0;FOLK_PIX[src]={w,h,a}};i.src=src;return null}
+/* the lot's own picture and where it lies on the map */
+function folkArtOf(o){if(o.art===undefined){const e=[...floors.querySelectorAll('.rwt')].find(e=>{const d=e.nextElementSibling?.dataset;return d&&d.drop+d.id===o.id}),t=e?.querySelector('.tile.rt'),n=(q,k)=>parseFloat(q.style[k])||0;o.art=t?{src:t.src,w:Math.round(n(t,'width')),h:Math.round(n(t,'height')),x:n(e,'left')+n(t,'left'),y:n(e,'top')+n(t,'top')}:null}return o.art}
+/* how high somebody at (u, v), in lot l or on the pavement, may be drawn: below the buildings further down the street that cover them.
+   Compared pixel by pixel with the building's picture, leaving out its flat ground. car: the car's sprite, else a person with an umbrella */
+function folkHid(l,u,v,car){const M=l?l.hid||(l.hid={}):FOLK.hid,k=(car||'')+(u>>1)+','+(v>>1);if(k in M)return M[k];let hi=1e9,sure=true;
+  const c=car&&CARS[car],m=c&&folkPix(c.src,Math.round(c.w),Math.round(c.h)),[x,y]=psyXY(c?u-(car[0]==='v'?13:27):u,c?v-(car[0]==='v'?27:13):v),X=Math.round(c?x-c.ox:x-21),Y=Math.round(c?y-c.oy:y-57),W=c?Math.round(c.w):42,H=c?Math.round(c.h):60;if(c&&!m)return 1;
+  for(const o of PSY_LOTS){if(o===l||o.look==='tower'||l&&o.z<=l.z||!(u>=o.u1&&v<o.v1||v<=o.v0&&u>o.u0))continue;const A=folkArtOf(o),P=A&&folkPix(A.src,A.w,A.h);if(!P){if(A)sure=false;hi=Math.min(hi,o.z-1);continue}
+    let n=0;for(let j=0;j<H&&!n;j+=2)for(let i=0;i<W;i+=2){if(m&&!m.a[j*W+i])continue;const a=Math.floor(X+i-A.x),b=Math.floor(Y+j-A.y);if(a<0||b<0||a>=P.w||b>=P.h||!P.a[b*P.w+a])continue;
+      const p=(X+i-NPC_ORG.x)/K2,q=2*(Y+j-NPC_ORG.y)/K2,gu=(p-q)/2,gv=(p+q)/2;if(gu>o.u0-3&&gu<o.u1+3&&gv>o.v0-3&&gv<o.v1+3)continue;n++}
+    if(n)hi=Math.min(hi,o.z-1)}
+  if(sure)M[k]=hi;return hi}
 /* in a yard they share the agents' depth scale; on the pavement they are in front of every yard behind them, people and stall included */
 const folkRaw=(l,u,v)=>Math.max(l.z+1,Math.round(l.z+2+.6*(NPC_ORG.y+(v-u)*K2*.5-(l.z-1000))));
 function folkZ(c){let l=c.lot;const{u,v}=c;if(l&&(u<l.u0||u>l.u1||v<l.v0||v>l.v1))l=null;let z=l?folkRaw(l,u,v):812+Math.round(NPC_ORG.y+(v-u)*K2*.5);
@@ -5740,7 +5749,7 @@ function folkPaint(){const now=performance.now(),wet=folkWet();let zzz=0,near=[]
     if(c.del){const g=c.g||(c.g={u,v,w:0,d:1}),tu=u-c.dir*20,tv=v-c.dir*20,q=Math.hypot(tu-g.u,tv-g.v),k=q>60?1:.14;const mu=(tu-g.u)*k;g.u+=mu;g.v+=(tv-g.v)*k;if(q>2){g.w++;g.d=c.dir}const[X,Y]=psyXY(g.u,g.v);c.del.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;const gz=c.lot?folkZ({lot:c.lot,u:g.u,v:g.v}):c.z;if(g.z!==gz){g.z=gz;c.del.style.zIndex=gz}const s=c.del.firstChild.style;s.backgroundPositionX=-(q>2?g.w%4:0)*30+'px';s.scale=g.d<0?'-1 1':'1 1'}
     if(!c.lot)near.push([u,v,c.z])}
   /* a car hides the legs of whoever is just behind it, so it is lifted over them while it passes */
-  const E=floors.querySelectorAll('.tcar');PSY_RUNS.forEach((_,i)=>{if(!E[i])return;const p=psyCar(i),h=p.k[0]==='v';let z=1;for(const[u,v,q]of near){const a=h?v-p.v:u-p.u,b=h?p.u-u:0,s=h?u-p.u:p.v-v;if(Math.abs(a)<42&&s>0&&s<34)z=Math.max(z,q+1)}z=Math.min(z,folkHid(null,p.u,p.v));if(E[i]._z!==z){E[i]._z=z;E[i].style.zIndex=z===1?'':z}});
+  const E=floors.querySelectorAll('.tcar');PSY_RUNS.forEach((_,i)=>{if(!E[i])return;const p=psyCar(i),h=p.k[0]==='v';let z=1;for(const[u,v,q]of near){const a=h?v-p.v:u-p.u,b=h?p.u-u:0,s=h?u-p.u:p.v-v;if(Math.abs(a)<42&&s>0&&s<34)z=Math.max(z,q+1)}if(z>1){const e=psyCar(i,.15);z=Math.min(z,folkHid(null,p.u,p.v,p.k),folkHid(null,e.u,e.v,p.k))}if(E[i]._z!==z){E[i]._z=z;E[i].style.zIndex=z===1?'':z}});
   const live=FOLK.list.some(c=>c.act==='play'&&c.st==='do');if(live!==FOLK.gig){FOLK.gig=live;FOLK.el.classList.toggle('gig',live)}const r=folkOf('rest')[0],Z=FOLK.zz;if(r&&Z){Z.classList.toggle('on',zzz>0);if(zzz){const[x,y]=psyXY(r.lot.u0+250,r.lot.v0+50,84);Z.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;Z.style.zIndex=r.lot.z+3;Z.firstChild.style.backgroundPositionX=-FOLK_EMOS.indexOf('sleep')*22.5+'px'}}}
 setInterval(()=>{const now=Date.now(),dt=Math.max(0,Math.min(.25,(now-FOLK.t)/1000));FOLK.t=now;if(document.hidden||document.body.dataset.folk==='off'||!FOLK.live||!FOLK.el?.isConnected||(ui.tab||'map')!=='map'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;folkTick(dt);folkPaint()},100);
 /* the button beside the rain one: everybody and their stalls away, or back where they were */
