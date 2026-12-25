@@ -2081,6 +2081,22 @@ body[data-folk="off"] #folk{display:none}
 .rent[data-lv="today"]{background:#d3103a;border-color:#ff5c78}.rent[data-lv="today"] svg{stroke:#fff}
 @media (max-width:1190px){#clock{display:none}}   /* narrow windows: the date gives way so the search box never slides under the logo */
 @media (max-width:1000px){.topright .rent{display:flex;flex:1;justify-content:center}}
+.spot{display:none;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0b1a1cf2,#06101af2);border:1px solid #3dff9a55;box-shadow:0 0 18px #3dff9a1f,0 10px 30px #000a;font-family:var(--body);color:#e9f0ff}
+.spot.on{display:block}.spot .pse-tag{background:#3dff9a22;color:#7dffbb}.spot .pse-h{padding:7px 12px 6px}
+.sp-dev{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 11px var(--body);color:#9fb3d9}
+.sp-x{flex:none;border:0;background:none;padding:4px 0;color:#7df3ff;font:700 11px var(--body);cursor:pointer}.sp-x:hover{text-decoration:underline}.pse-h>.sp-x:nth-child(2){margin-left:auto}
+.sp-now{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px 6px}
+.sp-now img,.sp-noart{display:block;width:56px;height:56px;border-radius:4px;background:#ffffff14;object-fit:contain}
+.sp-t{display:grid;gap:3px}.sp-t>*{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}.sp-t span{-webkit-line-clamp:1}.sp-t a,.sp-t b{color:#fff;font:800 14px/1.25 var(--body);text-decoration:none}.sp-t a:hover{color:#7dffbb;text-decoration:underline}.sp-t span{font:600 12px/1.25 var(--body);color:#a9b6d8}
+.sp-b{display:flex;gap:2px}.sp-b button{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#e9f0ff;cursor:pointer}.sp-b button:hover{background:#ffffff1c}.sp-b button:disabled{opacity:.4;cursor:not-allowed}
+.sp-b svg{width:20px;height:20px;fill:currentColor}.sp-b [data-sp="play"]{background:#3dff9a;color:#04140c}.sp-b [data-sp="play"]:hover{background:#7dffbb}
+.sp-p{display:flex;align-items:center;gap:8px;padding:0 12px 8px 6px;font-variant-numeric:tabular-nums}.sp-p small{font:600 11px var(--body);color:#a9b6d8}.sp-p>span{flex:1;height:4px;background:#ffffff24;overflow:hidden}.sp-p i{display:block;height:100%;background:#3dff9a}
+.sp-in{padding:10px 12px;display:grid;gap:8px}.sp-in ol{margin:0;padding-left:18px;display:grid;gap:6px;font:600 12px/1.4 var(--body);color:#cdd7f2}.sp-in a{color:#7df3ff}.sp-in code{display:block;font:600 11px/1.35 ui-monospace,Consolas,monospace;color:#fff;overflow-wrap:anywhere;user-select:all}
+.sp-go{min-height:38px;border:0;border-radius:3px 12px 3px 12px;background:#3dff9a;color:#04140c;font:800 13px var(--body);cursor:pointer}.sp-go:hover{background:#7dffbb}
+.sp-msg{margin:0;padding:0 12px 10px;font:600 12px/1.35 var(--body);color:#ffd77a}
+.mktcol:has(.spot.on) .cd-list{max-height:max(96px,calc(min(42vh,400px) - 165px))}
+@media (max-width:1000px){.sp-b button{width:44px;height:44px}.sp-x{padding:10px 0}}
+.spbb{position:absolute;display:none;pointer-events:none;image-rendering:pixelated}body[data-song="on"] .spbb{display:block}
 </style>
 
 <div class="app">
@@ -2092,7 +2108,7 @@ body[data-folk="off"] #folk{display:none}
     <div><h1><button class="wordmark" data-act="status" title="Show or hide the status bar" aria-controls="lgbar">COMMAND CITY</button><span id="modechip"></span></h1></div>
   </header>
 
-  <div class="mktcol" id="mktcol"><aside class="cards" id="cards" aria-label="Riftbound card prices"></aside><aside class="pse" id="pse" aria-label="Philippine stock market, live prices"></aside></div>
+  <div class="mktcol" id="mktcol"><aside class="spot" id="spot" aria-label="Now playing on Spotify"></aside><aside class="cards" id="cards" aria-label="Riftbound card prices"></aside><aside class="pse" id="pse" aria-label="Philippine stock market, live prices"></aside></div>
 
   <div class="lgbar glass" id="lgbar" role="group" aria-label="Status legend and filter"></div>
 
@@ -2111,7 +2127,7 @@ body[data-folk="off"] #folk{display:none}
     <button data-act="tab" data-v="calendar" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3Zm-2 7v10h14V9Zm2 2h3v3H7Zm5 0h3v3h-3Zm5 0h0v3h-3v-3Z"/></svg>Calendar</button>
     <button data-act="settings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 8.500A3.500 3.500 0 1 0 12 15.500 3.500 3.500 0 0 0 12 8.500Zm8.500 4.500-.1-1 2-1.500-2-3.400-2.300.8a8 8 0 0 0-1.700-1L16 4h-4l-.4 2.900a8 8 0 0 0-1.700 1l-2.300-.8-2 3.400 2 1.500-.1 1 .1 1-2 1.500 2 3.400 2.300-.8a8 8 0 0 0 1.700 1L12 22h4l.4-2.900a8 8 0 0 0 1.700-1l2.300.8 2-3.400-2-1.500Z" transform="translate(-2 -1.500) scale(.95)"/></svg>Settings</button>
     <button data-act="panels" id="panelsbtn" aria-label="Hide or show the side panels"><svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v12h5V6Zm7 0v12h9V6Z"/></svg><span id="panelsl">Hide panels</span></button>
-    <button data-act="markets" id="mktbtn" title="Show or hide the Riftbound and PSE trackers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2v14h16v2H3Zm4.600 11.400L6.200 14l5.300-6.200 3 3L19.600 5 21 6.400l-6.500 7.400-3-3Z"/></svg><span id="mktl">Hide trackers</span></button>
+    <button data-act="markets" id="mktbtn" title="Show or hide the Spotify, Riftbound and PSE trackers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2v14h16v2H3Zm4.600 11.400L6.200 14l5.300-6.200 3 3L19.600 5 21 6.400l-6.500 7.400-3-3Z"/></svg><span id="mktl">Hide trackers</span></button>
   </nav>
 
   <div id="note" class="notebar"></div>
@@ -2321,6 +2337,145 @@ function seedCity(){
   });
   poll();setInterval(poll,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
   const w=setInterval(()=>{if(ui.sb){loadAcct();clearInterval(w)}},1500);setTimeout(()=>clearInterval(w),120000);
+})();
+
+/* NOW PLAYING: the owner's Spotify in the tracker column, and the song on the tower's big sign. Website only, after sign-in.
+   Sign-in with Spotify is PKCE, so the page holds no secret. The Client ID is kept in the private database (docs: spotify/app);
+   the Spotify login stays in this browser and lasts 180 days, after which Connect is needed again. */
+(function(){
+  const el=document.getElementById('spot'),LS='cc-spotify',GO='cc-spotify-go',BACK=location.origin+location.pathname;
+  if(!window.AH_SUPABASE||!el||!/^https?:$/.test(location.protocol))return;
+  const get=(s,k)=>{try{return JSON.parse(s.getItem(k)||'null')}catch{return null}},put=(s,k,v)=>{try{v?s.setItem(k,JSON.stringify(v)):s.removeItem(k)}catch{}};
+  let tok=get(localStorage,LS),cid='',now=null,msg='',setup=false,ready=false,hold=0,last=0,timer=0,shown='',back=null;
+  /* back from Spotify: take the one-time code out of the address before anything else reads it */
+  {const q=new URLSearchParams(location.search),g=get(sessionStorage,GO);
+    if(g&&q.get('state')===g.state){back={code:q.get('code'),ver:g.ver,cid:g.cid};put(sessionStorage,GO,null);history.replaceState(null,'',location.pathname+location.hash)}}
+
+  /* ---- login ---- */
+  const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  async function connect(){
+    const ver=b64(crypto.getRandomValues(new Uint8Array(48))),state=b64(crypto.getRandomValues(new Uint8Array(12)));
+    const ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
+    put(sessionStorage,GO,{ver,state,cid});
+    location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:cid,response_type:'code',redirect_uri:BACK,state,code_challenge_method:'S256',code_challenge:ch,scope:'user-read-playback-state user-modify-playback-state'});
+  }
+  async function grant(body){   // swaps a code or a refresh token for a fresh login
+    const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams(body)}),d=await r.json().catch(()=>({}));
+    if(!r.ok){const e=new Error(d.error||r.status);e.dead=d.error==='invalid_grant'||d.error==='invalid_client';throw e}
+    tok={at:d.access_token,exp:Date.now()+d.expires_in*1000,rt:d.refresh_token||body.refresh_token,cid:body.client_id};put(localStorage,LS,tok);
+  }
+  const drop=()=>{tok=now=null;put(localStorage,LS,null)};
+  const locked=f=>navigator.locks?navigator.locks.request(LS,f):f();
+  async function token(stale){
+    if(tok&&tok.at!==stale&&Date.now()<tok.exp-6e4)return tok.at;
+    return locked(async()=>{   // one tab renews at a time: the old refresh token may stop working once it is used
+      tok=get(localStorage,LS);if(!tok)return null;
+      if(tok.at!==stale&&Date.now()<tok.exp-6e4)return tok.at;
+      try{await grant({grant_type:'refresh_token',refresh_token:tok.rt,client_id:tok.cid})}catch(e){if(!e.dead)throw e;drop();msg='Spotify needs you to connect again.';return null}
+      return tok.at});
+  }
+  async function api(method,path){
+    let t=await token();if(!t)return null;
+    const call=()=>fetch('https://api.spotify.com/v1/me/player'+path,{method,headers:{Authorization:'Bearer '+t}});
+    let r=await call();if(r.status===401){t=await token(t);if(!t)return null;r=await call()}
+    if(r.status===429)hold=Date.now()+1000*(+r.headers.get('Retry-After')||60);
+    return r;
+  }
+
+  /* ---- what is playing ---- */
+  const pos=()=>now?Math.min(now.len,now.ms+(now.on?Date.now()-now.t:0)):0;
+  const read=d=>{const i=d?.item;if(!i)return null;const show=i.show,a=i.album||show||{},im=(i.images||a.images||[]);
+    return{id:i.id||i.name,on:!!d.is_playing,ms:d.progress_ms||0,t:Date.now(),len:i.duration_ms||0,name:i.name||'',by:show?show.name:(i.artists||[]).map(x=>x.name).join(', '),
+      art:(im[1]||im[0]||{}).url||'',url:i.external_urls?.spotify||'',dev:d.device?.name||'',stuck:d.device?.is_restricted}};
+  async function poll(){
+    if(!ready)return;clearTimeout(timer);let wait=30000;
+    if(tok&&!document.hidden&&document.body.dataset.tab==='map'&&Date.now()>=hold){
+      last=Date.now();
+      try{const r=await api('GET','?additional_types=track,episode');
+        if(r?.status===200)now=read(await r.json());else if(r?.status===204)now=null;
+        else if(r?.status===403){now=null;msg='Spotify refused. Check that the app belongs to your Premium account.'}
+        if(r?.ok&&/^Spotify refused/.test(msg))msg='';
+      }catch{}
+      draw();
+    }
+    if(now?.on)wait=Math.min(10000,Math.max(1500,now.len-pos()+900));   // every 10 s, and right after a song ends
+    clearTimeout(timer);timer=setTimeout(poll,Math.max(wait,hold-Date.now()));
+  }
+  async function press(a){
+    const n=now;if(!n)return;msg='';
+    if(a==='play'){n.ms=pos();n.t=Date.now();n.on=!n.on;draw()}
+    try{const r=await(a==='play'?api('PUT',n.on?'/play':'/pause'):api('POST',a==='next'?'/next':'/previous'));
+      if(r&&!r.ok)msg=r.status===404?'Open Spotify on a device first.':r.status===429?'Too many requests. Spotify wants a short break.':'Spotify would not do that right now.';
+    }catch{msg='No connection to Spotify.'}
+    if(msg){draw();setTimeout(()=>{msg='';draw()},4000)}
+    clearTimeout(timer);timer=setTimeout(poll,600);   // Spotify needs a moment before it reports the change
+  }
+
+  /* ---- the panel ---- */
+  const IC={prev:'M6 5h2.500v14H6zM19 5v14L9 12z',next:'M15.500 5H18v14h-2.500zM5 5l10 7-10 7z',play:'M7 4.500v15l12-7.500z',pause:'M6.500 5h4v14h-4zM13.500 5h4v14h-4z'};
+  const btn=(a,ic,l)=>`<button type="button" data-sp="${a}" aria-label="${l}" title="${l}"${now.stuck?' disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[ic]}"/></svg></button>`;
+  const clk=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  function draw(){
+    if(!ready)return;
+    const song=now?.on?now.name+'  ·  '+now.by:'';board(song);
+    const key=JSON.stringify([!!tok,cid,setup,msg,now&&[now.id,now.on,now.dev,now.stuck]]);if(key===shown){bar();return}shown=key;
+    const was=el.contains(document.activeElement)?document.activeElement.dataset.sp:'';
+    const head=(st,live,x)=>`<div class="pse-h"><span class="pse-tag">SPOTIFY</span>${st?`<span class="pse-st${live?' live':''}"><i></i>${st}</span>`:''}${x||''}</div>`;
+    const note=msg?`<p class="sp-msg" role="status">${esc(msg)}</p>`:'';
+    if(!tok)el.innerHTML=head('',0,cid&&!setup?'<button type="button" class="sp-x" data-sp="setup">Change Client ID</button>':cid?'<button type="button" class="sp-x" data-sp="setup">Cancel</button>':'')+(cid&&!setup?`<div class="sp-in"><button type="button" class="sp-go" data-sp="connect">Connect Spotify</button></div>`:
+      setup?`<form class="sp-in" data-sp-form><ol><li>Create an app at <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com</a>.</li><li>Redirect URI: <button type="button" class="sp-x" data-sp="copy">Copy</button><code>${esc(BACK)}</code></li><li>Paste its Client ID, not the secret.</li></ol>
+        <div class="pse-add"><input id="sp-id" autocomplete="off" spellcheck="false" placeholder="Client ID" aria-label="Spotify Client ID" value="${esc(cid)}" style="text-transform:none"><button>Save</button></div></form>`:`<div class="sp-in"><button type="button" class="sp-go" data-sp="setup">Set up Spotify</button></div>`)+note;
+    else el.innerHTML=head(now?now.on?'PLAYING':'PAUSED':'',now?.on,`<span class="sp-dev">${esc(now?.dev||'')}</span><button type="button" class="sp-x" data-sp="off">Disconnect</button>`)+(now?`<div class="sp-now">
+        ${now.art?`<img src="${esc(now.art)}" alt="" width="56" height="56">`:'<i class="sp-noart"></i>'}
+        <div class="sp-t">${now.url?`<a href="${esc(now.url)}" target="_blank" rel="noopener" title="${esc(now.name)}">${esc(now.name)}</a>`:`<b title="${esc(now.name)}">${esc(now.name)}</b>`}<span title="${esc(now.by)}">${esc(now.by)}</span></div></div>
+      <div class="sp-p"><div class="sp-b">${btn('prev','prev','Previous')}${btn('play',now.on?'pause':'play',now.on?'Pause':'Play')}${btn('next','next','Next')}</div><small></small><span><i></i></span><small></small></div>`:'<p class="pse-none pse-pad">Nothing playing.</p>')+note;
+    el.classList.add('on');bar();if(was)el.querySelector(`[data-sp="${was}"]`)?.focus();
+  }
+  function bar(){const p=el.querySelector('.sp-p');if(!p||!now)return;const[a,b]=p.querySelectorAll('small');a.textContent=clk(pos());b.textContent=clk(now.len);p.querySelector('span i').style.width=(now.len?pos()/now.len*100:0)+'%'}
+  setInterval(()=>{if(now?.on&&!document.hidden)bar()},1000);
+
+  el.addEventListener('click',e=>{const a=e.target.closest('[data-sp]')?.dataset.sp;if(!a)return;
+    if(a==='setup'){setup=!setup;msg='';draw();if(setup)el.querySelector('#sp-id')?.focus();return}
+    if(a==='copy'){navigator.clipboard?.writeText(BACK).then(()=>toast('Copied')).catch(()=>{});return}
+    if(a==='connect')return connect();
+    if(a==='off'){drop();msg='';draw();return}
+    press(a)});
+  el.addEventListener('submit',async e=>{e.preventDefault();const v=el.querySelector('#sp-id').value.trim();
+    if(!/^[0-9a-f]{32}$/i.test(v)){toast('A Client ID is 32 letters and numbers.');return}
+    const{error}=await ui.sbc.from('docs').upsert({collection:'spotify',id:'app',data:{cid:v},updated_at:new Date().toISOString()});
+    if(error){toast('That did not save. Try again.');return}cid=v;setup=false;msg='';draw()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>3000)poll()});
+  new MutationObserver(()=>{if(document.body.dataset.tab==='map'&&Date.now()-last>10000)poll()}).observe(document.body,{attributes:true,attributeFilter:['data-tab']});
+  addEventListener('storage',e=>{if(e.key===LS){tok=get(localStorage,LS);if(!tok)now=null;draw();poll()}});
+  const w=setInterval(async()=>{if(!ui.sb)return;clearInterval(w);   // nothing shows until the owner is signed in to the site
+    try{const{data}=await ui.sbc.from('docs').select('data').eq('collection','spotify').eq('id','app').maybeSingle();cid=data?.data?.cid||''}catch{}
+    if(back){if(back.code)try{await grant({grant_type:'authorization_code',code:back.code,redirect_uri:BACK,client_id:back.cid,code_verifier:back.ver})}catch{msg='Spotify did not connect. Try again.'}else msg='Spotify was not connected.'}
+    ready=true;draw();poll()},700);
+
+  /* ---- the tower's sign: drawn flat in art pixels, then stepped up the wall 1 px every 2, exactly over COMMAND TOWER ---- */
+  const calm=matchMedia('(prefers-reduced-motion:reduce)'),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d',{willReadFrequently:true})]};
+  let song='',txt=null,flat=null,raf=0,tick=-1;
+  function board(s){if(s===song)return;song=s;txt=null;document.body.dataset.song=s?'on':'off';cancelAnimationFrame(raf);tick=-1;if(s)raf=requestAnimationFrame(paint)}
+  function lettering(h){   // any language, cut to hard pixels so it matches the signs around it
+    const px=Math.round(h*.58),f=`bold ${px}px Verdana,"Segoe UI","Yu Gothic UI","Malgun Gothic","Microsoft YaHei",sans-serif`,[,m]=mk(1,1);m.font=f;
+    const cut=song.lastIndexOf('  ·  '),a=song.slice(0,cut),W=Math.min(2400,Math.ceil(m.measureText(song).width)+4),aw=m.measureText(a).width,[c,x]=mk(W,h);
+    x.font=f;x.textBaseline='middle';x.fillStyle='#fff';x.fillText(song,1,h/2+.5);
+    const d=x.getImageData(0,0,W,h),p=d.data,on=new Uint8Array(W*h);for(let i=0;i<on.length;i++)on[i]=p[i*4+3]>115?1:0;
+    for(let i=0;i<on.length;i++){const X=i%W,k=i*4,q=on[i]?X<aw+2?[110,243,255]:[255,214,92]:X&&i>=W&&on[i-W-1]?[10,60,120]:null;p[k+3]=q?255:0;if(q){p[k]=q[0];p[k+1]=q[1];p[k+2]=q[2]}}
+    x.putImageData(d,0,0);return c;
+  }
+  function paint(t){
+    raf=requestAnimationFrame(paint);const n=Math.floor(t/50);if(n===tick||document.hidden||document.body.dataset.tab!=='map')return;tick=n;   // 20 steps a second
+    const cv=document.querySelector('.spbb');if(!cv)return;const w=cv.width,H=cv.height,h=H-w/2+1;
+    if(!flat||flat[0].height!==h){flat=mk(w,h);txt=null}if(!txt)txt=lettering(h);
+    const x=flat[1],g=x.createLinearGradient(0,0,0,h),L=20,room=w-L-4,still=calm.matches;g.addColorStop(0,'rgb(52,10,84)');g.addColorStop(1,'rgb(14,8,44)');x.fillStyle=g;x.fillRect(0,0,w,h);
+    x.save();x.beginPath();x.rect(L,2,room,h-4);x.clip();
+    if(txt.width<=room)x.drawImage(txt,L+((room-txt.width)>>1),0);else{const P=txt.width+36,o=still?0:n%P;x.drawImage(txt,L-o,0);x.drawImage(txt,L-o+P,0)}x.restore();
+    for(let i=0;i<3;i++){const k=still?.6:.5+.5*Math.sin(n*.19*(1+i*.37)+i*2),b=3+Math.round(k*(h-13));x.fillStyle='#3dff9a';x.fillRect(6+i*4,h-5-b,3,b)}
+    const f=still?0:Math.floor(n/6);let k=0;const dot=(a,b)=>{x.fillStyle=(((k++-f*2)%16)+16)%16<4?'#ffbef0':'#ff2cba';x.fillRect(a,b,1,1)};
+    for(let a=1;a<w-1;a++)dot(a,1);for(let b=2;b<h-1;b++)dot(w-2,b);for(let a=w-3;a>0;a--)dot(a,h-2);for(let b=h-3;b>1;b--)dot(1,b);
+    const o=cv.getContext('2d');o.clearRect(0,0,w,H);for(let c=0;c<w;c+=2)o.drawImage(flat[0],c,0,2,h,c,H-h-c/2,2,h);
+  }
 })();
 
 /* full screen: the button shows "exit" while the whole page fills the screen (holding Esc also leaves); hidden where the browser can't do it */
@@ -3875,7 +4030,7 @@ const adsHTML=(k,x=0,y=0)=>(ADS[k]||[]).map(([i,l,t,w,h,s],n)=>`<i class="adx" a
 const beacons=fx=>(fx||[]).map(([x,y],i)=>`<i class="bcn" style="left:${x}px;top:${y}px;animation-delay:${-i*.4}s"></i>`).join('');
 function towerHTML(ox,oy){   // stands behind the penthouse plaza: its floor corner is at u = mg, v = mg - 170; phones get the shorter one
   const T=innerWidth<=1000?CTOWER.s:CTOWER.l,u=HQ.mg,v=HQ.mg-170,x=ox+(u+v)*K2,y=oy+(v-u)*K2*.5;
-  return `<div class="ctower" aria-hidden="true" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;z-index:${809+Math.round(oy)}"><img src="${T.src}" alt="" draggable="false" style="left:${-T.ox}px;top:${-T.oy}px;width:${T.w}px;height:${T.h}px">${adsHTML(T===CTOWER.s?'ts':'tl')}${beacons(T.fx)}</div>`+trafficHTML(ox,oy)}
+  return `<div class="ctower" aria-hidden="true" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;z-index:${809+Math.round(oy)}"><img src="${T.src}" alt="" draggable="false" style="left:${-T.ox}px;top:${-T.oy}px;width:${T.w}px;height:${T.h}px">${adsHTML(T===CTOWER.s?'ts':'tl')}${(([,l,t,w,h])=>`<canvas class="spbb" width="${w/1.5}" height="${h/1.5}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"></canvas>`)(ADS[T===CTOWER.s?'ts':'tl'][2])}${beacons(T.fx)}</div>`+trafficHTML(ox,oy)}
 /* traffic on the island's own roads, under every building: [sprite, u0, v0, u1, v1, start offset].
    Every road is one way and every trip takes 18s, so cars never meet; traffic_check.py proves the offsets. The clock keeps them in place when the map redraws */
 function trafficHTML(ox,oy){
