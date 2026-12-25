@@ -1997,6 +1997,9 @@ input[type=file]{font:500 13px var(--body)!important;color:var(--mute);padding:6
 body[data-status="off"] .lgbar{display:none!important}
 .wordmark{font:inherit;letter-spacing:inherit;text-transform:inherit;text-shadow:inherit;color:inherit;background:none;border:0;margin:0;padding:10px 0;cursor:pointer;text-align:left}.wordmark:hover{color:#9ff5ff}.wordmark:active{opacity:.75}.wordmark:focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
 
+/* the map is a picture to drag, not text: without this a stray drag or double click paints the pink selection colour over whole buildings */
+.map{-webkit-user-select:none;user-select:none}
+
 /* ===== agents ===== */
 .spr{animation-delay:var(--bd,0s)}
 .spr[class*="c-walk"]{animation-duration:.8s}
