@@ -2061,11 +2061,15 @@ body[data-status="off"] .lgbar{display:none!important}
 #folk .amp{opacity:0;transition:opacity .4s}#folk.gig .amp{opacity:1}
 @keyframes fkz{0%,100%{translate:0 0}50%{translate:4px -9px}}
 @media (prefers-reduced-motion:reduce){#folk .fk>i,#folk .fp{animation:none!important;transition:none}}
+body[data-folk="off"] #folk{display:none}
+.mapctl [data-act="folk"]{display:inline-flex;align-items:center;justify-content:center}
+.mapctl [data-act="folk"] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mapctl [data-act="folk"][aria-pressed="false"]{opacity:.55}
 </style>
 
 <div class="app">
   <div class="mapwrap" id="mapwrap"><section class="map" id="map" aria-label="Map"><div id="mapmsg"></div><div class="stage" id="stage"><div class="flat" id="floors"></div></div></section><div class="atmo" aria-hidden="true"><i class="r2"></i><i class="r1"></i></div>
-    <div class="mapctl" role="group" aria-label="Map zoom"><button data-act="zoom" data-v="+" aria-label="Zoom in">+</button><button data-act="zoom" data-v="-" aria-label="Zoom out">−</button><button data-act="zoom" data-v="0" aria-label="Fit map">Fit</button><button data-act="rain" aria-pressed="true" aria-label="Rain on" title="Rain on/off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l-2 5M13 4l-2 5M19 4l-2 5M10 13l-2 5M16 13l-2 5"/></svg></button><button data-act="markets" aria-pressed="true" aria-label="Market panels shown" title="Show or hide the Riftbound and PSE panels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg></button><button data-act="fullscreen" aria-pressed="false" aria-label="Full screen" title="Full screen (hides the browser tabs and address bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div><script>try{if(localStorage.getItem('cc-rain')==='off'){document.body.dataset.rain='off';const rb=document.querySelector('.mapctl [data-act="rain"]');rb.setAttribute('aria-pressed','false');rb.setAttribute('aria-label','Rain off')}if(localStorage.getItem('cc-mkt')==='off'){document.body.dataset.mkt='off';const mb=document.querySelector('.mapctl [data-act="markets"]');mb.setAttribute('aria-pressed','false');mb.setAttribute('aria-label','Market panels hidden')}}catch{}</script></div>
+    <div class="mapctl" role="group" aria-label="Map zoom"><button data-act="zoom" data-v="+" aria-label="Zoom in">+</button><button data-act="zoom" data-v="-" aria-label="Zoom out">−</button><button data-act="zoom" data-v="0" aria-label="Fit map">Fit</button><button data-act="rain" aria-pressed="true" aria-label="Rain on" title="Rain on/off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l-2 5M13 4l-2 5M19 4l-2 5M10 13l-2 5M16 13l-2 5"/></svg></button><button data-act="folk" aria-pressed="true" aria-label="People shown" title="People on/off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.6-6 6-6s6 2.4 6 6M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.9.9 3 2.9 3 5.6"/></svg></button><button data-act="markets" aria-pressed="true" aria-label="Market panels shown" title="Show or hide the Riftbound and PSE panels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg></button><button data-act="fullscreen" aria-pressed="false" aria-label="Full screen" title="Full screen (hides the browser tabs and address bar)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div><script>try{if(localStorage.getItem('cc-rain')==='off'){document.body.dataset.rain='off';const rb=document.querySelector('.mapctl [data-act="rain"]');rb.setAttribute('aria-pressed','false');rb.setAttribute('aria-label','Rain off')}if(localStorage.getItem('cc-mkt')==='off'){document.body.dataset.mkt='off';const mb=document.querySelector('.mapctl [data-act="markets"]');mb.setAttribute('aria-pressed','false');mb.setAttribute('aria-label','Market panels hidden')}}catch{}</script></div>
 
   <header class="brand glass">
     <button class="badge" data-act="cheer" aria-label="Cheer the team" style="border:0"><i class="adx" style="background-image:url(data:image/png;base64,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)"></i></button>
@@ -4692,6 +4696,7 @@ document.addEventListener('click',async e=>{
     s.style.left=(e.clientX-40)+'px';s.style.top=(e.clientY-10)+'px';document.body.append(s);setTimeout(()=>s.remove(),1000);return}
   if(a==='fullscreen'){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=d.documentElement;const go=r.requestFullscreen||r.webkitRequestFullscreen;if(go){const pr=go.call(r,{navigationUI:'hide'});if(pr&&pr.catch)pr.catch(()=>toast('Full screen is not available in this browser.'))}else toast('Full screen is not available in this browser.')}return}
   if(a==='markets'){const off=document.body.dataset.mkt!=='off';document.body.dataset.mkt=off?'off':'on';const mb=document.querySelector('.mapctl [data-act="markets"]');mb.setAttribute('aria-pressed',String(!off));mb.setAttribute('aria-label',off?'Market panels hidden':'Market panels shown');mktLabel();try{localStorage.setItem('cc-mkt',off?'off':'on')}catch{}return}
+  if(a==='folk'){const on=document.body.dataset.folk==='off';folkShow(on);try{localStorage.setItem('cc-folk',on?'on':'off')}catch{}return}
   if(a==='rain'){const off=document.body.dataset.rain!=='off';document.body.dataset.rain=off?'off':'on';b.setAttribute('aria-pressed',String(!off));b.setAttribute('aria-label',off?'Rain off':'Rain on');try{localStorage.setItem('cc-rain',off?'off':'on')}catch{}return}
   if(a==='drawer'){ui.drawer=!ui.drawer;try{sessionStorage.setItem('ah-drawer',ui.drawer?'1':'0')}catch{}return render()}
   if(a==='status'){const away=ui.tab&&ui.tab!=='map';ui.tab='map';ui.sheet=null;ui.nolg=away?false:!ui.nolg;if(ui.nolg)ui.filter='all';try{localStorage.setItem('cc-status',ui.nolg?'off':'on')}catch{}return render()}   // from another page it opens the overview with the bar showing
@@ -5392,13 +5397,14 @@ function folkWay(s,e){const G=FOLK.net;if(s.a===e.a&&s.b===e.b)return[{u:e.u,v:e
   let k=D[e.a]+dd(e,G[e.a])<D[e.b]+dd(e,G[e.b])?e.a:e.b;const out=[{u:e.u,v:e.v}];while(k){out.unshift({u:G[k].u,v:G[k].v,x:from[k]?.[1]});k=from[k]?.[0]}return out}
 
 /* ---- places: a door in every department and at the Rest area, open spots in the front yards, two noodle carts and the busker's corner ---- */
-const FOLK_SET={depot:[['cart',215,332]],vault:[['cart',140,332]],stage:[['busk',160,322]]},FOLK_DOOR={growth:[190,229],stage:[185,229],tables:[262,216],depot:[170,232],vault:[190,216],lab:[110,229],rest:[170,95]};
+const FOLK_SET={depot:[['cart',215,332]],vault:[['cart',110,332]],stage:[['busk',160,322]]},FOLK_DOOR={growth:[190,229],stage:[185,229],tables:[262,216],depot:[170,232],vault:[190,216],lab:[110,229],rest:[170,95]};
+for(const l in FOLK_SET)for(const[k,u,v]of FOLK_SET[l])for(const t of[0,1,2])OBST[l+':'+t]?.push(k==='cart'?[u-30,v,u+52,v+40,64]:[u-44,v-10,u-16,v+12,34]);   // solid, for the agents as well
 function folkPlaces(){FOLK.net=folkNet();const P=[];
   for(const l of PSY_LOTS){if(l.look==='tower'||l.look==='exec')continue;const W=l.u1-l.u0,H=l.v1-l.v0,key=OBST[l.look+':'+l.tier]?l.look+':'+l.tier:l.look==='rest'?'rest':null;if(!key)continue;const o=obstGrid(key+'|'+W+'|'+H);
-    const add=(kind,u,v,more)=>{const q=_free(o,u,v)?[u,v]:_nearFree(o,u,v);if(!q)return null;const eu=Math.max(20,Math.min(W-20,q[0])),en=_nearFree(o,eu,H-8);if(!en)return null;const way=obstPath(o,en,q);if(!way)return null;
-      const s=folkSnap(FOLK.net,l.u0+en[0],l.v1+8),p={id:l.id+kind+u,kind,lot:l,look:l.look,snap:s,u:l.u0+q[0],v:l.v0+q[1],inn:[en,...way].map(([a,b])=>({u:l.u0+a,v:l.v0+b,in:1})),...more};P.push(p);return p};
+    const add=(kind,u,v,more)=>{const set=kind==='cart'?[u+12,v+52]:kind==='busk'?[u+12,v+30]:null,q=_free(o,...(set||[u,v]))?set||[u,v]:_nearFree(o,...(set||[u,v]));if(!q)return null;const eu=Math.max(20,Math.min(W-20,q[0])),en=_nearFree(o,eu,H-8);if(!en)return null;const way=obstPath(o,en,q);if(!way)return null;
+      const s=folkSnap(FOLK.net,l.u0+en[0],l.v1+8),p={id:l.id+kind+u,kind,lot:l,look:l.look,snap:s,u:l.u0+(set?u:q[0]),v:l.v0+(set?v:q[1]),inn:[en,...way].map(([a,b])=>({u:l.u0+a,v:l.v0+b,in:1})),...more};P.push(p);return p};
     const d=FOLK_DOOR[l.look]||[170,229];add(l.look==='rest'?'rest':'door',d[0],d[1]);
-    if(l.look==='rest')continue;for(const[a,b]of[[60,372],[170,378],[285,372],[215,300],[110,300]])if(!(FOLK_SET[l.look]||[]).some(([,x,y])=>Math.hypot(x-a,y-b)<75))add('spot',a,b);
+    if(l.look==='rest')continue;for(const[a,b]of[[60,372],[170,378],[285,372],[215,300],[110,300]])if(!(FOLK_SET[l.look]||[]).some(([,x,y])=>Math.hypot(x-a,y-b)<90))add('spot',a,b);
     for(const[k,a,b]of FOLK_SET[l.look]||[])add(k,a,b,{q:[]})}
   P.filter(p=>p.kind==='cart').forEach((p,i)=>p.n=i);return P}
 
@@ -5407,17 +5413,17 @@ const folkRnd=(a,b)=>a+Math.random()*(b-a),folkHour=()=>{const d=new Date;return
 const folkSay=(c,k,s=2)=>{c.emo=k;c.et=s};
 const folkOf=k=>FOLK.places.filter(p=>p.kind===k);
 function folkPath(c,p,slot){   // from wherever it is: out of the yard the way it came in, along the pavements, into the next yard
-  const out=c.back.length?[c.at,...c.back].map(q=>({u:q.u,v:q.v,o:1})):[],s=folkSnap(FOLK.net,...(c.back.length?[c.back[c.back.length-1].u,c.back[c.back.length-1].v]:[c.u,c.v]));
-  c.onx=0;c.path=p.kind?[...out,...folkWay(s,p.snap),...p.inn.map(q=>({...q})),...(slot?[{...slot,s:1}]:[])]:[...out,...folkWay(s,p)]}
+  const round=c.far?[{u:c.far.u+72,v:c.far.v-2,s:1},{u:c.far.u+72,v:c.far.v+52,s:1}]:[],out=c.back.length?[...round,...[c.at,...c.back].map(q=>({u:q.u,v:q.v,o:1}))]:[],s=folkSnap(FOLK.net,...(c.back.length?[c.back[c.back.length-1].u,c.back[c.back.length-1].v]:[c.u,c.v]));
+  c.onx=0;c.far=0;c.path=p.kind?[...out,...folkWay(s,p.snap),...p.inn.map(q=>({...q})),...(slot?[].concat(slot).map(q=>({...q,s:1})):[])]:[...out,...folkWay(s,p)]}
 function folkGo(c,act,p,slot){Object.assign(c,{act,to:p,st:'go',w:0});folkPath(c,p,slot)}
 const folkCartSlot=(p,i)=>({u:p.u+12-i*24,v:p.v+44});
-const folkRing=(p,i)=>{const a=[2.3,1.6,.9,3,.2,2,1.2][i%7],r=34+(i>4?14:0);return{u:p.u+Math.cos(a)*r,v:p.v+Math.sin(a)*r*1.05}};
+const folkRing=(p,i)=>{const a=[2.2,1.6,.9,.45,.05,2,1.2][i%7],r=34+(i>4?14:0);return{u:p.u+Math.cos(a)*r,v:p.v+Math.sin(a)*r*1.05}};
 const folkStreet=()=>{const G=FOLK.net,K=Object.keys(G);for(let i=0;i<30;i++){const a=pick(K),[b,,x]=pick(G[a].to),t=Math.random();if(x)continue;const u=G[a].u+(G[b].u-G[a].u)*t,v=G[a].v+(G[b].v-G[a].v)*t;if(v-u>-420||i>24)return folkSnap(G,u,v)}return folkSnap(G,230,1172)};   // mostly the streets that can be seen
 function folkLeave(c){if(c.to?.q){const i=c.to.q.indexOf(c.id);if(i>=0)c.to.q.splice(i,1)}if(c.mate){const q=FOLK.list[c.mate-1];c.mate=0;if(q&&q.mate===c.id){q.mate=0;if(q.act==='meet'){q.st='stand';q.act='stroll';q.w=.5;folkSay(q,'chat',1)}}}}
 function folkPlan(c){folkLeave(c);const N=folkNight(),h=folkHour(),meal=h>=11&&h<14||h>=18&&h<21,office=h>=8&&h<19;c.sp=c.job==='jogger'?52:c.job==='guard'?22:c.pace;c.alt=c.alt===2?2:0;
   const cart=folkOf('cart').filter(p=>p.q.length<5),busk=folkOf('busk')[0],doors=folkOf('door'),rest=folkOf('rest')[0],show=busk&&FOLK.list.some(q=>q.job==='busker'&&q.act==='play'&&q.st==='do');
-  if(c.job==='cook'){const p=folkOf('cart')[c.k];if(p)return folkGo(c,'cook',p,{u:p.u+30,v:p.v-2})}
-  if(c.job==='busker'&&busk&&c.e>.25)return folkGo(c,'play',busk);
+  if(c.job==='cook'){const p=folkOf('cart')[c.k];if(p)return folkGo(c,'cook',p,[{u:p.u+72,v:p.v+52},{u:p.u+72,v:p.v-2},{u:p.u+30,v:p.v-2}])}
+  if(c.job==='busker'&&busk&&c.e>.25)return folkGo(c,'play',busk,{u:busk.u,v:busk.v});
   const W={sleep:rest?(c.e<.12?50:(1-c.e)**2*3*(N?4:1)):0,eat:cart.length?c.f*c.f*5*(meal?1.8:1):0,meet:c.s*3.2,work:doors.length?(c.job?c.job==='courier'?6:0:office?1.7:.6):0,shop:c.job?.1:.6,hear:show&&busk.q.length<7?.8:0,stroll:c.job==='sweeper'||c.job==='guard'||c.job==='jogger'?5:1.1,idle:.8};
   let r=Math.random()*Object.values(W).reduce((a,b)=>a+b),k;for(k in W)if((r-=W[k])<=0)break;
   if(k==='sleep')return folkGo(c,'sleep',rest);
@@ -5432,7 +5438,7 @@ function folkPlan(c){folkLeave(c);const N=folkNight(),h=folkHour(),meal=h>=11&&h
 /* it has arrived: what happens there */
 const folkIn=(c,s)=>{c.st='in';c.w=s;c.hid=1};
 function folkArrive(c){const p=c.to;c.st='do';c.t0=0;switch(c.act){
-  case'cook':c.w=1e9;c.face='F';break;case'play':c.w=folkRnd(90,150);c.face='F';c.alt=1;break;
+  case'cook':c.w=1e9;c.far=p;c.face='F';break;case'play':c.w=folkRnd(90,150);c.face='F';c.alt=1;break;
   case'sleep':folkIn(c,folkNight()?folkRnd(120,260):folkRnd(45,90));break;case'work':folkIn(c,folkRnd(25,60));break;case'shop':folkIn(c,folkRnd(10,20));break;case'fetch':folkIn(c,3);break;case'drop':folkIn(c,3);c.alt=0;break;case'flee':folkIn(c,7);break;
   case'eat':c.w=60;c.face='B';break;case'hear':c.w=folkRnd(9,18);folkLook(c,p);break;
   case'meet':c.w=40;c.face=c.side<0?'R':'L';break;
@@ -5449,7 +5455,7 @@ function folkDo(c,dt){c.w-=dt;c.t0+=dt;const p=c.to;
   if(c.act==='cook'){c.face='F';return}
   if(c.act==='play'){if(!c.emo&&Math.random()<dt*.5)folkSay(c,'note',1.6);if(c.w<=0){c.alt=0;c.e=Math.max(.1,c.e-.3);folkPlan(c)}return}
   if(c.act==='eat'){const i=p.q.indexOf(c.id);if(i<0)return folkPlan(c);const s=folkCartSlot(p,i);if(c.slot!==i){c.slot=i;c.path=[{...s,s:1}];c.st='go';return}
-    if(i===0&&(c.serve=(c.serve||0)+dt)>4){c.serve=0;p.q.shift();c.f=0;c.slot=-1;folkSay(c,'food',5);c.act='idle';c.st='go';c.path=[{u:p.u+38+c.i%4*18,v:p.v+(c.i>>2)%3*11+(c.i%2)*5+32,s:1}];return}if(c.w<=0)folkPlan(c);return}
+    if(i===0&&(c.serve=(c.serve||0)+dt)>4){c.serve=0;p.q.shift();c.f=0;c.slot=-1;folkSay(c,'food',5);c.act='idle';c.st='go';c.path=[{u:p.u+38+c.i%4*18,v:p.v+46+(c.i>>2)%3*7,s:1}];return}if(c.w<=0)folkPlan(c);return}
   if(c.act==='hear'){if(!c.emo&&Math.random()<dt*.12)folkSay(c,pick(['note','heart','coin']),2);if(c.w<=0){c.s*=.6;folkPlan(c)}return}
   if(c.act==='meet'){const q=FOLK.list[c.mate-1];if(!q||q.mate!==c.id||c.w<=0)return folkPlan(c);if(q.act!=='meet'||q.st!=='do')return;   // still waiting for the other
     if(c.side>0)return;c.talk=(c.talk||0)+dt;const n=Math.floor(c.talk/1.7),who=n%2?q:c;if(n!==c.turn){c.turn=n;const r=c.rel[q.id]||0;folkSay(who,r>=3&&Math.random()<.4?'heart':pick(['chat','chat','chat','note','food','spark']),1.5)}
@@ -5462,16 +5468,24 @@ function folkFlee(c){const D=[...folkOf('door'),...folkOf('rest')],from=Object.v
 const folkClear=(c,p)=>{const u=(c.u+p.u)/2,v=(c.v+p.v)/2,T=Math.hypot(p.u-c.u,p.v-c.v)/c.sp;return!PSY_RUNS.some((_,i)=>{if(psyGone(i))return false;for(let t=0;t<=T+.4;t+=.3){const q=psyCar(i,t);if(q.f>.02&&q.f<.98&&Math.hypot(q.u-u,q.v-v)<40)return true}return false})};
 function folkMove(c,dt){if(c.wt>0){c.wt-=dt;c.mv=0;return}let step=c.sp*dt;c.mv=1;
   if(c.job==='sweeper'&&c.act==='stroll'){c.br=(c.br||0)-dt;if(c.br<0){c.br=folkRnd(4,9);c.wt=folkRnd(1.5,3.5);c.face='F';return}}
-  while(step>0&&c.path.length){const p=c.path[0];
+  while(step>0&&c.path.length){const p=c.path[0];if(p.in)c.lot=c.to.lot;   // from the kerb on it belongs to that yard
     if(p.x&&!c.onx){if(c.act!=='flee'&&!folkClear(c,p)){c.mv=0;return}c.onx=1}
     const du=p.u-c.u,dv=p.v-c.v,d=Math.hypot(du,dv);if(d>.5){const mx=du+dv,my=dv-du;c.dir=Math.abs(mx)>.15*d?mx>0?1:-1:c.dir;c.face=c.dir>0?'R':'L'}
-    if(d<=step){c.u=p.u;c.v=p.v;step-=d;c.path.shift();c.onx=0;c.walked+=d;if(p.in){c.back.unshift(c.at);c.lot=c.to.lot}else if(p.o){if(c.back[0]&&c.back[0].u===p.u&&c.back[0].v===p.v)c.back.shift();if(!c.back.length)c.lot=null}if(!p.s)c.at={u:p.u,v:p.v}}
+    if(d<=step){c.u=p.u;c.v=p.v;step-=d;c.path.shift();c.onx=0;c.walked+=d;if(p.in){c.back.unshift(c.at)}else if(p.o){if(c.back[0]&&c.back[0].u===p.u&&c.back[0].v===p.v)c.back.shift();}else if(!p.s)c.lot=null;if(!p.s)c.at={u:p.u,v:p.v}}
     else{c.u+=du/d*step;c.v+=dv/d*step;c.walked+=step;step=0}}
   if(!c.path.length)folkArrive(c)}
 
 /* ---- on the map ---- */
-function folkZ(c){const l=c.lot;if(!l||c.u<l.u0||c.u>l.u1||c.v<l.v0||c.v>l.v1)return psyZ(c.u,c.v);const Y=NPC_ORG.y+(c.v-c.u)*K2*.5;let hi=1e9;for(const o of PSY_LOTS)if(o!==l&&o.z>l.z&&(c.u>=o.u1&&c.v<o.v1||c.v<=o.v0&&c.u>o.u0))hi=Math.min(hi,o.z-1);   // never in front of the next building down the street
-  return Math.min(hi,Math.max(l.z+1,Math.round(l.z+2+.6*(Y-(l.z-1000)))))}   // in a yard they share the agents' depth scale
+/* the building further down the street that covers somebody standing at (u, v), in lot l or on the pavement, if any */
+function folkHid(l,u,v){const M=l?l.hid||(l.hid={}):FOLK.hid,k=(u>>3)+','+(v>>3);if(k in M)return M[k];let hi=1e9;const P=(a,b,h)=>[(a+b)*K2,(b-a)*K2*.5-.866*h],[x,y]=P(u,v,0);
+  for(const o of PSY_LOTS){if(o===l||l&&o.z<=l.z||!(u>=o.u1&&v<o.v1||v<=o.v0&&u>o.u0))continue;const B=[...(OBST[o.look+':'+o.tier]||OBST[o.look]||[]),...(o.look==='depot'?[[199,42,310,200,125]]:[])];   // the depot's crane stands over its containers
+    if(!B.length||B.some(([a,b,c,d,h])=>_rectHull(x-15,y-70,x+15,y,_hull([[a,b],[c,b],[c,d],[a,d]].flatMap(([e,f])=>[P(o.u0+e,o.v0+f,0),P(o.u0+e,o.v0+f,h)])))))hi=Math.min(hi,o.z-1)}
+  return M[k]=hi}
+/* in a yard they share the agents' depth scale; on the pavement they are in front of every yard behind them, people and stall included */
+const folkRaw=(l,u,v)=>Math.max(l.z+1,Math.round(l.z+2+.6*(NPC_ORG.y+(v-u)*K2*.5-(l.z-1000))));
+function folkZ(c){let l=c.lot;const{u,v}=c;if(l&&(u<l.u0||u>l.u1||v<l.v0||v>l.v1))l=null;let z=l?folkRaw(l,u,v):812+Math.round(NPC_ORG.y+(v-u)*K2*.5);
+  if(!l)for(const o of PSY_LOTS)if(v>=o.v1&&u<o.u1||u<=o.u0&&v>o.v0){const a=Math.max(o.u0,Math.min(o.u1,u)),b=Math.max(o.v0,Math.min(o.v1,v));z=Math.max(z,o.look!=='tower'&&Math.hypot(a-u,b-v)<60?folkRaw(o,a,b)+2:o.z+1)}
+  return Math.min(folkHid(l,u,v),z)}
 function folkMake(){const n=innerWidth<=1000?26:44;FOLK.list=Array.from({length:n},(_,i)=>{const h=hashStr('folk'+i),j=FOLK_JOBS[i]||['',''],look=npcLook({},'folk'+i*7);look.gear=look.gear===3?0:look.gear;look.top=h%10;look.under=(h>>>5)%8;look.hair=[0,1,0,7,8,6,4,2,9,3,10][(h>>>9)%11];if(j[0]==='cook'||j[0]==='guard'||j[0]==='sweeper')look.hs=[0,6,7][i%3];
     return{i,id:i+1,look,job:j[0],prop:j[1]||(i%5<2?'brolly':'bag'),coat:!j[0]&&h%3===0,k:i<2?i:h%6,pace:24+h%9,sp:26,e:folkRnd(.3,1),f:folkRnd(0,.8),s:folkRnd(0,.7),rel:{},long:folkRnd(8,16),u:0,v:0,at:{u:0,v:0},back:[],path:[],lot:null,lu:h%7-3,lv:(h>>>4)%7-3,walked:folkRnd(0,30),face:'F',dir:1,mate:0,row:i*2,w:0,dog:j[0]==='dog'}});
   const cv=lkCanvas(FC.w*FC.n,FC.h*2*n),cx=cv.getContext('2d');let i=0;const step=()=>{for(let k=0;k<2&&i<n;k++,i++)folkRow(cx,FOLK.list[i],i*2);if(i<n)return setTimeout(step,20);cv.toBlob(b=>{FOLK.src=URL.createObjectURL(b);folkBuild()})};step()}   // drawn a few at a time, so the page is not held up
@@ -5479,9 +5493,9 @@ function folkBuild(){const A=folkArt(),e=document.createElement('div'),S=1.5;e.i
   e.innerHTML=FOLK.list.map(c=>`<div class="fk"><i class="fs" style="background-image:url(${FOLK.src});background-size:${FC.w*FC.n*S}px ${FC.h*2*FOLK.list.length*S}px"></i><i class="fe" style="background-image:url(${A.emo.src})"></i></div>${c.dog?`<div class="fk fd"><i style="background-image:url(${A.dog.src})"></i></div>`:''}`).join('')+'<div class="fk fz"><i class="fe"></i></div><div id="folkset"></div>';
   FOLK.el=e;const K=[...e.children];let k=0;for(const c of FOLK.list){c.el=K[k++];c.fs=c.el.firstChild;c.fe=c.el.lastChild;if(c.dog)c.del=K[k++];delete c.cell;delete c.z}FOLK.zz=K[k];FOLK.zz.firstChild.style.backgroundImage=`url(${A.emo.src})`;folkMount()}
 function folkSetHTML(){const A=folkArt(),pic=(o,u,v,ax,ay,z,s,c)=>{const[x,y]=psyXY(u,v),[cx,cy]=psyXY(...c);return `<i class="fp${o.n===2?' amp':''}" style="transform-origin:${(cx-x+ax*1.5).toFixed(0)}px ${(cy-y+ay*1.5).toFixed(0)}px;left:${(x-ax*1.5).toFixed(0)}px;top:${(y-ay*1.5).toFixed(0)}px;z-index:${z};width:${o.w*1.5}px;height:${o.h*1.5}px;--w:${-o.n*o.w*1.5}px;background-image:url(${o.src});background-size:${o.n*100}% 100%;animation:adx ${s}s steps(${o.n}) infinite"></i>`},z=(p,u,v)=>folkZ({lot:p.lot,u,v});
-  return folkOf('cart').map(p=>pic(A.carts[p.n%2],p.u-22,p.v+8,6,54,z(p,p.u,p.v+12),1.2,[p.u+30,p.v-2])).join('')+folkOf('busk').map(p=>pic(A.amp,p.u-34,p.v-6,2,15,z(p,p.u-26,p.v),.5,[p.u,p.v])).join('')}
+  return folkOf('cart').map(p=>pic(A.carts[p.n%2],p.u-22,p.v+8,6,54,z(p,p.u+52,p.v+40),1.2,[p.u+30,p.v-2])).join('')+folkOf('busk').map(p=>pic(A.amp,p.u-34,p.v-6,2,15,z(p,p.u-16,p.v+12),.5,[p.u,p.v])).join('')}
 function folkMount(items){if(!iso.hq||!NPC_ORG||!ui.loaded){document.getElementById('folk')?.remove();return}
-  if(items||!FOLK.places){const sig=PSY_LOTS.map(l=>[l.id,l.u0,l.v0,l.look,l.tier]).join();if(sig!==FOLK.sig){FOLK.sig=sig;FOLK.places=folkPlaces();for(const c of FOLK.list)folkReset(c)}   // the city changed: everybody starts again from where they stand
+  if(items||!FOLK.places){FOLK.hid={};const sig=PSY_LOTS.map(l=>[l.id,l.u0,l.v0,l.look,l.tier]).join();if(sig!==FOLK.sig){FOLK.sig=sig;FOLK.places=folkPlaces();for(const c of FOLK.list)folkReset(c)}   // the city changed: everybody starts again from where they stand
     else for(const p of FOLK.places)p.lot=PSY_LOTS.find(l=>l.id===p.lot.id)||p.lot;for(const c of FOLK.list)if(c.lot)c.lot=PSY_LOTS.find(l=>l.id===c.lot.id)||null}
   if(!FOLK.on){FOLK.on=1;return void setTimeout(folkMake,900)}if(!FOLK.el)return;
   if(!FOLK.live){if(FOLK.warm)return;FOLK.warm=9;for(const c of FOLK.list)folkReset(c);   // three minutes of life before anyone looks, so the day is already going; in small pieces, so the page is not held up
@@ -5494,20 +5508,23 @@ function folkTick(dt){for(const c of FOLK.list){c.e-=dt/420;c.f=Math.min(1,c.f+d
 const FOLK_FLIP={L:1},folkWet=()=>document.body.dataset.rain!=='off';
 function folkPaint(){const now=performance.now(),wet=folkWet();let zzz=0,near=[];
   for(const c of FOLK.list){const el=c.el;if(!el)continue;if(c.hid){if(c.act==='sleep')zzz++;if(!c.off){c.off=1;el.classList.add('in');c.del?.classList.add('in')}continue}
-    const u=c.u+c.lu*(c.lot?.4:1),v=c.v+c.lv*(c.lot?.4:1),[x,y]=psyXY(u,v),z=c.act==='cook'&&c.st==='do'?folkZ(c)-1:folkZ(c);
+    const u=c.u+c.lu*(c.lot?.4:1),v=c.v+c.lv*(c.lot?.4:1),[x,y]=psyXY(u,v),z=c.far?folkZ({lot:c.lot,u:c.far.u+52,v:c.far.v+40})-1:folkZ(c);
     if(c.off){c.off=0;el.style.transition='none';el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;el.offsetWidth;el.style.transition='';el.classList.remove('in');c.del?.classList.remove('in')}
-    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;if(Math.abs((c.z??-99)-z)>2){c.z=z;el.style.zIndex=z}
+    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;if(c.z!==z){c.z=z;el.style.zIndex=z}
     const f=c.mv?5+Math.floor(c.walked/4.6)%6:c.face==='B'?2:c.face==='F'?Math.floor(now/700+c.i*.3)%2:3+Math.floor(now/700+c.i*.3)%2,alt=c.prop==='brolly'?(wet?1:0):c.job==='sweeper'?1:c.prop==='bag'?(c.alt===2?1:0):c.alt?1:0,cell=f+','+alt;
     if(c.cell!==cell){c.cell=cell;c.fs.style.backgroundPosition=`${-f*FC.w*1.5}px ${-(c.row+alt)*FC.h*1.5}px`}
     const flip=c.face==='L';if(c.flip!==flip){c.flip=flip;c.fs.style.scale=flip?'-1 1':'1 1'}
     if(c.shown!==c.emo){c.shown=c.emo;if(c.emo){c.fe.style.backgroundPositionX=-FOLK_EMOS.indexOf(c.emo)*22.5+'px'}c.fe.classList.toggle('on',!!c.emo)}
-    if(c.del){const g=c.g||(c.g={u,v,w:0,d:1}),tu=u-c.dir*20,tv=v-c.dir*20,q=Math.hypot(tu-g.u,tv-g.v),k=q>60?1:.14;const mu=(tu-g.u)*k;g.u+=mu;g.v+=(tv-g.v)*k;if(q>2){g.w++;g.d=c.dir}const[X,Y]=psyXY(g.u,g.v);c.del.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;if(g.z!==c.z){g.z=c.z;c.del.style.zIndex=c.z}const s=c.del.firstChild.style;s.backgroundPositionX=-(q>2?g.w%4:0)*30+'px';s.scale=g.d<0?'-1 1':'1 1'}
+    if(c.del){const g=c.g||(c.g={u,v,w:0,d:1}),tu=u-c.dir*20,tv=v-c.dir*20,q=Math.hypot(tu-g.u,tv-g.v),k=q>60?1:.14;const mu=(tu-g.u)*k;g.u+=mu;g.v+=(tv-g.v)*k;if(q>2){g.w++;g.d=c.dir}const[X,Y]=psyXY(g.u,g.v);c.del.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;const gz=c.lot?folkZ({lot:c.lot,u:g.u,v:g.v}):c.z;if(g.z!==gz){g.z=gz;c.del.style.zIndex=gz}const s=c.del.firstChild.style;s.backgroundPositionX=-(q>2?g.w%4:0)*30+'px';s.scale=g.d<0?'-1 1':'1 1'}
     if(!c.lot)near.push([u,v,c.z])}
   /* a car hides the legs of whoever is just behind it, so it is lifted over them while it passes */
-  const E=floors.querySelectorAll('.tcar');PSY_RUNS.forEach((_,i)=>{if(!E[i])return;const p=psyCar(i),h=p.k[0]==='v';let z=1;for(const[u,v,q]of near){const a=h?v-p.v:u-p.u,b=h?p.u-u:0,s=h?u-p.u:p.v-v;if(Math.abs(a)<42&&s>0&&s<34)z=Math.max(z,q+1)}if(E[i]._z!==z){E[i]._z=z;E[i].style.zIndex=z===1?'':z}});
+  const E=floors.querySelectorAll('.tcar');PSY_RUNS.forEach((_,i)=>{if(!E[i])return;const p=psyCar(i),h=p.k[0]==='v';let z=1;for(const[u,v,q]of near){const a=h?v-p.v:u-p.u,b=h?p.u-u:0,s=h?u-p.u:p.v-v;if(Math.abs(a)<42&&s>0&&s<34)z=Math.max(z,q+1)}z=Math.min(z,folkHid(null,p.u,p.v));if(E[i]._z!==z){E[i]._z=z;E[i].style.zIndex=z===1?'':z}});
   const live=FOLK.list.some(c=>c.act==='play'&&c.st==='do');if(live!==FOLK.gig){FOLK.gig=live;FOLK.el.classList.toggle('gig',live)}const r=folkOf('rest')[0],Z=FOLK.zz;if(r&&Z){Z.classList.toggle('on',zzz>0);if(zzz){const[x,y]=psyXY(r.lot.u0+250,r.lot.v0+50,84);Z.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;Z.style.zIndex=r.lot.z+3;Z.firstChild.style.backgroundPositionX=-FOLK_EMOS.indexOf('sleep')*22.5+'px'}}}
-setInterval(()=>{const now=Date.now(),dt=Math.max(0,Math.min(.25,(now-FOLK.t)/1000));FOLK.t=now;if(document.hidden||!FOLK.live||!FOLK.el?.isConnected||(ui.tab||'map')!=='map'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;folkTick(dt);folkPaint()},100);
-
+setInterval(()=>{const now=Date.now(),dt=Math.max(0,Math.min(.25,(now-FOLK.t)/1000));FOLK.t=now;if(document.hidden||document.body.dataset.folk==='off'||!FOLK.live||!FOLK.el?.isConnected||(ui.tab||'map')!=='map'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;folkTick(dt);folkPaint()},100);
+/* the button beside the rain one: everybody and their stalls away, or back where they were */
+function folkShow(on){document.body.dataset.folk=on?'on':'off';const b=document.querySelector('.mapctl [data-act="folk"]');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'People shown':'People hidden');
+  if(!on)floors.querySelectorAll('.tcar').forEach(e=>{e._z=1;e.style.zIndex=''});else if(FOLK.live&&FOLK.el?.isConnected)folkPaint()}
+{let v;try{v=localStorage.getItem('cc-folk')}catch{}folkShow(v!=='off')}
 /* ---------- agents: every character is drawn here, pixel by pixel, from its look (body, skin, hair, clothes, hair style, gear, neon).
    drawPose gives the small figure on the map, drawFace the portrait. No image files. ---------- */
 const LK_SKINS=[['#ffe3cf','#f8c7a0','#dc9e76'],['#fccb9f','#f4ab77','#d18357'],['#ecbb8a','#d2956a','#ac6b43'],['#d29a62','#b27544','#8a5226'],['#a8693f','#855027','#613818'],['#7a4a28','#5d3418','#412210']];
