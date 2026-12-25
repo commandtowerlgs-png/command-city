@@ -2047,6 +2047,20 @@ body[data-status="off"] .lgbar{display:none!important}
 @keyframes psyout{to{opacity:0;visibility:hidden}}
 @keyframes psyalarm{0%,100%{opacity:0}50%{opacity:.42}}
 @media (prefers-reduced-motion:reduce){#psyalert,#psyalert::before,#psy .psyi{animation:none!important}}
+/* the townsfolk */
+#folk,#folk .fk{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+#folk .fk{transition:transform .1s linear}
+#folk .fk>i{position:absolute;background-repeat:no-repeat;image-rendering:pixelated;transform:scale(var(--k));transition:opacity .25s linear}
+#folk{--k:clamp(1,calc(.9/var(--s,1)),1.3)}
+#folk .fs{left:-21px;top:-57px;width:42px;height:60px;transform-origin:21px 57px}
+#folk .fe{left:-11px;top:-66px;width:22.5px;height:22.5px;background-size:1000% 100%;transform-origin:11px 66px;opacity:0}
+#folk .fe.on{opacity:1}#folk .fz .fe{animation:fkz 2.8s ease-in-out infinite}#folk .fz.on .fe{opacity:1}
+#folk .fd i{left:-15px;top:-21px;width:30px;height:22.5px;background-size:400% 100%;transform-origin:15px 21px}
+#folk .fk.in>i{opacity:0}
+#folk .fp{position:absolute;background-repeat:no-repeat;image-rendering:pixelated;transform:scale(var(--k))}
+#folk .amp{opacity:0;transition:opacity .4s}#folk.gig .amp{opacity:1}
+@keyframes fkz{0%,100%{translate:0 0}50%{translate:4px -9px}}
+@media (prefers-reduced-motion:reduce){#folk .fk>i,#folk .fp{animation:none!important;transition:none}}
 </style>
 
 <div class="app">
@@ -3811,7 +3825,7 @@ function render(){
           ${ui.unlocked?`<span class="sp"><button class="mini" data-act="newmember" data-dept="${d.id}">+ Agent</button><button class="mini" data-act="editdept" data-id="${d.id}">Edit</button></span>`:''}</div>`,hq?0:WALLH,d.color,hq?lk:d.theme,rdd);
     }).join('')+CARDS.join('')+(hq?siteHTML(hqL-minL+HQ.ox,hqT-minT+HQ.oy):'');
     NPC_ORG={x:hqL-minL+HQ.ox,y:hqT-minT+HQ.oy};floors.classList.toggle('hlon',!!ui.hl);npcMount(false);
-    for(const k in COMM_SITES)delete COMM_SITES[k];items.forEach(it=>{if(it.k==='site'){const vt=VT[it.tier];COMM_SITES[it.p.id]={u:it.x+vt.W*.5,v:it.y+vt.H*.55}}});commMount(ms);psyMount(items.map(i=>({...i,minT})));
+    for(const k in COMM_SITES)delete COMM_SITES[k];items.forEach(it=>{if(it.k==='site'){const vt=VT[it.tier];COMM_SITES[it.p.id]={u:it.x+vt.W*.5,v:it.y+vt.H*.55}}});commMount(ms);psyMount(items.map(i=>({...i,minT})));folkMount(items);
     setTimeout(()=>wanderStep(0,true),0);fit();
   }
 
@@ -5316,6 +5330,184 @@ setInterval(()=>{const now=Date.now(),dt=Math.max(0,Math.min(.2,(now-psyT)/1000)
   }
   for(const w of PSY_WK)if(performance.now()-w.t0>600)psySmash(w.u,w.v,38);   // a car that runs into a wreck is wrecked too
   psyPaint()},40);
+/* ---------- the townsfolk: people who live in the city for show. Each has a job, a few friends, and needs that grow (rest, food, company).
+   They pick what to do from those needs and the hour of the day: work in a department, carry parcels, queue for noodles, meet and talk, listen to the busker, shop, stroll, and sleep at the Rest area.
+   They wait for cars at the crossings, open umbrellas in the rain and run indoors from a cyberpsycho. They are not agents: nothing here is saved or clickable. ---------- */
+const FOLK={list:[],on:0,t:Date.now(),places:null},FC={w:28,h:40,x:18,y:6,n:11};   // a cell is cut out of the 64 x 64 figure at (x, y)
+const FOLK_JOBS=[['cook','cook'],['cook','cook'],['busker','guitar'],['courier','box'],['courier','box'],['courier','box'],['courier','box'],['guard',''],['guard',''],['sweeper','broom'],['sweeper','broom'],['dog','brolly'],['dog',''],['jogger',''],['jogger','']];
+const FOLK_POSE=[['F',0,0],['F',0,.5],['B',0,0],['R',0,0],['R',0,.5],...[0,1,2,3,4,5].map(i=>['R',1,i/6])];
+
+/* ---- art, in the agents' own style: clothes for the job over drawPose, then what they carry ---- */
+const FOLK_NEON=[[0,229,255],[255,43,214],[252,238,10],[57,255,136],[255,122,60],[157,107,255]];
+function folkDress(g,c,view,mv,p){const X=24,P=lkPal(c.look),hd=24+(mv?(Math.abs(Math.sin(p*6.283))>.7?-1:0):p>=.5?1:0),R=(x,y,w,h,q)=>g.rect(X+x,y,w,h,q),side=view==='R',o=[7,4,15];
+  if(c.coat){side?R(5,38,6,3,P.t[1]):R(4,38,8,3,P.t[1]);side?R(5,40,6,1,P.n[1]):R(4,40,8,1,P.t[2])}
+  if(c.job==='cook'){R(4,hd-7,8,5,[244,246,255]);R(3,hd-6,10,3,[244,246,255]);R(4,hd-2,8,1,[190,196,226]);R(11,hd-6,1,4,[190,196,226]);if(!side)R(5,34,6,5,[244,246,255])}
+  if(c.job==='guard'){R(3,hd-3,10,3,[34,48,104]);R(3,hd-1,10,1,[0,229,255]);R(side?9:4,hd,side?6:8,1,[18,24,58])}
+  if(c.job==='sweeper'){R(3,hd-3,10,3,[255,156,40]);R(3,hd-1,10,1,[255,236,120]);R(side?5:4,35,side?6:8,1,[255,236,120])}
+  if(c.job==='jogger')R(3,hd,10,1,P.n[1]);
+  for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(!g.at(x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const q=g.at(x+a,y+b);return q&&q!==P.o&&q!==o}))g.put(x,y,o)}
+function folkProp(c,kind,view,bob){const g=lkGrid(64,64),n=FOLK_NEON[c.i%6],lt=lkMix(n,[255,255,255],.45),dk=lkMix(n,[12,6,34],.5),s=view==='R',B=bob;
+  if(kind==='brolly'){const x=s?35:32;for(const[y,w]of[[9,6],[10,12],[11,16],[12,20],[13,22],[14,22]])g.rect(x-w/2,y+B,w,1,y<11?lt:n);for(let i=-11;i<11;i++)g.put(x+i,15+B,(i+11)%6<4?dk:null);for(const i of[-6,0,5])g.rect(x+i,11+B,1,4,dk);g.rect(x,8+B,1,1,lt);g.rect(s?37:41,16+B,1,20,[150,156,190]);g.line([7,4,15])}
+  if(kind==='box'){const x=s?33:26,w=s?10:12;g.rect(x,30+B,w,8,[196,142,84]);g.rect(x,30+B,w,2,[232,184,120]);g.rect(x+w-1,32+B,1,6,[140,94,52]);g.rect(x+w/2-1,30+B,2,8,n);g.line([7,4,15])}
+  if(kind==='bag'){const x=s?33:38;g.rect(x,37+B,5,6,n);g.rect(x,37+B,5,1,lt);g.rect(x+4,38+B,1,5,dk);g.rect(x+1,35+B,3,1,lt);g.line([7,4,15])}
+  if(kind==='guitar'){for(const[x,y,w]of[[26,35,6],[25,36,8],[25,37,8],[26,38,7],[27,39,5]])g.rect(x,y+B,w,1,[255,43,120]);g.rect(26,36+B,2,1,[255,170,210]);g.rect(28,37+B,2,1,[60,10,40]);for(let i=0;i<9;i++)g.rect(33+i,35-Math.floor(i/2)+B,1,2,[232,184,120]);g.rect(41,30+B,3,2,[90,60,30]);g.line([7,4,15])}
+  if(kind==='broom'){const x=s?38:41;g.rect(x,28+B,1,14,[232,184,120]);g.rect(x-2,41,5,3,n);g.rect(x-2,41,5,1,lt);g.line([7,4,15])}
+  return g}
+function folkRow(cx,c,row){const T=lkCanvas(64,64),t=T.getContext('2d'),put=(g,x,y)=>{t.clearRect(0,0,64,64);g.image(t,0);cx.drawImage(T,FC.x,FC.y,FC.w,FC.h,x*FC.w,y*FC.h,FC.w,FC.h)};
+  FOLK_POSE.forEach(([v,mv,p],k)=>{const g=drawPose(c.look,v,!!mv,p,false),bob=mv?(Math.abs(Math.sin(p*6.283))>.7?-1:0):p>=.5?1:0;folkDress(g,c,v,mv,p);put(g,k,row);put(g,k,row+1);if(c.prop)put(folkProp(c,c.prop,v,bob),k,row+1)})}
+/* small pictures shown over a head */
+const FOLK_EMO={chat:['.........','.........','.........','.w..w..w.','.w..w..w.','.........','.........'],heart:['.........','..rr.rr..','.rrrrrrr.','.rrrrrrr.','..rrrrr..','...rrr...','....r....'],note:['....ccc..','....c.c..','....c....','....c....','..ccc....','..ccc....','.........'],food:['..y.y.y..','...y.y...','.........','.rrrrrrr.','.rwwwwwr.','..rrrrr..','...rrr...'],sleep:['.bbbb....','...b.....','..b......','.bbbb.ppp','.......p.','......p..','......ppp'],coin:['...yyy...','..yywyy..','..ywyyy..','..yyywy..','..yywyy..','...yyy...','.........'],alarm:['....r....','....r....','....r....','....r....','.........','....r....','.........'],box:['.........','.oooyooo.','.oooyooo.','.oooyooo.','.oooyooo.','.oooyooo.','.........'],bag:['...p.p...','...p.p...','.ppppppp.','.ppwpppp.','.ppppppp.','.ppppppp.','.........'],spark:['....y....','.y..y..y.','..y...y..','....w....','..y...y..','.y..y..y.','....y....']};
+const FOLK_INK={w:[240,244,255],r:[255,70,96],c:[0,229,255],y:[252,226,60],b:[130,190,255],p:[255,90,214],o:[214,156,92]},FOLK_EMOS=Object.keys(FOLK_EMO);
+function folkArt(){if(FOLK.art)return FOLK.art;const url=(w,h,fn)=>{const c=lkCanvas(w,h);fn(c.getContext('2d'));return c.toDataURL()},one=(w,h,n,fn)=>({w,h,n,src:url(w*n,h,x=>{for(let f=0;f<n;f++){const g=lkGrid(w,h);fn(g,f);g.image(x,f*w)}})});
+  const emo=one(15,15,FOLK_EMOS.length,(g,f)=>{g.rect(2,1,11,9,[18,12,42]);g.rect(1,2,13,7,[18,12,42]);g.rect(6,10,3,1,[18,12,42]);g.rect(7,11,1,1,[18,12,42]);FOLK_EMO[FOLK_EMOS[f]].forEach((r,y)=>[...r].forEach((q,x)=>{if(FOLK_INK[q])g.put(x+3,y+2,FOLK_INK[q])}));const l=[116,110,190];g.line(l)});
+  /* the dog: legs swap over four frames */
+  const dog=one(20,15,4,(g,f)=>{const C=[[250,206,150],[222,156,92],[150,92,48]],a=[0,1,0,-1][f];g.rect(4,5,10,4,C[1]);g.rect(4,5,10,1,C[0]);g.rect(4,8,10,1,C[2]);g.rect(12,2,5,5,C[1]);g.rect(12,2,4,1,C[0]);g.rect(16,4,2,2,C[0]);g.put(17,4,[30,16,30]);g.put(15,3,[30,16,30]);g.rect(12,1,1,2,C[2]);g.rect(2,3-(f%2),2,2,C[1]);g.rect(11,6,2,2,[0,229,255]);for(const[x,d]of[[5,a],[7,-a],[11,-a],[13,a]])g.rect(x+Math.max(-1,d),9,1,4-(d>0?1:0),C[2]);g.line([7,4,15])});
+  /* the noodle cart: drawn on the city's own 2:1 grid, x = u + v and y = (v - u) / 2 - z */
+  const box=(g,O,u,v,z,a,b,h,[top,left,right])=>{const P=(i,j,k)=>[Math.round(O[0]+i+j),Math.round(O[1]+(j-i)/2-k)],q=.5;for(let k=0;k<h;k++){for(let j=0;j<=b;j+=q)g.put(...P(u,v+j,z+k),left);for(let i=0;i<=a;i+=q)g.put(...P(u+i,v+b,z+k),typeof right==='function'?right(i,k):right)}for(let i=0;i<=a;i+=q)for(let j=0;j<=b;j+=q)g.put(...P(u+i,v+j,z+h),typeof top==='function'?top(i,j):top)};
+  const cart=k=>one(56,70,4,(g,f)=>{const O=[6,54],n=FOLK_NEON[k?1:2],m=FOLK_NEON[k?0:4],dk=c=>lkMix(c,[12,6,34],.45);
+    for(const[u,v]of[[4,10],[24,10]])box(g,O,u,v,0,2,1,3,[[40,36,76],[24,20,48],[24,20,48]]);
+    box(g,O,0,0,3,30,10,10,[[98,92,150],[52,46,96],(i,z)=>z===9||z===0?n:z>2&&z<7&&i>3&&i<27?((i>>1)%4===f&&z<6?[255,255,255]:m):[70,64,120]]);
+    box(g,O,4,3,13,6,5,3,[[230,236,255],[120,126,168],[160,168,206]]);box(g,O,16,4,13,3,3,3,[[255,110,90],[150,40,50],[210,60,60]]);box(g,O,22,4,13,3,3,3,[[120,240,190],[30,120,90],[50,190,130]]);
+    for(const[u,v]of[[0,9],[29,9]])box(g,O,u,v,13,1,1,22,[[180,186,220],[110,116,150],[150,156,190]]);
+    box(g,O,-2,-1,35,34,13,2,[(i,j)=>(Math.floor(i/4)%2?[244,246,255]:n),dk(n),i=>Math.floor(i/4)%2?[200,206,236]:dk(n)]);
+    for(let i=0;i<34;i+=4)g.rect(Math.round(O[0]-2+i+12)+1,Math.round(O[1]+(12-i+2)/2-33),2,2,Math.floor(i/4)%2?[244,246,255]:n);
+    const sx=O[0]+13,sy=O[1]-20;for(let i=0;i<3;i++){const y=(f*2+i*3)%9;g.rect(sx+(f+i)%3-1,sy-y+2,2,1,[210,220,255,200-y*16])}g.line([7,4,15])});
+  const amp=one(20,22,2,(g,f)=>{box(g,[2,15],0,0,0,8,7,10,[[70,66,118],[40,36,76],(i,z)=>Math.hypot(i-4,z-5)<(f?3.4:2.6)?[255,43,214]:[24,20,48]]);g.line([7,4,15])});
+  return FOLK.art={emo,dog,carts:[cart(0),cart(1)],amp}}
+
+/* ---- the pavements: both sides of every street, joined by the crossings ---- */
+function folkNet(){const S=psyNet(),fix=(a,far)=>a===1190?1196:a===1150?1156:a,N={},G={},link=(a,b,x)=>{if(!G[a]||!G[b])return;const d=Math.hypot(G[a].u-G[b].u,G[a].v-G[b].v);G[a].to.push([b,d,x]);G[b].to.push([a,d,x])};
+  for(const k in S.N){const[u,v]=S.N[k];N[k]=[fix(u),fix(v)]}
+  const dirs={};for(const k in N)dirs[k]={};for(const[p,q]of S.E){const du=Math.sign(N[q][0]-N[p][0]),dv=Math.sign(N[q][1]-N[p][1]);Math.abs(N[q][0]-N[p][0])>Math.abs(N[q][1]-N[p][1])?(dirs[p][du>0?'e':'w']=1,dirs[q][du>0?'w':'e']=1):(dirs[p][dv>0?'s':'n']=1,dirs[q][dv>0?'n':'s']=1)}
+  const us=Object.values(N).map(p=>p[0]),U0=Math.min(...us),U1=Math.max(...us),V1=Math.max(...Object.values(N).map(p=>p[1]));   // the outer kerbs are left out: the cars drive right along them
+  const wide=(a,lo,hi)=>a<lo||a>hi?24:17;
+  for(const k in N){const[u,v]=N[k],a=wide(u,0,1100),b=wide(v,0,1160),d=dirs[k];for(const x of[-1,1])for(const y of[-1,1])if(u+x*a>U0&&u+x*a<U1&&v+y*b<V1)G[k+x+y]={u:u+x*(u===1156&&x>0?30:a),v:v+y*b,to:[]};
+    link(k+'-1-1',k+'1-1',d.n);link(k+'-11',k+'11',d.s);link(k+'-1-1',k+'-11',d.w);link(k+'1-1',k+'11',d.e)}
+  for(const[p,q]of S.E){const h=Math.abs(N[q][0]-N[p][0])>Math.abs(N[q][1]-N[p][1]),g=Math.sign(h?N[q][0]-N[p][0]:N[q][1]-N[p][1]);for(const s of[-1,1])link(h?p+g+s:p+s+g,h?q+-g+s:q+s+-g,0)}
+  return G}
+function folkSnap(G,u,v){let best=null;for(const a in G)for(const[b,,x]of G[a].to){if(a>b||x)continue;const A=G[a],B=G[b],L=(B.u-A.u)**2+(B.v-A.v)**2||1,t=Math.max(0,Math.min(1,((u-A.u)*(B.u-A.u)+(v-A.v)*(B.v-A.v))/L)),p={u:A.u+(B.u-A.u)*t,v:A.v+(B.v-A.v)*t,a,b};p.d=Math.hypot(p.u-u,p.v-v);if(!best||p.d<best.d)best=p}return best}
+/* shortest way along the pavements; a point marked x is reached over a crossing */
+function folkWay(s,e){const G=FOLK.net;if(s.a===e.a&&s.b===e.b)return[{u:e.u,v:e.v}];const D={},from={},Q=new Set,dd=(p,q)=>Math.hypot(p.u-q.u,p.v-q.v);for(const k of[s.a,s.b]){D[k]=dd(s,G[k]);Q.add(k)}
+  while(Q.size){let k=null;for(const q of Q)if(k===null||D[q]<D[k])k=q;Q.delete(k);for(const[b,d,x]of G[k].to){const n=D[k]+d+(x?14:0);if(n<(D[b]??1e9)){D[b]=n;from[b]=[k,x];Q.add(b)}}}
+  let k=D[e.a]+dd(e,G[e.a])<D[e.b]+dd(e,G[e.b])?e.a:e.b;const out=[{u:e.u,v:e.v}];while(k){out.unshift({u:G[k].u,v:G[k].v,x:from[k]?.[1]});k=from[k]?.[0]}return out}
+
+/* ---- places: a door in every department and at the Rest area, open spots in the front yards, two noodle carts and the busker's corner ---- */
+const FOLK_SET={depot:[['cart',215,332]],vault:[['cart',140,332]],stage:[['busk',160,322]]},FOLK_DOOR={growth:[190,229],stage:[185,229],tables:[262,216],depot:[170,232],vault:[190,216],lab:[110,229],rest:[170,95]};
+function folkPlaces(){FOLK.net=folkNet();const P=[];
+  for(const l of PSY_LOTS){if(l.look==='tower'||l.look==='exec')continue;const W=l.u1-l.u0,H=l.v1-l.v0,key=OBST[l.look+':'+l.tier]?l.look+':'+l.tier:l.look==='rest'?'rest':null;if(!key)continue;const o=obstGrid(key+'|'+W+'|'+H);
+    const add=(kind,u,v,more)=>{const q=_free(o,u,v)?[u,v]:_nearFree(o,u,v);if(!q)return null;const eu=Math.max(20,Math.min(W-20,q[0])),en=_nearFree(o,eu,H-8);if(!en)return null;const way=obstPath(o,en,q);if(!way)return null;
+      const s=folkSnap(FOLK.net,l.u0+en[0],l.v1+8),p={id:l.id+kind+u,kind,lot:l,look:l.look,snap:s,u:l.u0+q[0],v:l.v0+q[1],inn:[en,...way].map(([a,b])=>({u:l.u0+a,v:l.v0+b,in:1})),...more};P.push(p);return p};
+    const d=FOLK_DOOR[l.look]||[170,229];add(l.look==='rest'?'rest':'door',d[0],d[1]);
+    if(l.look==='rest')continue;for(const[a,b]of[[60,372],[170,378],[285,372],[215,300],[110,300]])if(!(FOLK_SET[l.look]||[]).some(([,x,y])=>Math.hypot(x-a,y-b)<75))add('spot',a,b);
+    for(const[k,a,b]of FOLK_SET[l.look]||[])add(k,a,b,{q:[]})}
+  P.filter(p=>p.kind==='cart').forEach((p,i)=>p.n=i);return P}
+
+/* ---- one person ---- */
+const folkRnd=(a,b)=>a+Math.random()*(b-a),folkHour=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60},folkNight=()=>{const h=folkHour();return h>=23||h<6};
+const folkSay=(c,k,s=2)=>{c.emo=k;c.et=s};
+const folkOf=k=>FOLK.places.filter(p=>p.kind===k);
+function folkPath(c,p,slot){   // from wherever it is: out of the yard the way it came in, along the pavements, into the next yard
+  const out=c.back.length?[c.at,...c.back].map(q=>({u:q.u,v:q.v,o:1})):[],s=folkSnap(FOLK.net,...(c.back.length?[c.back[c.back.length-1].u,c.back[c.back.length-1].v]:[c.u,c.v]));
+  c.onx=0;c.path=p.kind?[...out,...folkWay(s,p.snap),...p.inn.map(q=>({...q})),...(slot?[{...slot,s:1}]:[])]:[...out,...folkWay(s,p)]}
+function folkGo(c,act,p,slot){Object.assign(c,{act,to:p,st:'go',w:0});folkPath(c,p,slot)}
+const folkCartSlot=(p,i)=>({u:p.u+12-i*24,v:p.v+44});
+const folkRing=(p,i)=>{const a=[2.3,1.6,.9,3,.2,2,1.2][i%7],r=34+(i>4?14:0);return{u:p.u+Math.cos(a)*r,v:p.v+Math.sin(a)*r*1.05}};
+const folkStreet=()=>{const G=FOLK.net,K=Object.keys(G);for(let i=0;i<30;i++){const a=pick(K),[b,,x]=pick(G[a].to),t=Math.random();if(x)continue;const u=G[a].u+(G[b].u-G[a].u)*t,v=G[a].v+(G[b].v-G[a].v)*t;if(v-u>-420||i>24)return folkSnap(G,u,v)}return folkSnap(G,230,1172)};   // mostly the streets that can be seen
+function folkLeave(c){if(c.to?.q){const i=c.to.q.indexOf(c.id);if(i>=0)c.to.q.splice(i,1)}if(c.mate){const q=FOLK.list[c.mate-1];c.mate=0;if(q&&q.mate===c.id){q.mate=0;if(q.act==='meet'){q.st='stand';q.act='stroll';q.w=.5;folkSay(q,'chat',1)}}}}
+function folkPlan(c){folkLeave(c);const N=folkNight(),h=folkHour(),meal=h>=11&&h<14||h>=18&&h<21,office=h>=8&&h<19;c.sp=c.job==='jogger'?52:c.job==='guard'?22:c.pace;c.alt=c.alt===2?2:0;
+  const cart=folkOf('cart').filter(p=>p.q.length<5),busk=folkOf('busk')[0],doors=folkOf('door'),rest=folkOf('rest')[0],show=busk&&FOLK.list.some(q=>q.job==='busker'&&q.act==='play'&&q.st==='do');
+  if(c.job==='cook'){const p=folkOf('cart')[c.k];if(p)return folkGo(c,'cook',p,{u:p.u+30,v:p.v-2})}
+  if(c.job==='busker'&&busk&&c.e>.25)return folkGo(c,'play',busk);
+  const W={sleep:rest?(c.e<.12?50:(1-c.e)**2*3*(N?4:1)):0,eat:cart.length?c.f*c.f*5*(meal?1.8:1):0,meet:c.s*3.2,work:doors.length?(c.job?c.job==='courier'?6:0:office?1.7:.6):0,shop:c.job?.1:.6,hear:show&&busk.q.length<7?.8:0,stroll:c.job==='sweeper'||c.job==='guard'||c.job==='jogger'?5:1.1,idle:.8};
+  let r=Math.random()*Object.values(W).reduce((a,b)=>a+b),k;for(k in W)if((r-=W[k])<=0)break;
+  if(k==='sleep')return folkGo(c,'sleep',rest);
+  if(k==='eat'){const p=pick(cart);p.q.push(c.id);return folkGo(c,'eat',p,folkCartSlot(p,p.q.length-1))}
+  if(k==='hear'){busk.q.push(c.id);return folkGo(c,'hear',busk,folkRing(busk,busk.q.length-1))}
+  if(k==='shop'){const p=doors.find(d=>d.look==='growth')||pick(doors);return folkGo(c,'shop',p)}
+  if(k==='work'){if(c.job==='courier'){const p=doors.find(d=>d.look==='depot')||pick(doors);return folkGo(c,'fetch',p)}return folkGo(c,'work',doors[c.k%doors.length])}
+  if(k==='meet'){const F=FOLK.list.filter(q=>q!==c&&!q.hid&&!q.onx&&!q.mate&&!q.job&&(q.act==='stroll'||q.act==='idle')).sort((a,b)=>(c.rel[b.id]||0)-(c.rel[a.id]||0)+(Math.random()-.5)*1.5),q=F[0],S=folkOf('spot').filter(p=>!FOLK.list.some(x=>x.act==='meet'&&x.to===p)),p=S.length&&pick(S);
+    if(q&&p){folkLeave(q);c.mate=q.id;q.mate=c.id;c.side=-1;q.side=1;for(const x of[c,q])folkGo(x,'meet',p,{u:p.u+x.side*11,v:p.v+x.side*11});return}k='stroll'}
+  if(k==='idle'){const p=pick(folkOf('spot'));if(p&&!FOLK.list.some(x=>x!==c&&x.to===p&&x.act!=='stroll'))return folkGo(c,'idle',p)}
+  folkGo(c,'stroll',folkStreet())}
+/* it has arrived: what happens there */
+const folkIn=(c,s)=>{c.st='in';c.w=s;c.hid=1};
+function folkArrive(c){const p=c.to;c.st='do';c.t0=0;switch(c.act){
+  case'cook':c.w=1e9;c.face='F';break;case'play':c.w=folkRnd(90,150);c.face='F';c.alt=1;break;
+  case'sleep':folkIn(c,folkNight()?folkRnd(120,260):folkRnd(45,90));break;case'work':folkIn(c,folkRnd(25,60));break;case'shop':folkIn(c,folkRnd(10,20));break;case'fetch':folkIn(c,3);break;case'drop':folkIn(c,3);c.alt=0;break;case'flee':folkIn(c,7);break;
+  case'eat':c.w=60;c.face='B';break;case'hear':c.w=folkRnd(9,18);folkLook(c,p);break;
+  case'meet':c.w=40;c.face=c.side<0?'R':'L';break;
+  case'idle':c.w=folkRnd(5,12);c.face=pick(['F','F','R','L']);if(Math.random()<.4)folkSay(c,pick(['note','chat','spark']),3);break;
+  default:c.w=c.job==='jogger'?.2:folkRnd(.5,4);c.face=pick(['F','R','L'])}}
+const folkLook=(c,p)=>{const x=(p.u+p.v)-(c.u+c.v),y=(p.v-p.u)-(c.v-c.u);c.face=Math.abs(x)>6?x>0?'R':'L':y>0?'F':'B'};
+/* standing somewhere, or indoors */
+function folkDo(c,dt){c.w-=dt;c.t0+=dt;const p=c.to;
+  if(c.st==='in'){if(c.w>0)return;
+    if(c.act==='flee'&&folkThreat(c,330)){c.w=4;return}c.hid=0;c.out=.3;
+    if(c.act==='sleep'){c.e=1;c.alt=0;folkSay(c,'spark',2)}if(c.act==='work'){c.e-=.14;folkSay(c,'coin',2)}if(c.act==='shop'){c.bag=1;c.alt=0;if(!c.prop||c.prop==='bag'){c.alt=2}folkSay(c,'bag',2.5)}
+    if(c.act==='fetch'){c.alt=1;folkSay(c,'box',2);const D=folkOf('door').filter(q=>q!==p);if(D.length)return folkGo(c,'drop',pick(D))}
+    if(c.act==='drop'){folkSay(c,'coin',2);c.e-=.05}return folkPlan(c)}
+  if(c.act==='cook'){c.face='F';return}
+  if(c.act==='play'){if(!c.emo&&Math.random()<dt*.5)folkSay(c,'note',1.6);if(c.w<=0){c.alt=0;c.e=Math.max(.1,c.e-.3);folkPlan(c)}return}
+  if(c.act==='eat'){const i=p.q.indexOf(c.id);if(i<0)return folkPlan(c);const s=folkCartSlot(p,i);if(c.slot!==i){c.slot=i;c.path=[{...s,s:1}];c.st='go';return}
+    if(i===0&&(c.serve=(c.serve||0)+dt)>4){c.serve=0;p.q.shift();c.f=0;c.slot=-1;folkSay(c,'food',5);c.act='idle';c.st='go';c.path=[{u:p.u+38+c.i%4*18,v:p.v+(c.i>>2)%3*11+(c.i%2)*5+32,s:1}];return}if(c.w<=0)folkPlan(c);return}
+  if(c.act==='hear'){if(!c.emo&&Math.random()<dt*.12)folkSay(c,pick(['note','heart','coin']),2);if(c.w<=0){c.s*=.6;folkPlan(c)}return}
+  if(c.act==='meet'){const q=FOLK.list[c.mate-1];if(!q||q.mate!==c.id||c.w<=0)return folkPlan(c);if(q.act!=='meet'||q.st!=='do')return;   // still waiting for the other
+    if(c.side>0)return;c.talk=(c.talk||0)+dt;const n=Math.floor(c.talk/1.7),who=n%2?q:c;if(n!==c.turn){c.turn=n;const r=c.rel[q.id]||0;folkSay(who,r>=3&&Math.random()<.4?'heart':pick(['chat','chat','chat','note','food','spark']),1.5)}
+    if(c.talk>c.long){c.rel[q.id]=q.rel[c.id]=(c.rel[q.id]||0)+1;c.talk=0;c.long=folkRnd(8,16);c.s=q.s=0;c.mate=q.mate=0;   // friends often walk on together
+      if(Math.random()<.5){const e=folkStreet();for(const x of[c,q]){x.act='stroll';folkGo(x,'stroll',e);x.sp=25}q.wt=.7}else{folkPlan(c);folkPlan(q)}}return}
+  if(c.w<=0)folkPlan(c)}
+const folkThreat=(c,r)=>Object.values(PSY).some(q=>q.st!=='down'&&Math.hypot(q.u-c.u,q.v-c.v)<r);
+function folkFlee(c){const D=[...folkOf('door'),...folkOf('rest')],from=Object.values(PSY).filter(q=>q.st!=='down');let best=null;for(const p of D){const d=Math.hypot(p.u-c.u,p.v-c.v),t=Math.min(...from.map(q=>Math.hypot(q.u-p.u,q.v-p.v))),s=d-t*.8;if(!best||s<best[0])best=[s,p]}folkLeave(c);if(!best)return;folkGo(c,'flee',best[1]);c.sp=84;folkSay(c,'alarm',2.2)}
+/* a crossing is clear when no car is on it now or will be before they are over */
+const folkClear=(c,p)=>{const u=(c.u+p.u)/2,v=(c.v+p.v)/2,T=Math.hypot(p.u-c.u,p.v-c.v)/c.sp;return!PSY_RUNS.some((_,i)=>{if(psyGone(i))return false;for(let t=0;t<=T+.4;t+=.3){const q=psyCar(i,t);if(q.f>.02&&q.f<.98&&Math.hypot(q.u-u,q.v-v)<40)return true}return false})};
+function folkMove(c,dt){if(c.wt>0){c.wt-=dt;c.mv=0;return}let step=c.sp*dt;c.mv=1;
+  if(c.job==='sweeper'&&c.act==='stroll'){c.br=(c.br||0)-dt;if(c.br<0){c.br=folkRnd(4,9);c.wt=folkRnd(1.5,3.5);c.face='F';return}}
+  while(step>0&&c.path.length){const p=c.path[0];
+    if(p.x&&!c.onx){if(c.act!=='flee'&&!folkClear(c,p)){c.mv=0;return}c.onx=1}
+    const du=p.u-c.u,dv=p.v-c.v,d=Math.hypot(du,dv);if(d>.5){const mx=du+dv,my=dv-du;c.dir=Math.abs(mx)>.15*d?mx>0?1:-1:c.dir;c.face=c.dir>0?'R':'L'}
+    if(d<=step){c.u=p.u;c.v=p.v;step-=d;c.path.shift();c.onx=0;c.walked+=d;if(p.in){c.back.unshift(c.at);c.lot=c.to.lot}else if(p.o){if(c.back[0]&&c.back[0].u===p.u&&c.back[0].v===p.v)c.back.shift();if(!c.back.length)c.lot=null}if(!p.s)c.at={u:p.u,v:p.v}}
+    else{c.u+=du/d*step;c.v+=dv/d*step;c.walked+=step;step=0}}
+  if(!c.path.length)folkArrive(c)}
+
+/* ---- on the map ---- */
+function folkZ(c){const l=c.lot;if(!l||c.u<l.u0||c.u>l.u1||c.v<l.v0||c.v>l.v1)return psyZ(c.u,c.v);const Y=NPC_ORG.y+(c.v-c.u)*K2*.5;let hi=1e9;for(const o of PSY_LOTS)if(o!==l&&o.z>l.z&&(c.u>=o.u1&&c.v<o.v1||c.v<=o.v0&&c.u>o.u0))hi=Math.min(hi,o.z-1);   // never in front of the next building down the street
+  return Math.min(hi,Math.max(l.z+1,Math.round(l.z+2+.6*(Y-(l.z-1000)))))}   // in a yard they share the agents' depth scale
+function folkMake(){const n=innerWidth<=1000?26:44;FOLK.list=Array.from({length:n},(_,i)=>{const h=hashStr('folk'+i),j=FOLK_JOBS[i]||['',''],look=npcLook({},'folk'+i*7);look.gear=look.gear===3?0:look.gear;look.top=h%10;look.under=(h>>>5)%8;look.hair=[0,1,0,7,8,6,4,2,9,3,10][(h>>>9)%11];if(j[0]==='cook'||j[0]==='guard'||j[0]==='sweeper')look.hs=[0,6,7][i%3];
+    return{i,id:i+1,look,job:j[0],prop:j[1]||(i%5<2?'brolly':'bag'),coat:!j[0]&&h%3===0,k:i<2?i:h%6,pace:24+h%9,sp:26,e:folkRnd(.3,1),f:folkRnd(0,.8),s:folkRnd(0,.7),rel:{},long:folkRnd(8,16),u:0,v:0,at:{u:0,v:0},back:[],path:[],lot:null,lu:h%7-3,lv:(h>>>4)%7-3,walked:folkRnd(0,30),face:'F',dir:1,mate:0,row:i*2,w:0,dog:j[0]==='dog'}});
+  const cv=lkCanvas(FC.w*FC.n,FC.h*2*n),cx=cv.getContext('2d');let i=0;const step=()=>{for(let k=0;k<2&&i<n;k++,i++)folkRow(cx,FOLK.list[i],i*2);if(i<n)return setTimeout(step,20);cv.toBlob(b=>{FOLK.src=URL.createObjectURL(b);folkBuild()})};step()}   // drawn a few at a time, so the page is not held up
+function folkBuild(){const A=folkArt(),e=document.createElement('div'),S=1.5;e.id='folk';e.setAttribute('aria-hidden','true');
+  e.innerHTML=FOLK.list.map(c=>`<div class="fk"><i class="fs" style="background-image:url(${FOLK.src});background-size:${FC.w*FC.n*S}px ${FC.h*2*FOLK.list.length*S}px"></i><i class="fe" style="background-image:url(${A.emo.src})"></i></div>${c.dog?`<div class="fk fd"><i style="background-image:url(${A.dog.src})"></i></div>`:''}`).join('')+'<div class="fk fz"><i class="fe"></i></div><div id="folkset"></div>';
+  FOLK.el=e;const K=[...e.children];let k=0;for(const c of FOLK.list){c.el=K[k++];c.fs=c.el.firstChild;c.fe=c.el.lastChild;if(c.dog)c.del=K[k++];delete c.cell;delete c.z}FOLK.zz=K[k];FOLK.zz.firstChild.style.backgroundImage=`url(${A.emo.src})`;folkMount()}
+function folkSetHTML(){const A=folkArt(),pic=(o,u,v,ax,ay,z,s,c)=>{const[x,y]=psyXY(u,v),[cx,cy]=psyXY(...c);return `<i class="fp${o.n===2?' amp':''}" style="transform-origin:${(cx-x+ax*1.5).toFixed(0)}px ${(cy-y+ay*1.5).toFixed(0)}px;left:${(x-ax*1.5).toFixed(0)}px;top:${(y-ay*1.5).toFixed(0)}px;z-index:${z};width:${o.w*1.5}px;height:${o.h*1.5}px;--w:${-o.n*o.w*1.5}px;background-image:url(${o.src});background-size:${o.n*100}% 100%;animation:adx ${s}s steps(${o.n}) infinite"></i>`},z=(p,u,v)=>folkZ({lot:p.lot,u,v});
+  return folkOf('cart').map(p=>pic(A.carts[p.n%2],p.u-22,p.v+8,6,54,z(p,p.u,p.v+12),1.2,[p.u+30,p.v-2])).join('')+folkOf('busk').map(p=>pic(A.amp,p.u-34,p.v-6,2,15,z(p,p.u-26,p.v),.5,[p.u,p.v])).join('')}
+function folkMount(items){if(!iso.hq||!NPC_ORG||!ui.loaded){document.getElementById('folk')?.remove();return}
+  if(items||!FOLK.places){const sig=PSY_LOTS.map(l=>[l.id,l.u0,l.v0,l.look,l.tier]).join();if(sig!==FOLK.sig){FOLK.sig=sig;FOLK.places=folkPlaces();for(const c of FOLK.list)folkReset(c)}   // the city changed: everybody starts again from where they stand
+    else for(const p of FOLK.places)p.lot=PSY_LOTS.find(l=>l.id===p.lot.id)||p.lot;for(const c of FOLK.list)if(c.lot)c.lot=PSY_LOTS.find(l=>l.id===c.lot.id)||null}
+  if(!FOLK.on){FOLK.on=1;return void setTimeout(folkMake,900)}if(!FOLK.el)return;
+  if(!FOLK.live){if(FOLK.warm)return;FOLK.warm=9;for(const c of FOLK.list)folkReset(c);   // three minutes of life before anyone looks, so the day is already going; in small pieces, so the page is not held up
+    const go=()=>{for(let i=0;i<100;i++)folkTick(.2);if(--FOLK.warm)setTimeout(go,40);else{FOLK.live=1;folkMount()}};return void go()}
+  FOLK.el.querySelector('#folkset').innerHTML=folkSetHTML();floors.append(FOLK.el);folkPaint()}
+function folkReset(c){const s=folkStreet();Object.assign(c,{u:s.u,v:s.v,at:{u:s.u,v:s.v},back:[],path:[],lot:null,mate:0,hid:0,act:'stroll',to:s,st:'do',w:folkRnd(0,3),t0:0,slot:-1})}
+function folkTick(dt){for(const c of FOLK.list){c.e-=dt/420;c.f=Math.min(1,c.f+dt/210);c.s=Math.min(1,c.s+dt/150);if(c.emo&&(c.et-=dt)<=0)c.emo='';if(c.out>0)c.out-=dt;
+    if(!c.hid&&c.act!=='flee'&&folkThreat(c,c.job==='guard'?120:210))folkFlee(c);
+    c.st==='go'?folkMove(c,dt):(c.mv=0,folkDo(c,dt))}}
+const FOLK_FLIP={L:1},folkWet=()=>document.body.dataset.rain!=='off';
+function folkPaint(){const now=performance.now(),wet=folkWet();let zzz=0,near=[];
+  for(const c of FOLK.list){const el=c.el;if(!el)continue;if(c.hid){if(c.act==='sleep')zzz++;if(!c.off){c.off=1;el.classList.add('in');c.del?.classList.add('in')}continue}
+    const u=c.u+c.lu*(c.lot?.4:1),v=c.v+c.lv*(c.lot?.4:1),[x,y]=psyXY(u,v),z=c.act==='cook'&&c.st==='do'?folkZ(c)-1:folkZ(c);
+    if(c.off){c.off=0;el.style.transition='none';el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;el.offsetWidth;el.style.transition='';el.classList.remove('in');c.del?.classList.remove('in')}
+    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;if(Math.abs((c.z??-99)-z)>2){c.z=z;el.style.zIndex=z}
+    const f=c.mv?5+Math.floor(c.walked/4.6)%6:c.face==='B'?2:c.face==='F'?Math.floor(now/700+c.i*.3)%2:3+Math.floor(now/700+c.i*.3)%2,alt=c.prop==='brolly'?(wet?1:0):c.job==='sweeper'?1:c.prop==='bag'?(c.alt===2?1:0):c.alt?1:0,cell=f+','+alt;
+    if(c.cell!==cell){c.cell=cell;c.fs.style.backgroundPosition=`${-f*FC.w*1.5}px ${-(c.row+alt)*FC.h*1.5}px`}
+    const flip=c.face==='L';if(c.flip!==flip){c.flip=flip;c.fs.style.scale=flip?'-1 1':'1 1'}
+    if(c.shown!==c.emo){c.shown=c.emo;if(c.emo){c.fe.style.backgroundPositionX=-FOLK_EMOS.indexOf(c.emo)*22.5+'px'}c.fe.classList.toggle('on',!!c.emo)}
+    if(c.del){const g=c.g||(c.g={u,v,w:0,d:1}),tu=u-c.dir*20,tv=v-c.dir*20,q=Math.hypot(tu-g.u,tv-g.v),k=q>60?1:.14;const mu=(tu-g.u)*k;g.u+=mu;g.v+=(tv-g.v)*k;if(q>2){g.w++;g.d=c.dir}const[X,Y]=psyXY(g.u,g.v);c.del.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;if(g.z!==c.z){g.z=c.z;c.del.style.zIndex=c.z}const s=c.del.firstChild.style;s.backgroundPositionX=-(q>2?g.w%4:0)*30+'px';s.scale=g.d<0?'-1 1':'1 1'}
+    if(!c.lot)near.push([u,v,c.z])}
+  /* a car hides the legs of whoever is just behind it, so it is lifted over them while it passes */
+  const E=floors.querySelectorAll('.tcar');PSY_RUNS.forEach((_,i)=>{if(!E[i])return;const p=psyCar(i),h=p.k[0]==='v';let z=1;for(const[u,v,q]of near){const a=h?v-p.v:u-p.u,b=h?p.u-u:0,s=h?u-p.u:p.v-v;if(Math.abs(a)<42&&s>0&&s<34)z=Math.max(z,q+1)}if(E[i]._z!==z){E[i]._z=z;E[i].style.zIndex=z===1?'':z}});
+  const live=FOLK.list.some(c=>c.act==='play'&&c.st==='do');if(live!==FOLK.gig){FOLK.gig=live;FOLK.el.classList.toggle('gig',live)}const r=folkOf('rest')[0],Z=FOLK.zz;if(r&&Z){Z.classList.toggle('on',zzz>0);if(zzz){const[x,y]=psyXY(r.lot.u0+250,r.lot.v0+50,84);Z.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;Z.style.zIndex=r.lot.z+3;Z.firstChild.style.backgroundPositionX=-FOLK_EMOS.indexOf('sleep')*22.5+'px'}}}
+setInterval(()=>{const now=Date.now(),dt=Math.max(0,Math.min(.25,(now-FOLK.t)/1000));FOLK.t=now;if(document.hidden||!FOLK.live||!FOLK.el?.isConnected||(ui.tab||'map')!=='map'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;folkTick(dt);folkPaint()},100);
+
 /* ---------- agents: every character is drawn here, pixel by pixel, from its look (body, skin, hair, clothes, hair style, gear, neon).
    drawPose gives the small figure on the map, drawFace the portrait. No image files. ---------- */
 const LK_SKINS=[['#ffe3cf','#f8c7a0','#dc9e76'],['#fccb9f','#f4ab77','#d18357'],['#ecbb8a','#d2956a','#ac6b43'],['#d29a62','#b27544','#8a5226'],['#a8693f','#855027','#613818'],['#7a4a28','#5d3418','#412210']];
