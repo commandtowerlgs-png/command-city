@@ -2069,6 +2069,12 @@ body[data-folk="off"] #folk{display:none}
 .rep-chip{display:inline-flex;align-items:center;gap:5px;flex:none;height:22px;padding:0 8px;border-radius:99px;font:700 11px/1 var(--body);white-space:nowrap;color:#8ff3ff;background:#00e5ff1c;border:1px solid #00e5ff59}
 .rep-chip svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .mc-top{justify-content:flex-start;gap:6px}.mc-top .medal{margin-left:auto}.tkv-line .rep-chip,.pg-h .rep-chip{height:28px;font-size:12px;padding:0 11px}.bd .rep-chip{height:18px;padding:0 6px}
+.pri-chip{display:inline-flex;align-items:center;gap:5px;flex:none;height:22px;padding:0 8px;border-radius:99px;border:1px solid;font:800 11px/1 var(--body);white-space:nowrap}.pri-chip svg{width:11px;height:11px;fill:currentColor}
+.pri-chip.urgent{color:#fff;background:#d3103a;border-color:#ff5c78}.pri-chip.high{color:#ffc078;background:#ff8a1f24;border-color:#ff8a1f8c}.pri-chip.low{color:#aab2cc;background:#ffffff0f;border-color:#ffffff33}
+.tkv-line .pri-chip,.pg-h .pri-chip{height:28px;font-size:12px;padding:0 11px}.tkv-line{flex-wrap:wrap}
+.pri-chip.sm{height:auto;padding:0;border:0;background:none;margin-right:6px;vertical-align:-1px}.pri-chip.sm.urgent{color:#ff4d6b}.pri-chip.sm svg{width:12px;height:12px}
+.mc-top:has(.pri-chip) .rep-chip{font-size:0;gap:0;padding:0 5px}
+.wsite .wip{overflow:visible}
 </style>
 
 <div class="app">
@@ -3194,7 +3200,7 @@ function tkCard(id,p,v,dd){
   return `<div class="tkv" style="--dc:${projColor(id)}">
     <div class="tkv-art" aria-hidden="true">${tkScene(id,p)}</div>
     <div class="tkv-main">
-      <div class="tkv-line"><span class="pd-state ${scl}">${stt}</span>${repChip(p)}${p.done?medal(p,30):''}</div>
+      <div class="tkv-line"><span class="pd-state ${scl}">${stt}</span>${priChip(p)}${repChip(p)}${p.done?medal(p,30):''}</div>
       <h2>${esc(p.name)}</h2>
       ${p.desc?`<p class="tkv-desc">${esc(p.desc)}</p>`:''}
       <div class="tkv-prog"><b>${pct}<small>%</small></b><span class="tkv-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:${pct}%"></i></span></div>
@@ -3408,6 +3414,7 @@ function wipHTML(prog,dc,key,vt){
       s+=`<g class="wsw" style="animation-delay:${ph(5.2,o)}"><circle cx="${x}" cy="${y}" r="22" fill="url(#wsg)"/>${R(x-4,y,9,1,'#bfeaff')}${R(x,y-4,1,9,'#bfeaff')}${R(x-1,y-1,3,3,'#fff')}</g><g class="wsp" style="animation-delay:${ph(5.2,o)}">${q}</g>`});
     /* hoist cage up the left face, waiting at both ends */
     {const top=tot*FL-15,N=88;s+=`<g transform="translate(0 0)">${mv(Array.from({length:N},(_,i)=>{const t=i/8,f=t<1?0:t<4.6?(t-1)/3.6:t<6.4?1:t<10?1-(t-6.4)/3.6:0;return[0,-Math.round(top*f)]}),11)}${spr('cage')}</g>`}
+    if(st.projects[key]?.pri==='urgent')s+=beaconSVG(140,WSITE.frame.y-up-18,an);
     /* crane top at 12 angles, cable, load */
     {const c=WSITE.crane,dz=60-tr.zc,i0=AN?0:40;s+=`<g transform="translate(0 ${dz})"><g clip-path="url(#wsc)"><image href="${c.s}" x="${c.x-tr.F[i0]*c.w}" y="${c.y}" width="${c.w*WSITE.ang.length}" height="${c.h}">${an('x',tr.F.map(k=>c.x-k*c.w),CRANE_T)}</image></g></g>`;
       s+=`<rect x="${tr.C[i0][0]}" y="${tr.C[i0][1]}" width="1" height="${tr.C[i0][2]}" fill="#9aa6e0">${an('x',tr.C.map(q=>q[0]),CRANE_T)}${an('y',tr.C.map(q=>q[1]),CRANE_T)}${an('height',tr.C.map(q=>q[2]),CRANE_T)}</rect>`
@@ -3425,7 +3432,7 @@ function wipHTML(prog,dc,key,vt){
   for(let i=0;i<4;i++)s+=`<rect class="wss" x="${23+i%2*2}" y="-36" width="3" height="3" fill="#aab4e8" style="animation-delay:${(-i*.9).toFixed(1)}s"/>`;
   s+=`<path class="wfl" d="M262 -46L192 -30V-4Z" fill="url(#wsk)"/>`;
   [[146,-35],[196,-60]].forEach(([x,y],i)=>s+=R(x,y,2,2,'#ffd0d6',` class="bk" style="animation-delay:${-i*.8}s"`))}
-  return `<div class="wsite" aria-hidden="true">${h}<svg class="wip" viewBox="${-X0/A} ${-Y0/A} ${vt.w/A} ${vt.h/A}" style="width:${vt.w}px;height:${vt.h}px;color:#ffd84a" shape-rendering="crispEdges"><defs><clipPath id="wsc"><rect x="${WSITE.crane.x}" y="${WSITE.crane.y}" width="${WSITE.crane.w}" height="${WSITE.crane.h}"/></clipPath><radialGradient id="wsg"><stop offset="0" stop-color="#dff6ff" stop-opacity=".95"/><stop offset=".22" stop-color="#7fd4ff" stop-opacity=".5"/><stop offset="1" stop-color="#3a8cff" stop-opacity="0"/></radialGradient><linearGradient id="wsb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#28e8ff" stop-opacity=".45"/><stop offset="1" stop-color="#28e8ff" stop-opacity=".02"/></linearGradient><linearGradient id="wsr" x1="1" x2="0"><stop offset="0" stop-color="#7dffb0" stop-opacity=".5"/><stop offset="1" stop-color="#7dffb0" stop-opacity=".08"/></linearGradient><linearGradient id="wsk" x1="1" x2="0"><stop offset="0" stop-color="#fff0c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></linearGradient></defs>${s}</svg></div>`;
+  return `<div class="wsite" aria-hidden="true">${h}<svg class="wip" viewBox="${-X0/A} ${-Y0/A} ${vt.w/A} ${vt.h/A}" style="width:${vt.w}px;height:${vt.h}px;color:#ffd84a" shape-rendering="crispEdges"><defs><clipPath id="wsc"><rect x="${WSITE.crane.x}" y="${WSITE.crane.y}" width="${WSITE.crane.w}" height="${WSITE.crane.h}"/></clipPath><radialGradient id="wsq" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="34"><stop offset="0" stop-color="#ff4a62" stop-opacity=".85"/><stop offset=".45" stop-color="#ff1f45" stop-opacity=".3"/><stop offset="1" stop-color="#ff1f45" stop-opacity="0"/></radialGradient><radialGradient id="wsg"><stop offset="0" stop-color="#dff6ff" stop-opacity=".95"/><stop offset=".22" stop-color="#7fd4ff" stop-opacity=".5"/><stop offset="1" stop-color="#3a8cff" stop-opacity="0"/></radialGradient><linearGradient id="wsb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#28e8ff" stop-opacity=".45"/><stop offset="1" stop-color="#28e8ff" stop-opacity=".02"/></linearGradient><linearGradient id="wsr" x1="1" x2="0"><stop offset="0" stop-color="#7dffb0" stop-opacity=".5"/><stop offset="1" stop-color="#7dffb0" stop-opacity=".08"/></linearGradient><linearGradient id="wsk" x1="1" x2="0"><stop offset="0" stop-color="#fff0c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></linearGradient></defs>${s}</svg></div>`;
 }
 const DESK={ox:12.0,oy:52.51,w:74,h:73}; // one desk image, laptop facing away from us; drawn per desk slot so people can sit behind it
 const DESKSLOTS=Array.from({length:10},(_,k)=>({dx:18+(k%5)*64,dy:k<5?34:104}));
@@ -3761,7 +3768,7 @@ function roomHTML(kind,id,left,top,tile,crew,signHTML,wall,dc,th,rd){
     ${pins}${chip}
   </div>`;
   /* the name card lives in its own top layer so no neighbouring room can cover it */
-  CARDS.push(`<div class="rw cardwrap${ui.hl===kind+':'+id?' hl':''}" data-drop="${kind}" data-id="${id}" style="left:${left}px;top:${top}px;z-index:99998"><div class="lbl sign${gantry?' gantry card':''}${big?' quest wip':''}${rest&&!gantry?' quest rest':''}" style="left:${sx.toFixed(0)}px;top:${sy.toFixed(0)}px;--dc:${dc};--pt:${pillInk(dc)};--bd:${(hashStr(kind+id)%20)/10}">${signHTML}</div></div>`);
+  CARDS.push(`<div class="rw cardwrap${ui.hl===kind+':'+id?' hl':''}" data-drop="${kind}" data-id="${id}" style="left:${left}px;top:${top}px;z-index:99998"><div class="lbl sign${gantry?' gantry card':''}${big?' quest wip':''}${rest&&!gantry?' quest rest':''}" style="left:${sx.toFixed(0)}px;top:${(sy-(big&&st.projects[id]?.pri==='urgent'?28:0)).toFixed(0)}px;--dc:${dc};--pt:${pillInk(dc)};--bd:${(hashStr(kind+id)%20)/10}">${signHTML}</div></div>`);
   TX=TOX;TY=TOY;ROOM.W=RW;ROOM.H=RHD;
   return out;
 }
@@ -4118,10 +4125,10 @@ function renderOverview(ms,ps,counts){
   lgbar.innerHTML=legItems.map(([k,l,n,c])=>`<button class="lg" style="--sc:${c}" data-act="filter" data-v="${k}" aria-pressed="${ui.filter===k}" title="${k.startsWith('p:')?'Show only people deployed to '+esc(l):'Show only '+esc(l.toLowerCase())} (tap again to clear)"><i class="lg-i">${ICONS[k.startsWith('p:')?'dep':k]}</i><span>${esc(l)}</span><b>${n}</b></button>`).join('')+(ui.filter!=='all'?`<button class="lg clr" data-act="filter" data-v="${ui.filter}">Clear</button>`:'');
   const live=ps.filter(p=>!p.done);
   board.innerHTML=`<div class="dp-h"><h3><svg viewBox="0 0 24 24"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1Zm1 2v1h4V6Z"/></svg>TASKS</h3>${can('newproject')?'<button class="mini2" data-act="newproject">+ Start</button>':''}<button class="link" data-act="tab" data-v="projects">View all →</button></div>
-    ${live.length?live.map(p=>[p,urgency(p)]).sort((a,b)=>a[1].d-b[1].d).slice(0,3).map(([p,u])=>{
+    ${live.length?live.map(p=>[p,urgency(p)]).sort((a,b)=>byPri(a[0],b[0])||a[1].d-b[1].d).slice(0,3).map(([p,u])=>{
       const team=(p.members||[]).filter(id=>st.members[id]),[stt,cls]=projStatus(p),pct=progressOf(p);
       const sub=u.total?(u.open?`Next: ${esc(u.next.name||'subtask')}`:'All subtasks done · ready to complete'):'No subtasks yet · add the first one';
-      return `<button class="qrow u-${u.lv}" data-act="project" data-id="${p.id}" data-drop="project" style="--pc:${projColor(p.id)}"><span class="qdot"></span><span class="qmain"><span class="qhead"><b>${esc(p.name)}</b><span class="qdue ${u.lv}">${u.chip}</span></span><em><span>${sub}</span><span class="qteam">${team.slice(0,3).map(id=>figure(st.members[id],id,true)).join('')}${team.length>3?`<i>+${team.length-3}</i>`:''}</span></em><span class="qfoot"><span class="qbar"><span style="width:${(pct&&Math.max(3,pct))}%"></span></span><span class="qpct">${pct}%</span></span></span></button>`}).join('')
+      return `<button class="qrow u-${u.lv}" data-act="project" data-id="${p.id}" data-drop="project" style="--pc:${projColor(p.id)}"><span class="qdot"></span><span class="qmain"><span class="qhead"><b>${priChip(p,true)}${esc(p.name)}</b><span class="qdue ${u.lv}">${u.chip}</span></span><em><span>${sub}</span><span class="qteam">${team.slice(0,3).map(id=>figure(st.members[id],id,true)).join('')}${team.length>3?`<i>+${team.length-3}</i>`:''}</span></em><span class="qfoot"><span class="qbar"><span style="width:${(pct&&Math.max(3,pct))}%"></span></span><span class="qpct">${pct}%</span></span></span></button>`}).join('')
       :`<p class="empty">No active tasks.${ui.unlocked?' Start one and its site appears next to the tower.':''}</p>`}${tlogMini()}`;
   const top=ms.map(m=>({m,x:bdgN(m.id)})).filter(o=>o.x>0).sort((a,b)=>b.x-a.x).slice(0,3);
   wf.innerHTML=`<h3><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6Z"/></svg>Workforce overview</h3>
@@ -4138,7 +4145,7 @@ function questCard(p,prev){
   const sub=p.done?'All subtasks finished':u.total?(u.open?`Next: ${esc(u.next.name||'subtask')}`:'All subtasks done, ready to complete'):'No subtasks yet';
   return `${p.done&&(!prev||!prev.done)?'<div class="sec-label full">Completed</div>':''}<button class="mis mc${p.done?' done':''}" data-act="project" data-id="${p.id}" data-drop="project" style="--dc:${projColor(p.id)}">
     <span class="mc-art" aria-hidden="true">${tkScene(p.id,p)}</span>
-    <span class="mc-main"><span class="mc-top"><span class="qdue ${p.done?'fin':u.lv}">${p.done?'Completed':u.chip}</span>${repChip(p)}${p.done?medal(p,26):''}</span>
+    <span class="mc-main"><span class="mc-top"><span class="qdue ${p.done?'fin':u.lv}">${p.done?'Completed':u.chip}</span>${priChip(p)}${repChip(p)}${p.done?medal(p,26):''}</span>
       <span class="mc-name">${esc(p.name)}</span><span class="mc-sub">${sub}</span>
       <span class="mc-prog"><span class="tkv-bar"><i style="width:${pct}%"></i></span><b>${pct}%</b></span>
       <span class="mc-foot"><span class="mc-crew">${team.length?team.slice(0,5).map(id=>figure(st.members[id],id,true)).join('')+(team.length>5?`<i>+${team.length-5}</i>`:''):'<em>No crew yet</em>'}</span><span class="mc-n">${nd}/${dl.length} subtasks</span></span></span></button>`;
@@ -4332,7 +4339,7 @@ function renderProjSpace(){
     :tab==='calendar'?`<section class="ps-sec">${projCalHTML(p,pid)}</section>`
     :tab==='team'?`<section class="ps-sec"><h3>Team map \u00B7 ${team.length}</h3>${mindmapHTML(p,pid)}</section>`
     :`<section class="ps-sec"><h3>Activity</h3>${feed.length?`<ul class="evs">${feed.map(e=>`<li>${e.who&&st.members[e.who]?figure(st.members[e.who],e.who,true):'<span class="face evdot"></span>'}<span class="evt">${esc(e.text.replace(/^Venture started/,'Task started'))}</span><em>${ago(e.t)}</em></li>`).join('')}</ul>`:'<p class="hint" style="margin:0">Updates about this task show up here.</p>'}</section>${tgBoxHTML(p,pid)}`;
-  projspace.innerHTML=`<div class="pg-h"><button class="btn ghost" data-act="tab" data-v="projects">← Tasks</button><h2>${esc(p.name)}</h2>${p.done?medal(p,34):''}<span class="pd-state ${scl}" style="margin-left:0">${stt}</span>${repChip(p)}<span class="r-tools">${canEd(p)?(canComplete(p)?(p.done?`<button class="btn ghost" data-act="preopen" data-id="${pid}">Reopen task</button>`:`<button class="btn pc-btn${ui.pcarm===pid?' arm':''}" data-act="pcomplete" data-id="${pid}">${ui.pcarm===pid?'Click again to complete':'\u2713 Mark task complete'}</button>`):'')+`<button class="btn primary" data-act="editproject" data-id="${pid}">Edit task</button>`:''}</span></div>
+  projspace.innerHTML=`<div class="pg-h"><button class="btn ghost" data-act="tab" data-v="projects">← Tasks</button><h2>${esc(p.name)}</h2>${p.done?medal(p,34):''}<span class="pd-state ${scl}" style="margin-left:0">${stt}</span>${priChip(p)}${repChip(p)}<span class="r-tools">${canEd(p)?(canComplete(p)?(p.done?`<button class="btn ghost" data-act="preopen" data-id="${pid}">Reopen task</button>`:`<button class="btn pc-btn${ui.pcarm===pid?' arm':''}" data-act="pcomplete" data-id="${pid}">${ui.pcarm===pid?'Click again to complete':'\u2713 Mark task complete'}</button>`):'')+`<button class="btn primary" data-act="editproject" data-id="${pid}">Edit task</button>`:''}</span></div>
   <div class="ps-body">
     <div class="ps-hero">${p.desc?`<p class="desc" style="margin:0">${esc(p.desc)}</p>`:''}
       <div class="ps-meta"><div class="ps-k"><b>${pct}%</b><span>Done</span></div><div class="ps-k"><b>${nDone}/${dl.length}</b><span>Subtasks</span></div>${canEd(p)&&ui.psdue?`<form class="ps-k ps-dueform" data-form="duesave" data-pid="${pid}"><input type="date" value="${esc(p.due||'')}" aria-label="Due date"><span><button class="btn primary pd-sv">Save</button><button type="button" class="btn ghost pd-sv" data-act="psdue">Cancel</button></span></form>`:canEd(p)?`<button type="button" class="ps-k ps-kdue${late?' late':''}" data-act="psdue" title="Change the due date"><b>${p.due?fmtD(p.due):'Set date'}<i>\u270E</i></b><span>${p.due?(p.done?'Finished':dueText(p).toLowerCase()):'No due date'}</span></button>`:`<div class="ps-k${late?' late':''}"><b>${p.due?fmtD(p.due):'\u2013'}</b><span>${p.due?(p.done?'Finished':dueText(p).toLowerCase()):'No due date'}</span></div>`}
@@ -4509,7 +4516,7 @@ function taskLogHTML(){
     <div class="tp-chips" style="padding:0"><button type="button" class="tp-chip${pf==='all'?' on':''}" data-act="tlproj" data-id="all">All tasks<small>${open('all')}</small></button>${newestRounds(ps).filter(p=>(p.deliverables||[]).length).map(p=>`<button type="button" class="tp-chip${pf===p.id?' on':''}" data-act="tlproj" data-id="${p.id}"><i class="tl-dot" style="background:${projColor(p.id)}"></i>${esc(p.name)}<small>${open(p.id)}</small></button>`).join('')}</div>
     ${groups.length?groups.map(([k,g])=>`<h4 class="tl-h ${k}">${names[k]}<small>${g.length}</small></h4><div class="tilist">${g.map(o=>taskItemHTML(o.p,o.x,pf==='all')).join('')}</div>`).join(''):'<p class="empty dark">Nothing to do. Every subtask is done.</p>'}</section>`;
 }
-function renderProjPage(ps){ps=newestRounds(ps);
+function renderProjPage(ps){ps=newestRounds(ps).sort(byPri);
   projpage.innerHTML=`<div class="pg-h"><h2>TASKS</h2>${can('newproject')?'<button class="btn primary" data-act="newproject">+ Start new task</button>':'<span class="hint">'+(ui.unlocked?'The Founder has turned this off for chiefs.':'Sign in to start new tasks.')+'</span>'}</div>
     ${ui.unlocked&&ps.length?'<p class="hint pg-p">Drag an agent onto a task to deploy them. They start working once a subtask is assigned.</p>':''}
     <div class="qgrid">${ps.length?ps.map((p,i)=>questCard(p,ps[i-1])).join(''):emptyHTML('task','No tasks yet','Start one and its building site appears in the city.',can('newproject')?'<button class="btn primary" data-act="newproject">+ Start new task</button>':'')}</div>`;
@@ -4619,7 +4626,7 @@ ${(()=>{const lk=f.look||(f.look=npcLook({},uid()));ensureLook(lk);const pk=(lab
         <label class="f">Task name<input id="p-name" required value="${esc(f.name)}" placeholder="e.g. Launch the online store"></label>
         <label class="f">Brief<textarea id="p-desc" placeholder="What does success look like? e.g. First 10 paying customers">${esc(f.desc)}</textarea></label>
         <div class="row"><label class="f">Start date (optional)<input id="p-start" type="date" value="${esc(f.start||'')}"></label><label class="f">Due date<input id="p-due" type="date" value="${esc(f.due)}"></label>
-        ${p?.done?'':`<label class="f">Repeat<select id="p-rep">${REPS.map(([k,l])=>`<option value="${k}"${k===(f.rep||'')?' selected':''}>${l}</option>`).join('')}</select></label>`}
+        ${p?.done?'':`<label class="f">Repeat<select id="p-rep">${REPS.map(([k,l])=>`<option value="${k}"${k===(f.rep||'')?' selected':''}>${l}</option>`).join('')}</select></label><label class="f">Priority<select id="p-pri">${PRIS.map(([k,l])=>`<option value="${k}"${k===(f.pri||'')?' selected':''}>${l}</option>`).join('')}</select></label>`}
         ${f.deliverables.length?'':`<label class="f"><span>Progress · <span id="p-pv">${f.progress}%</span></span><input id="p-prog" type="range" min="0" max="100" step="5" value="${f.progress}"></label>`}</div>
         ${p?'':`<div class="f" style="gap:8px">Team · tap to add or remove${ui.hidedep||Object.keys(st.members).some(id=>activeOf(id).some(q=>q.id!==v.id))?`<button type="button" class="chip-t${ui.hidedep?' on':''}" data-act="hidedep" aria-pressed="${!!ui.hidedep}">${ui.hidedep?'\u2713 ':''}Hide busy people</button>`:''}
         ${[{id:'',name:'Command Tower'},...depts()].map(d=>{const ms=sorted(st.members,(a,b)=>(b.stars||2)-(a.stars||2)).filter(m=>(d.id?m.dept===d.id:!st.depts[m.dept])&&(!ui.hidedep||f.members.includes(m.id)||!activeOf(m.id).some(q=>q.id!==v.id)));return ms.length?`<div class="pick-dept"><span class="plate">${esc(d.name.toUpperCase())}</span>${ms.map(m=>{const s=statusOf(m.id,m);return pickBox(m,f.members.includes(m.id),v.id)}).join('')}</div>`:''}).join('')}</div>
@@ -4660,7 +4667,7 @@ ${(()=>{const lk=f.look||(f.look=npcLook({},uid()));ensureLook(lk);const pk=(lab
 function open(k,id,extra){
   if(k==='lock'&&ui.sb){toast('Only the Founder and Chiefs can do that.');return}
   const base={member:()=>{const m=st.members[id]||{};return{look:npcLook(m,id||uid()),name:m.name||'',dept:id?(m.dept||''):(extra||depts()[0]?.id),photo:m.photo||'',animal:Number.isInteger(m.animal)?m.animal:(id?animalOf(m,id):Math.floor(Math.random()*ANIMALS.length)),stars:m.stars||2,title:m.title||'',telegram:m.telegram||'',email:m.email||'',pemail:m.pemail||'',phone:m.phone||'',course:m.course||'',notes:m.notes||'',task:m.task||'',away:!!m.away,low:!!m.low}},
-    project:()=>{const p=st.projects[id]||{};return{name:p.name||'',desc:p.desc||'',due:p.due||'',rep:p.rep||'',start:p.start||'',progress:p.progress||0,done:!!p.done,members:[...(p.members||[])],lead:p.lead||'',deliverables:(p.deliverables||[]).map(x=>({...x}))}},
+    project:()=>{const p=st.projects[id]||{};return{name:p.name||'',desc:p.desc||'',due:p.due||'',rep:p.rep||'',pri:p.pri||'',start:p.start||'',progress:p.progress||0,done:!!p.done,members:[...(p.members||[])],lead:p.lead||'',deliverables:(p.deliverables||[]).map(x=>({...x}))}},
     dept:()=>{const d=st.depts[id]||{};return{name:d.name||'',color:d.color||DCOLORS[depts().length%DCOLORS.length],order:d.order??depts().length+1,theme:d.theme||''}}}[k];
   ui.view={k,id,draft:base?base():null,detail:k==='project'&&extra==='detail',edit:k==='member'&&(!id||extra==='edit')};renderView();
 }
@@ -4668,7 +4675,7 @@ function pull(){ // copy form fields into the draft so re-renders keep typing
   const v=ui.view,g=id=>document.getElementById(id);if(!v?.draft)return;
   if(v.k==='member'&&g('m-name')){Object.assign(v.draft,{name:g('m-name').value,dept:g('m-dept').value,stars:+g('m-stars').value,title:g('m-title').value,telegram:g('m-telegram').value,email:g('m-email').value,pemail:g('m-pemail').value,phone:g('m-phone').value,course:g('m-course').value,notes:g('m-notes').value,task:g('m-task').value,away:g('m-avail').value==='leave',low:g('m-avail').value==='low'})}
   if(v.k==='project'&&g('p-name')){
-    Object.assign(v.draft,{name:g('p-name').value,desc:g('p-desc').value,due:g('p-due').value,rep:g('p-rep')?g('p-rep').value:v.draft.rep,start:g('p-start')?g('p-start').value:v.draft.start,done:g('p-done')?g('p-done').checked:v.draft.done,lead:g('p-lead')?g('p-lead').value:v.draft.lead});if(g('p-prog'))v.draft.progress=+g('p-prog').value;
+    Object.assign(v.draft,{name:g('p-name').value,desc:g('p-desc').value,due:g('p-due').value,rep:g('p-rep')?g('p-rep').value:v.draft.rep,pri:g('p-pri')?g('p-pri').value:v.draft.pri,start:g('p-start')?g('p-start').value:v.draft.start,done:g('p-done')?g('p-done').checked:v.draft.done,lead:g('p-lead')?g('p-lead').value:v.draft.lead});if(g('p-prog'))v.draft.progress=+g('p-prog').value;
     document.querySelectorAll('.dl').forEach((r,i)=>{const d=v.draft.deliverables[i];if(d)Object.assign(d,{name:r.querySelector('.dl-name').value,start:r.querySelector('.dl-start').value,due:r.querySelector('.dl-due').value,owner:r.querySelector('.dl-own').value,done:r.querySelector('.dl-chk').checked})})}
   if(v.k==='dept'&&g('d-name'))Object.assign(v.draft,{name:g('d-name').value,order:+g('d-order').value,theme:g('d-theme').value});
 }
@@ -4917,7 +4924,7 @@ document.addEventListener('submit',async e=>{
   }
   if(f==='project'){
     const d=v.draft,old=st.projects[v.id]||{},dls=d.deliverables.filter(x=>x.name.trim()).map(x=>({...((old.deliverables||[]).find(y=>y.id===x.id)||{}),id:x.id,name:x.name.trim(),start:x.start||'',due:x.due,...fixOwners(x),done:!!x.done}));
-    const data={...old,name:d.name.trim(),desc:d.desc.trim(),due:d.due,rep:d.rep||'',start:d.start||'',progress:dls.length?Math.round(100*dls.filter(x=>x.done).length/dls.length):d.progress,deliverables:dls,done:d.done,finished:d.done?(old.finished||today()):'',members:d.members,lead:d.members.includes(d.lead)?d.lead:'',org:old.org||[],created:old.created||new Date().toISOString()};
+    const data={...old,name:d.name.trim(),desc:d.desc.trim(),due:d.due,rep:d.rep||'',pri:d.pri||'',start:d.start||'',progress:dls.length?Math.round(100*dls.filter(x=>x.done).length/dls.length):d.progress,deliverables:dls,done:d.done,finished:d.done?(old.finished||today()):'',members:d.members,lead:d.members.includes(d.lead)?d.lead:'',org:old.org||[],created:old.created||new Date().toISOString()};
     if(!data.name)return;const id=v.id||uid(),was=!!old.done;if(v.id&&st.projects[id].sample)data.sample=true;
     close();const ok=await save(()=>api.set('projects',id,data),v.id?'Saved':'Task started');
     if(ok){
@@ -5568,6 +5575,20 @@ function newestRounds(ps){
   const by={};ps.filter(p=>p.done).forEach(p=>(by[seriesOf(p)]=by[seriesOf(p)]||[]).push(p));
   Object.values(by).forEach(l=>l.sort((a,b)=>(b.round||1)-(a.round||1)));
   return ps.filter(p=>!p.done||by[seriesOf(p)][0]===p).map(p=>{const l=p.done?by[seriesOf(p)]:[];return l.length>1?{...p,times:l.length,base:l.find(q=>q.base)?.base}:p});
+}
+/* ---------- priority: p.pri is 'urgent', 'high', 'low' or nothing for normal. Lists put higher ones first; the map keeps every lot where it is ---------- */
+const PRIS=[['urgent','Urgent'],['high','High'],['','Normal'],['low','Low']];
+const priRank=p=>{const i=PRIS.findIndex(q=>q[0]===(p.pri||''));return i<0?2:i};
+const byPri=(a,b)=>(a.done?1:0)-(b.done?1:0)||(a.done?0:priRank(a)-priRank(b));   // finished tasks last and in the order they came
+const PRI_FLAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3h13l-3 5 3 5H7v9Z"/></svg>';
+const priChip=(p,small)=>{if(p.done||priRank(p)===2)return'';const l=PRIS[priRank(p)][1];return`<span class="pri-chip ${p.pri}${small?' sm':''}" title="${l} priority">${PRI_FLAG}${small?'':l}</span>`};
+/* the beacon on an urgent site, x,y = the middle of its lamp in art px (drawn round 0,0 so every site can share one gradient): a red lamp whose two beams sweep round, over a glow that pulses with them */
+function beaconSVG(x,y,an){
+  const D=1.6,turn=[1,.92,.7,.38,0,-.38,-.7,-.92,-1,-.92,-.7,-.38,0,.38,.7,.92],face=turn.map(k=>Math.abs(k)<.2);
+  const beam=s=>{const v=turn.map(k=>`M0 0l${Math.round(34*k*s)} -9v18z`);return `<path fill="url(#wsq)" d="${v[0]}">${an('d',v,D)}</path>`};
+  const r=(x,y,w,h,f,m='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}">${m}</rect>`;
+  return `<g class="wsbeacon" transform="translate(${x} ${y})"><circle r="26" fill="url(#wsq)" opacity=".75">${an('opacity',face.map(f=>f?1:.6),D)}</circle>${beam(1)}${beam(-1)}`
+    +r(-1,7,3,13,'#0a0820')+r(0,7,1,13,'#6a70b0')+r(-4,4,9,3,'#0a0820')+r(-4,4,9,1,'#4a4f86')+r(-3,-4,7,8,'#0a0820')+r(-2,-5,5,1,'#0a0820')+r(-2,-4,5,8,'#ff2946')+r(-2,-4,1,8,'#ff8a96')+r(2,-4,1,8,'#a80f2c')+r(-1,-2,3,4,'#fff0f0',an('fill',face.map(f=>f?'#ffffff':'#ff6d7f'),D))+'</g>';
 }
 /* ---------- agents: every character is drawn here, pixel by pixel, from its look (body, skin, hair, clothes, hair style, gear, neon).
    drawPose gives the small figure on the map, drawFace the portrait. No image files. ---------- */
