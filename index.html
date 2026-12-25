@@ -1989,8 +1989,10 @@ input[type=file]{font:500 13px var(--body)!important;color:var(--mute);padding:6
   .scrim{padding:8px}.panel{max-height:calc(100vh - 16px)}.dir-top .btn{margin-left:0}
 }
 @media (max-width:430px){.pt-sheet .dt input{padding:8px 6px;font-size:14px}.ps-k b{font-size:18px}.ps-kdue b{white-space:nowrap}.ps-kdue i{display:none}.r-tools .btn{padding:6px 8px;font-size:13px}.r-h .seg button:not(.btn){padding:4px 10px}.rail button{font-size:10px;letter-spacing:-.01em}}
-/* Hide panels takes the market trackers with it, and their own button, which would do nothing meanwhile (phones have no Hide panels) */
-@media (min-width:1001px){body[data-panels="off"] :is(.mktcol,.mapctl [data-act="markets"]){display:none!important}}
+/* Hide panels takes the market trackers with it, and their own button, which would do nothing meanwhile. That button sits in the side menu on computers; phones have no Hide panels and use the map icon */
+@media (min-width:1001px){body[data-panels="off"] :is(.mktcol,#mktbtn),body:not([data-tab="map"]) #mktbtn,.mapctl [data-act="markets"]{display:none!important}}
+@media (max-width:1000px){#mktbtn{display:none!important}}
+@media (min-width:1001px) and (max-height:639px){.rail{padding:4px 8px;gap:0}.rail button{padding:4px 2px;gap:2px}.rail button svg{width:20px;height:20px}}
 body[data-status="off"] .lgbar{display:none!important}
 .wordmark{font:inherit;letter-spacing:inherit;text-transform:inherit;text-shadow:inherit;color:inherit;background:none;border:0;margin:0;padding:10px 0;cursor:pointer;text-align:left}.wordmark:hover{color:#9ff5ff}.wordmark:active{opacity:.75}.wordmark:focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
 
@@ -2074,6 +2076,7 @@ body[data-status="off"] .lgbar{display:none!important}
     <button data-act="tab" data-v="calendar" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3Zm-2 7v10h14V9Zm2 2h3v3H7Zm5 0h3v3h-3Zm5 0h0v3h-3v-3Z"/></svg>Calendar</button>
     <button data-act="settings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 8.500A3.500 3.500 0 1 0 12 15.500 3.500 3.500 0 0 0 12 8.500Zm8.500 4.500-.1-1 2-1.500-2-3.400-2.300.8a8 8 0 0 0-1.700-1L16 4h-4l-.4 2.900a8 8 0 0 0-1.700 1l-2.300-.8-2 3.400 2 1.500-.1 1 .1 1-2 1.500 2 3.400 2.300-.8a8 8 0 0 0 1.700 1L12 22h4l.4-2.900a8 8 0 0 0 1.700-1l2.300.8 2-3.400-2-1.500Z" transform="translate(-2 -1.500) scale(.95)"/></svg>Settings</button>
     <button data-act="panels" id="panelsbtn" aria-label="Hide or show the side panels"><svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v12h5V6Zm7 0v12h9V6Z"/></svg><span id="panelsl">Hide panels</span></button>
+    <button data-act="markets" id="mktbtn" title="Show or hide the Riftbound and PSE trackers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2v14h16v2H3Zm4.600 11.400L6.200 14l5.300-6.200 3 3L19.600 5 21 6.400l-6.500 7.400-3-3Z"/></svg><span id="mktl">Hide trackers</span></button>
   </nav>
 
   <div id="note" class="notebar"></div>
@@ -3747,7 +3750,7 @@ function render(){
   document.body.dataset.tab=ui.tab||'map';
   document.body.dataset.panels=ui.panels?'on':'off';document.body.dataset.status=ui.nolg?'off':'on';document.querySelector('.wordmark')?.setAttribute('aria-expanded',String(!ui.nolg));document.body.dataset.drawer=ui.drawer?'on':'off';
   {let d=document.getElementById('drawerbtn');if(!d){d=document.createElement('button');d.id='drawerbtn';d.className='drawerbtn';d.dataset.act='drawer';document.body.appendChild(d)}d.innerHTML=ui.drawer?'Hide overview <b>\u25BE</b>':'Workforce overview &amp; activity <b>\u25B4</b>'}
-  const pl=document.getElementById('panelsl');if(pl)pl.textContent=ui.panels?'Hide panels':'Show panels';
+  mktLabel();const pl=document.getElementById('panelsl');if(pl)pl.textContent=ui.panels?'Hide panels':'Show panels';
   document.querySelectorAll('.rail [data-act=tab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===(ui.tab==='project'?'projects':(ui.tab||'map'))));
   const ms=sorted(st.members,(a,b)=>(b.stars||2)-(a.stars||2)||a.name.localeCompare(b.name));
   const counts={free:0,busy:0,dep:0,low:0,away:0};ms.forEach(m=>counts[statusOf(m.id,m)]++);
@@ -4675,7 +4678,7 @@ document.addEventListener('click',async e=>{
     const s=document.createElement('span');s.className='pop';s.textContent='Go COMMAND CITY!';
     s.style.left=(e.clientX-40)+'px';s.style.top=(e.clientY-10)+'px';document.body.append(s);setTimeout(()=>s.remove(),1000);return}
   if(a==='fullscreen'){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=d.documentElement;const go=r.requestFullscreen||r.webkitRequestFullscreen;if(go){const pr=go.call(r,{navigationUI:'hide'});if(pr&&pr.catch)pr.catch(()=>toast('Full screen is not available in this browser.'))}else toast('Full screen is not available in this browser.')}return}
-  if(a==='markets'){const off=document.body.dataset.mkt!=='off';document.body.dataset.mkt=off?'off':'on';b.setAttribute('aria-pressed',String(!off));b.setAttribute('aria-label',off?'Market panels hidden':'Market panels shown');try{localStorage.setItem('cc-mkt',off?'off':'on')}catch{}return}
+  if(a==='markets'){const off=document.body.dataset.mkt!=='off';document.body.dataset.mkt=off?'off':'on';const mb=document.querySelector('.mapctl [data-act="markets"]');mb.setAttribute('aria-pressed',String(!off));mb.setAttribute('aria-label',off?'Market panels hidden':'Market panels shown');mktLabel();try{localStorage.setItem('cc-mkt',off?'off':'on')}catch{}return}
   if(a==='rain'){const off=document.body.dataset.rain!=='off';document.body.dataset.rain=off?'off':'on';b.setAttribute('aria-pressed',String(!off));b.setAttribute('aria-label',off?'Rain off':'Rain on');try{localStorage.setItem('cc-rain',off?'off':'on')}catch{}return}
   if(a==='drawer'){ui.drawer=!ui.drawer;try{sessionStorage.setItem('ah-drawer',ui.drawer?'1':'0')}catch{}return render()}
   if(a==='status'){const away=ui.tab&&ui.tab!=='map';ui.tab='map';ui.sheet=null;ui.nolg=away?false:!ui.nolg;if(ui.nolg)ui.filter='all';try{localStorage.setItem('cc-status',ui.nolg?'off':'on')}catch{}return render()}   // from another page it opens the overview with the bar showing
@@ -4984,6 +4987,7 @@ document.addEventListener('change',e=>{
 });
 try{ui.level=sessionStorage.getItem('ah-level')||(sessionStorage.getItem('ah-unlock')==='1'?'president':'');ui.unlocked=!!ui.level}catch{}
 try{if(sessionStorage.getItem('ah-panels')==='0')ui.panels=false}catch{}
+function mktLabel(){document.getElementById('mktl').textContent=document.body.dataset.mkt==='off'?'Show trackers':'Hide trackers'}
 try{ui.nolg=localStorage.getItem('cc-status')==='off'}catch{}
 try{ui.drawer=sessionStorage.getItem('ah-drawer')==='1'}catch{}
 if(location.hash==='#roster'){ui.tab='roster';document.querySelectorAll('[data-act=tab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='roster'))}
