@@ -2420,7 +2420,7 @@ function seedCity(){
     const st=!tok?cid?'off':'new':!now?'idle':now.on?'playing':'paused',key=JSON.stringify([st,bad,now&&[now.id,now.name,now.dev,now.stuck,now.len]]);
     if(key===shown){bar();return}shown=key;
     const was=el.contains(document.activeElement)?document.activeElement.dataset.sp:'',off=now?.dev?`Playing on ${now.dev}. Disconnect Spotify`:'Disconnect Spotify';
-    el.dataset.st=st;scrub=null;const s=now?now.name+'\n'+now.by:'';if(s!==song){song=s;lines=null;born=tick}
+    el.dataset.st=st;scrub=null;const s=now?now.name+'\n'+now.by:'';if(s!==song){song=s;lines=null;born=tick}sleeve(now?.art||'');
     el.innerHTML=st==='new'?btn('go','Set up Spotify'):st==='off'?btn('go','Connect Spotify')+btn('id','Change Client ID'):st==='idle'?btn('off',off):
       (now.url?`<a ${at('open')} href="${esc(now.url)}" target="_blank" rel="noopener" aria-label="${esc(now.name+', '+now.by+'. Open in Spotify')}" title="${esc(now.name+' · '+now.by)}"></a>`:'')
       +`<input type="range" ${at('seek')} min="0" max="${Math.max(1,Math.floor(now.len/1000))}" step="1" aria-label="Song position"${now.stuck?' disabled':''}>`
@@ -2463,6 +2463,9 @@ function seedCity(){
   /* ---- the picture: drawn flat in art pixels, then stepped up the wall 1 px every 2, exactly over the resting ad ---- */
   const calm=matchMedia('(prefers-reduced-motion:reduce)'),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d',{willReadFrequently:true})]};
   let song='',lines=null,flat=null,disc=null,raf=0,tick=-1,born=0,dirty=true;const words={};
+  let cover=null,coverOf='';
+  function sleeve(u){if(u===coverOf)return;coverOf=u;cover=null;if(!u)return;   // the album cover at the screen's own pixel size; until it loads, or without one, the record stands alone
+    const i=new Image;i.onload=()=>{if(u!==coverOf)return;const[c,x]=mk(44,44);x.imageSmoothingQuality='high';x.fillRect(0,0,44,44);x.drawImage(i,0,0,44,44);cover=c;dirty=true};i.src=u}
   function lettering(s,px,h,c,sh){   // any language, cut to hard pixels so it matches the signs around it
     const f=`bold ${px}px Verdana,"Segoe UI","Yu Gothic UI","Malgun Gothic","Microsoft YaHei",sans-serif`,[,m]=mk(1,1);m.font=f;
     const W=Math.min(2400,Math.ceil(m.measureText(s).width)+4),[cv,x]=mk(W,h);x.font=f;x.textBaseline='middle';x.fillStyle='#fff';x.fillText(s,1,h/2+.5);
@@ -2495,8 +2498,10 @@ function seedCity(){
     }else{
       disc=disc||record();const L=60,room=w-L-6,ms=scrub??pos();x.fillRect(0,0,w,h);
       lines=lines||[[fitted(room,now.name,24,[110,243,255],[10,60,120],18,16,15,14),3],[fitted(room,now.by,18,[255,150,222],[84,12,80],13,13,12),26]];
-      x.drawImage(disc[still?0:Math.floor(n/2)%16],6,8);
-      x.fillStyle='#cfd6f2';x.fillRect(48,4,4,4);const arm=now.on?0:1;for(let i=0;i<13;i++)x.fillRect(49-(i>7&&!arm?i-7:0),8+i*2,2,2);x.fillRect(arm?47:40,33,5,3);   // the arm: on the record while it plays, beside it when paused
+      const turn=disc[still?0:Math.floor(n/2)%16];
+      if(cover){x.drawImage(turn,now.on?13:7,6);x.fillStyle='#0a0620';x.fillRect(3,4,48,48);x.fillStyle='#cfd6f2';x.fillRect(4,5,46,46);x.drawImage(cover,5,6)}   // the record looks out of its sleeve while it plays
+      else{x.drawImage(turn,6,8);
+        x.fillStyle='#cfd6f2';x.fillRect(48,4,4,4);const arm=now.on?0:1;for(let i=0;i<13;i++)x.fillRect(49-(i>7&&!arm?i-7:0),8+i*2,2,2);x.fillRect(arm?47:40,33,5,3)}   // no cover: an arm, on the record while it plays, beside it when paused
       x.save();x.beginPath();x.rect(L,0,room,h);x.clip();
       for(const[c,y]of lines)if(c.width<=room+3)x.drawImage(c,L,y);else{const P=c.width+30,q=still?0:Math.max(0,(n-born)%(P+40)-40);x.drawImage(c,L-q,y);x.drawImage(c,L-q+P,y)}   // long names rest for 2 s, then roll round
       x.restore();if(hot==='open'){x.fillStyle='#6ef3ff';x.fillRect(L,44,room,1)}
