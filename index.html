@@ -2075,6 +2075,12 @@ body[data-folk="off"] #folk{display:none}
 .pri-chip.sm{height:auto;padding:0;border:0;background:none;margin-right:6px;vertical-align:-1px}.pri-chip.sm.urgent{color:#ff4d6b}.pri-chip.sm svg{width:12px;height:12px}
 .mc-top:has(.pri-chip) .rep-chip{font-size:0;gap:0;padding:0 5px}
 .wsite .wip{overflow:visible}
+
+.rent{display:flex;align-items:center;gap:8px;color:#fff}.rent svg{width:16px;height:16px;flex:none;fill:none;stroke:#00e5ff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.rent[data-lv="soon"]{color:#ffd77a;border-color:#f6b73c}.rent[data-lv="soon"] svg{stroke:#ffd77a}
+.rent[data-lv="today"]{background:#d3103a;border-color:#ff5c78}.rent[data-lv="today"] svg{stroke:#fff}
+@media (max-width:1190px){#clock{display:none}}   /* narrow windows: the date gives way so the search box never slides under the logo */
+@media (max-width:1000px){.topright .rent{display:flex;flex:1;justify-content:center}}
 </style>
 
 <div class="app">
@@ -2093,6 +2099,7 @@ body[data-folk="off"] #folk{display:none}
   <div class="topright">
     <input id="q" class="search glass" type="search" placeholder="Find an agent or task" aria-label="Find an agent or task">
     <div class="clock glass" id="clock"></div>
+    <div class="clock glass rent" id="rent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.500V20h12V9.500M10 20v-5h4v5"/></svg><span></span></div>
     <button class="lockbtn" id="lockbtn" data-act="lock"></button>
   </div>
 
@@ -5021,7 +5028,12 @@ function mktLabel(){document.getElementById('mktl').textContent=document.body.da
 try{ui.nolg=localStorage.getItem('cc-status')==='off'}catch{}
 try{ui.drawer=sessionStorage.getItem('ah-drawer')==='1'}catch{}
 if(location.hash==='#roster'){ui.tab='roster';document.querySelectorAll('[data-act=tab]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='roster'))}
-const tick=()=>{clock.textContent=new Date().toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+/* rent is due on this day of every month */
+const RENT_DAY=10;
+const rentLeft=(d=new Date())=>{const y=d.getFullYear(),m=d.getMonth()+(d.getDate()>RENT_DAY?1:0);return{n:Math.round((Date.UTC(y,m,RENT_DAY)-Date.UTC(y,d.getMonth(),d.getDate()))/864e5),on:new Date(y,m,RENT_DAY)}};
+function drawRent(d){const{n,on}=rentLeft(d),e=document.getElementById('rent');e.dataset.lv=n?n<=5?'soon':'':'today';e.title='Rent is due '+on.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  e.querySelector('span').textContent=n?n===1?'Rent tomorrow':`Rent in ${n} days`:'Rent due today'}
+const tick=()=>{drawRent();clock.textContent=new Date().toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
 tick();setInterval(tick,30000);setInterval(()=>{if(!ui.view)render()},60000);
 /* re-draw the agent preview when department, stars or hairstyle change */
 document.addEventListener('change',async e=>{if(e.target.id==='restorefile'){const f=e.target.files[0];e.target.value='';if(!f||ui.level!=='president')return;try{const d=JSON.parse(await f.text());if(d.app!=='a-house-hq')throw 0;const n=['depts','members','projects','activity'].reduce((t,c)=>t+Object.keys(d[c]||{}).length,0);if(!confirm('Restore '+n+' items from this backup? Items with the same name are replaced.'))return;if(await save(async()=>{for(const c of ['depts','members','projects','activity'])for(const [id,v] of Object.entries(d[c]||{}))await api.set(c,id,v);if(d.perms)await api.set('access','perms',d.perms)},'Backup restored'))render()}catch{toast('That file is not a COMMAND CITY backup.')}return}
