@@ -1649,9 +1649,10 @@ body{background:#05040c}
 /* the task pop-up */
 .panel.tkp{width:min(780px,100%);padding:0;gap:0}
 .panel.tkp .pclose{top:16px;right:16px;margin:16px 16px -56px 0}
-.tkv{display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:0}
+.tkv{display:grid;grid-template-columns:312px minmax(0,1fr);column-gap:0}
 .tkv-art{position:relative;overflow:hidden;min-height:340px;border-bottom:1px solid var(--hair);border-right:1px solid var(--hair);background:radial-gradient(90% 60% at 50% 78%,color-mix(in srgb,var(--dc) 42%,transparent),transparent 72%),repeating-linear-gradient(26.565deg,#ffffff0a 0 1px,transparent 1px 16px),repeating-linear-gradient(-26.565deg,#ffffff0a 0 1px,transparent 1px 16px),#0a0718}
-.tkv-scene{position:absolute;left:50%;bottom:10px;width:438px;height:480px;transform:translateX(-50%) scale(.66667);transform-origin:50% 100%;pointer-events:none}
+/* the drawing is 429px wide and (301 + 1.68 x percent)px high: --z fits it to its box, and it is centred by what is drawn */
+.tkv-scene{--z:.66667;position:absolute;left:50%;bottom:calc(50% - (154.5px + .84px*var(--p))*var(--z));width:438px;height:480px;transform:translateX(-50%) scale(var(--z));transform-origin:50% 100%;pointer-events:none}
 .tkv-scene .wsite{position:absolute;left:0;top:0;width:100%;height:100%}.tkv-scene .wip{position:absolute;left:0;top:0;overflow:visible}
 .tkv-main{display:grid;align-content:space-between;gap:14px;padding:16px 24px 24px;border-bottom:1px solid var(--hair);min-width:0}
 .tkv-line{display:flex;align-items:center;gap:10px;min-height:40px;padding-right:48px}.tkv-line .pd-state{margin:0;padding:0 12px;height:28px;display:inline-flex;align-items:center;background:color-mix(in srgb,currentColor 12%,transparent)}
@@ -1676,7 +1677,7 @@ button.tkv-st{cursor:pointer}button.tkv-st:hover,button.tkv-st:focus-visible{bor
 .tkv-ck{flex:none;width:48px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:#06120a;font:800 13px/1 var(--body);position:relative;z-index:0}.tkv-ck::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);box-sizing:border-box;border:2px solid #ffffff66;border-radius:5px}.tkv-ck:hover::before{border-color:var(--dc)}.tkv-list .done .tkv-ck::before{background:#39ff88;border-color:#39ff88}
 .tkv-sub{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font-family:var(--body)}.tkv-sub b{flex:1;min-width:0;font:600 15px/1.3 var(--body);overflow-wrap:anywhere}.tkv-list .done b{text-decoration:line-through;opacity:.6}
 .tkv-sub em,.tkv-sub>span:last-child{font:600 12px/1.2 var(--body);color:var(--mute);white-space:nowrap}.tkv-sub em{color:#ffc14a}.tkv-sub>span:last-child{display:flex;align-items:center;gap:6px}.tkv-sub .face{width:24px;height:24px;margin:0}
-@media (max-width:640px){.tkv{grid-template-columns:minmax(0,1fr)}.tkv-art{min-height:0;height:220px;border-right:0}.tkv-scene{transform:translateX(-50%) scale(.45)}.tkv-main{padding:12px 16px 18px}.tkv-line{padding-right:0}.panel .tkv h2{font-size:25px}.tkv-st{padding:8px 10px}.tkv-st b{font-size:16px}.tkv-btns .btn{font-size:14px;padding:0 6px}.tkv-sec{padding:16px 16px 0}.tkv-sec:last-child{padding-bottom:18px}.tkv-crew{grid-template-columns:minmax(0,1fr)}.tkv-sub{flex-wrap:wrap;gap:6px 12px}.tkv-sub b{flex:1 1 60%}}
+@media (max-width:640px){.tkv{grid-template-columns:minmax(0,1fr)}.tkv-art{min-height:0;height:220px;border-right:0}.tkv-scene{--z:.44}.tkv-main{padding:12px 16px 18px}.tkv-line{padding-right:0}.panel .tkv h2{font-size:25px}.tkv-st{padding:8px 10px}.tkv-st b{font-size:16px}.tkv-btns .btn{font-size:14px;padding:0 6px}.tkv-sec{padding:16px 16px 0}.tkv-sec:last-child{padding-bottom:18px}.tkv-crew{grid-template-columns:minmax(0,1fr)}.tkv-sub{flex-wrap:wrap;gap:6px 12px}.tkv-sub b{flex:1 1 60%}}
 @media (prefers-reduced-motion:reduce){.tkv-bar i{transition:none}}
 /* a task with nobody on it: a plain square in the task's own colour */
 .ico .none{background:var(--dc);border:0}
@@ -1930,10 +1931,10 @@ body:not([data-tab="map"]) .mktcol{display:none}
 /* tasks */
 .qgrid{grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:16px}
 .sec-label.full{margin:10px 0 -4px;font:700 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.mis.mc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;padding:0;overflow:hidden;text-align:left;align-items:stretch;min-height:184px;background:#120d26;border:1px solid var(--line);border-radius:4px 18px 4px 18px;opacity:1}
+.mis.mc{display:grid;grid-template-columns:164px minmax(0,1fr);gap:0;padding:0;overflow:hidden;text-align:left;align-items:stretch;min-height:184px;background:#120d26;border:1px solid var(--line);border-radius:4px 18px 4px 18px;opacity:1}
 .mis.mc:hover{border-color:var(--dc);box-shadow:0 0 22px color-mix(in srgb,var(--dc) 35%,transparent)}.mis.mc.drop{background:color-mix(in srgb,var(--dc) 22%,#120d26)}
 .mc-art{position:relative;overflow:hidden;border-right:1px solid var(--hair);background:radial-gradient(90% 60% at 50% 78%,color-mix(in srgb,var(--dc) 42%,transparent),transparent 72%),#0a0718}
-.mc-art .tkv-scene{transform:translateX(-50%) scale(.36)}.mc:not(:hover) .wsite *{animation-play-state:paused!important}
+.mc-art .tkv-scene{--z:.33333}.mc:not(:hover) .wsite *{animation-play-state:paused!important}
 .mc-main{display:flex;flex-direction:column;gap:7px;padding:14px 16px;min-width:0}.mc-top{display:flex;align-items:center;justify-content:space-between;min-height:26px}.qdue.fin{background:#39ff8826;color:#7dffb0}
 .mc-name{font:700 20px/1.12 var(--display);color:var(--ink);overflow-wrap:anywhere}.mc-sub{font:500 13px/1.35 var(--body);color:var(--mute)}
 .mc-prog{display:flex;align-items:center;gap:10px;margin-top:auto}.mc-prog .tkv-bar{flex:1;height:10px}.mc-prog b{font:700 18px/1 var(--display);font-variant-numeric:tabular-nums}
@@ -1981,7 +1982,7 @@ input[type=file]{font:500 13px var(--body)!important;color:var(--mute);padding:6
   .lgbar{padding:6px}.pg-h>.hint{margin-left:0;flex-basis:100%}.pg-h>.r-tools{flex:1 1 100%;margin-left:0}.r-tools .btn{flex:1;justify-content:center}
   .r-h{position:static}.r-depts{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.dchip{flex:none}.r-sort{flex:1 1 120px;min-width:0}.r-sort select{flex:1;width:100%;min-width:0}
   .r-dept{flex:1 1 100%;padding:12px}.r-body .r-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r-grid .hcard{max-width:none;min-width:0}
-  .mis.mc{grid-template-columns:116px minmax(0,1fr)}.mc-art .tkv-scene{transform:translateX(-50%) scale(.3)}.mc-name{font-size:18px}
+  .mis.mc{grid-template-columns:120px minmax(0,1fr)}.mc-art .tkv-scene{--z:.25}.mc-name{font-size:18px}
   .cal{grid-auto-rows:minmax(58px,auto)}.cal-d{min-height:58px;padding:24px 2px 4px}.cal .ev,.cal .ev.first.last{display:block;font-size:0;height:10px;padding:0}.cal-bar h4{min-width:0;flex:1;margin:0;font-size:16px;white-space:nowrap}.cal-leg{margin-left:0;flex-basis:100%}
   .cal-ag{list-style:none;margin:0;padding:0;display:grid;gap:8px}.cal-ag button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px 8px 0;border:1px solid var(--hair);border-radius:3px 12px 3px 12px;background:#ffffff0a;color:var(--ink);text-align:left;overflow:hidden}.cal-ag i{align-self:stretch;width:4px;margin:-8px 0;background:var(--ec)}.cal-ag b{flex:1;min-width:0;font:600 14px/1.3 var(--body);overflow-wrap:anywhere}.cal-ag em{font:600 12px var(--body);color:var(--mute);white-space:nowrap}
   .ps-hero{padding:14px}.ps-meta{gap:8px}.ps-k{flex:1 1 28%;min-width:0;padding:10px 12px}.ps-k b{font-size:22px}.ps-k span{letter-spacing:0}.ps-team{flex:1 1 100%;justify-content:flex-start}#projspace .pg-h h2{flex:1 1 60%;font-size:26px}#projspace .pg-h h2::before{margin-bottom:6px}.ps-tabs{overflow-x:auto;scrollbar-width:none}
@@ -3183,7 +3184,7 @@ function deployBoxHTML(id){const ps=projects().filter(p=>!p.done);
 }
 /* the task pop-up: the task's own building, live, beside what matters. Every row sits on the same left and right edge */
 function tkScene(id,p){   // the map's own site at 1 art px = 1 screen px; its gradient ids get a p so the map's copies are never used
-  return `<div class="tkv-scene">${wipHTML(p.done?100:progressOf(p),projColor(id),id,{ox:6,oy:369,w:438,h:480}).replace(/(id="|url\(#)(ws)/g,'$1p$2')}</div>`}
+  return `<div class="tkv-scene" style="--p:${p.done?100:progressOf(p)}">${wipHTML(p.done?100:progressOf(p),projColor(id),id,{ox:6,oy:369,w:438,h:480}).replace(/(id="|url\(#)(ws)/g,'$1p$2')}</div>`}
 function tkCard(id,p,v,dd){
   const team=(p.members||[]).filter(i=>st.members[i]),[stt,scl]=projStatus(p),pct=progressOf(p),dl=p.deliverables||[],nd=dl.filter(x=>x.done).length,ed=canEd(p),lv=p.done?'':urgency(p).lv;
   const row=x=>{const os=ownersOf(x).filter(i=>st.members[i]);return `<li class="${x.done?'done':''}"><button type="button" class="tkv-ck" data-act="tcomplete" data-pid="${id}" data-tid="${x.id}" aria-label="${x.done?'Reopen':'Complete'} ${esc(x.name)}" title="${x.done?'Reopen':'Mark done'}">${x.done?'\u2713':''}</button><button type="button" class="tkv-sub" data-act="opentask" data-pid="${id}" data-tid="${x.id}"><b>${esc(x.name)}</b>${x.due&&!x.done?`<em>${esc(dueText({due:x.due})||x.due).toLowerCase()}</em>`:''}<span>${os.length?os.map(i=>figure(st.members[i],i,true)).join('')+esc(os.map(firstName).join(', ')):'Unassigned'}</span></button></li>`};
@@ -5659,7 +5660,7 @@ function drawFace(L,bg){
     all((x,y)=>{const top=3+[0,3,1,4,2,5,1,3][Math.floor(x/2)%8]*.7+D(x)*.35;return D(x)<6.5&&y>top&&y<21-(D(x)>4?2:0)?x<28?H[0]:x>35||x%5===1?H[2]:H[1]:null})}
   else{
     all((x,y)=>cap(x,y)&&(y<line(x)||D(x)>W-1.6&&y<side&&y<(side>40?64:side-(D(x)<W?2:0)))?ring(x,y):null);
-    if(hs===1)all((x,y)=>el(x,y,38,11,12,6.5)&&y<15||el(x,y,25,13,12,6)&&y<14?y<8+(x-38)**2*.03?H[0]:x%7===3?H[2]:H[1]:null);
+    if(hs===1)all((x,y)=>{const t=(x-15)/33;if(t<=0||t>=1)return null;const top=27-19.5*Math.sqrt(Math.max(0,1-((x-C)/17)**2))-4.6*Math.sin(Math.PI*t**1.35);return y>=top&&y<15?y<top+2.4&&x<43?H[0]:(x+y)%8===3?H[2]:H[1]:null});   // one quiff swept to the side, no wider than the head
     if(hs===2)all((x,y)=>D(x)>W-2&&D(x)<W+4&&y>22&&y<54-(D(x)-W)?x<C?D(x)>W+1.5?H[0]:H[1]:x%4===1?H[1]:H[2]:null);
     if(hs===6)all((x,y)=>D(x)>W-2.5&&D(x)<W+4&&y>22&&y<43?x<C?D(x)>W+1.5?H[0]:H[1]:x%4===1?H[1]:H[2]:null);
     if(hs===3){all((x,y)=>el(x,y,C,5.5,6.5,5.5)?lit(tone(x,y,C,5.5,6.5,5.5),H):null);g.rect(27,9,10,2,N[1]);g.rect(28,9,3,1,N[0])}
